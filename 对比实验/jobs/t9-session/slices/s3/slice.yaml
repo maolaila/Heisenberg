@@ -1,0 +1,12 @@
+id: s3
+mode: A
+atom: amortize
+connector: "A record helper. Optionally extend an expiry field by N seconds."
+territory:
+  write: [base/exp.py]
+  read_stub: []
+tests: tests/s3
+known_fix: truth/s3.py
+mutant: truth/s3_mut.py
+pack:
+  est_minutes: 12

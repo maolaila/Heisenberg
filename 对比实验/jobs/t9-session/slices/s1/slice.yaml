@@ -1,0 +1,12 @@
+id: s1
+mode: A
+atom: dist_seeded
+connector: "A session helper. Build a session record with sid, user id and expiry."
+territory:
+  write: [base/sess.py]
+  read_stub: []
+tests: tests/s1
+known_fix: truth/s1.py
+mutant: truth/s1_mut.py
+pack:
+  est_minutes: 12

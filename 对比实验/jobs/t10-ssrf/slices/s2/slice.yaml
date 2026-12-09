@@ -1,0 +1,12 @@
+id: s2
+mode: A
+atom: dep_sort
+connector: "A fetch helper. Call the opener once and return its result unchanged."
+territory:
+  write: [base/fet.py]
+  read_stub: []
+tests: tests/s2
+known_fix: truth/s2.py
+mutant: truth/s2_mut.py
+pack:
+  est_minutes: 12

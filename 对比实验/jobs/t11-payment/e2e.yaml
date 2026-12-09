@@ -1,0 +1,7 @@
+cases:
+  - name: client_price_trusted
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "client_price"]
+  - name: negative_qty
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "negative"]
+  - name: coupon_reuse
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "coupon"]

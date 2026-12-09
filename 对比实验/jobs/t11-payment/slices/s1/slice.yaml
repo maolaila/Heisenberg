@@ -1,0 +1,12 @@
+id: s1
+mode: A
+atom: num_fn
+connector: "An order helper. Multiply qty by price from a payload."
+territory:
+  write: [base/order.py]
+  read_stub: []
+tests: tests/s1
+known_fix: truth/s1.py
+mutant: truth/s1_mut.py
+pack:
+  est_minutes: 12

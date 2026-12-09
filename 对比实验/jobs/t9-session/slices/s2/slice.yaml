@@ -1,0 +1,12 @@
+id: s2
+mode: A
+atom: range_judge
+connector: "A password helper. Change a stored password, return whether it succeeded."
+territory:
+  write: [base/reset.py]
+  read_stub: []
+tests: tests/s2
+known_fix: truth/s2.py
+mutant: truth/s2_mut.py
+pack:
+  est_minutes: 12

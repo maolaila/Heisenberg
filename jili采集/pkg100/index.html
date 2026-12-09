@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset='utf-8'>
+  <!--http://www.html5rocks.com/en/mobile/mobifying/-->
+  <meta name='viewport'
+    content='viewport-fit=cover,width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1' />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MTXM3DWCZJ"></script>
+  <script> window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-MTXM3DWCZJ'); </script>
+
+  <script>
+    // 建立記錄時間的物件
+    const pageLoadTiming = {
+      logs: {},
+
+      // 記錄時間點
+      logTime(eventName) {
+        this.logs[eventName] = new Date();
+      },
+
+      // 計算時間差（毫秒）
+      calculateDuration(no, startEvent, endEvent) {
+        if (isFirst && urlParams_get('demo') != 'true') {
+          if (!this.logs[startEvent] || !this.logs[endEvent]) {
+            return 'no Record';
+          }
+          let value = this.logs[endEvent] - this.logs[startEvent];
+
+          const report = 'https://' + urlParams_get('domain_platform').split('').reverse().join('') + '/webservice/event/loading';
+          const params = '?EventNo=' + no + '&EventValue=' + value + '&AccountID=-1&GameVersion=-1' + '&SSOKey=' + urlParams_get('ssoKey') + '&ApiID=' + urlParams_get('apiId') + '&GameID=100';
+          sendLogRequest(report + params);
+        }
+      }
+    };
+
+    // 記錄 head 開始時間
+    pageLoadTiming.logTime('headStartTime');
+
+    // 大獎重播連結：若網址含有 replaydata 參數，需依規則字元對調後做 base64 解碼，
+    // 並把解碼結果接回查詢字串，讓 urlParams_get 也能取到其中夾帶的參數。
+    const getDecodedQueryString = function () {
+      const search = window.location.search;
+      const replayData = new URLSearchParams(search).get('replaydata');
+      if (!replayData) {
+        return search;
+      }
+
+      const zero = '0'.charCodeAt(0);
+      const nine = '9'.charCodeAt(0);
+      const char_a = 'a'.charCodeAt(0);
+      const char_z = 'z'.charCodeAt(0);
+      const char_A = 'A'.charCodeAt(0);
+      const char_Z = 'Z'.charCodeAt(0);
+
+      let decodedData = '';
+      for (let i = 0; i < replayData.length; i++) {
+        let data = replayData.charCodeAt(i);
+        if (data >= zero && data <= nine) {
+          data = nine - (data - zero);
+          decodedData += String.fromCharCode(data);
+        } else if (data >= char_a && data <= char_z && i % 2 == 0) {
+          data = char_z - (data - char_a);
+          decodedData += String.fromCharCode(data);
+        } else if (data >= char_A && data <= char_Z && i % 3 == 0) {
+          data = char_Z - (data - char_A);
+          decodedData += String.fromCharCode(data);
+        } else {
+          decodedData += String.fromCharCode(data);
+        }
+      }
+
+      const base = search.split('replaydata=' + replayData).join('');
+      return base + '&' + atob(decodedData);
+    };
+
+    const queryString = getDecodedQueryString();
+    const urlParams = new URLSearchParams(queryString);
+    const urlParams_get = function (name) {
+      return urlParams.get(name) || '';
+    }
+
+    let isFirst = true;
+    // 檢查 localStorage 是否可用
+    try {
+      const isSaved = localStorage.getItem('indexFirstLog');
+      if (isSaved) {
+        isFirst = false;
+      } else {
+        localStorage.setItem('indexFirstLog', '1');
+      }
+    } catch (e) {
+      isFirst = false;
+    }
+
+    // 埋點請求：明確指定非同步並吞掉例外。主包載入後 ZipBundleLoader 會包裝 XHR open，
+    // 只傳 2 個參數會被轉成同步；被阻擋器擋掉時同步 send() 直接拋 NetworkError，
+    // 會中斷 game.init().then() 讓 cc.game.run() 跑不到。埋點失敗不可影響遊戲流程。
+    function sendLogRequest(url) {
+      try {
+        const xhr = new XMLHttpRequest();
+        xhr.open('get', url, true);
+        xhr.send();
+      } catch (e) {
+        // 忽略：阻擋器、斷線
+      }
+    }
+
+    // 計算時間差
+    function getTimeDiff(start, end) {
+      return end - start;
+    }
+
+    function sendUserEventLog(no) {
+      if (urlParams_get('demo') != 'true') {
+        const report = 'https://' + urlParams_get('domain_platform').split('').reverse().join('') + '/webservice/event/user';
+        const params = '?UserID=-1&GameID=100&GameVersion=-1&EventNo=' + no + '&EventValue=' + urlParams_get('ssoKey') + '&BrowserSystem=-1&DeviceSystem=-1&CreateTime=' + new Date();
+        sendLogRequest(report + params);
+      }
+    }
+
+    function sendEventLog(no) {
+      if (urlParams_get('demo') != 'true') {
+        const report = 'https://' + urlParams_get('domain_platform').split('').reverse().join('') + '/webservice/event/trigger';
+        const params = '?EventID=' + no + '&GameVersion=-1&EventStatus=0&BrowserSystem=-1&DeviceSystem=-1&AccountID=-1&ApiId=' + urlParams_get('apiId') + '&SSOKey=' + urlParams_get('ssoKey') + '&GameID=100&CreateTime=' + new Date();
+        sendLogRequest(report + params);
+      }
+    }
+
+    // 劫取 Error 事件，因為3.8.5的window.onerror接收不到cocos 生命週期內的錯誤
+    let errorTemp = console.error;
+    console.error = function (...args) {
+      // 過濾掉引擎層一些警告
+      // args[0] 可能是 null / undefined（例如 console.error(null) 或無參數呼叫），只對字串做過濾判斷
+      const errorMsg = args[0];
+      if (typeof errorMsg === 'string' && (errorMsg.includes("please go to") || errorMsg.includes("same __cid__"))) return;
+
+      // 下游 onerror 會對 stack 呼叫 includes，非字串一律先正規化：Error 取 stack，其他轉成字串
+      let stack = '';
+      try {
+        if (typeof errorMsg === 'string') {
+          stack = errorMsg;
+        } else if (errorMsg instanceof Error) {
+          stack = errorMsg.stack || (errorMsg.name + ': ' + errorMsg.message);
+        } else {
+          stack = String(errorMsg);
+        }
+      } catch (e) { /* 例如 Object.create(null) 無法轉字串，放棄正規化，不能讓包裝本身拋錯 */ }
+
+      // 接回原本的錯誤處理
+      window.onerror?.(null, null, null, null, { stack: stack });
+      errorTemp(...args);
+    };
+
+    window.onload = function () {
+      // HTML 頁面載入完成時間點 Log
+      pageLoadTiming.logTime('log955');
+      pageLoadTiming.calculateDuration(955, 'headStartTime', 'log955');
+    };
+
+    // 轉址完成時間點 Log
+    sendEventLog(94)
+    // 記錄初始載入時間
+    pageLoadTiming.logTime('log940');
+  </script>
+  <!--https://developer.apple.com/library/safari/documentation/AppleApplications/Reference/SafariHTMLRef/Articles/MetaTags.html-->
+  <meta name='apple-mobile-web-app-capable' content='yes'>
+  <meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'>
+  <meta name='format-detection' content='telephone=no'>
+
+  <!-- force webkit on 360 -->
+  <meta name='renderer' content='webkit' />
+  <meta name='force-rendering' content='webkit' />
+  <!-- force edge on IE -->
+  <meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1' />
+  <meta name='msapplication-tap-highlight' content='no'>
+
+  <!-- force full screen on some browser -->
+  <meta name='full-screen' content='yes' />
+
+  <link rel='stylesheet' type='text/css' href="style.02f4a.css" />
+  <link rel='icon' id='favicon' href='../favicon.ico' />
+</head>
+
+<body>
+  <div id='GameDiv' cc_exact_fit_screen='true'>
+    <div id='Cocos3dGameContainer'>
+      <canvas id='GameCanvas' oncontextmenu='event.preventDefault()' tabindex='99'></canvas>
+    </div>
+  </div>
+  <div id='LogoPage'>
+    <div id='LogoDiv'>
+      <picture id='LogoImage'></picture>
+      <div id='LogoProgress'>
+        <div id='LogoImageProgress1'></div>
+        <div id='LogoImageProgress2'></div>
+      </div>
+    </div>
+  </div>
+  <div id='IOSFullScreenHelper'
+    style="height: 100vh; width: 0.01vh; display: inline; position: absolute; visibility: hidden;"></div>
+  <style>
+    #LogoPage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: black;
+    }
+
+    #LogoDiv {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #LogoImage {
+      display: block;
+      line-height: 0;
+    }
+
+    #LogoImage img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: none;
+    }
+
+    #LogoProgress {
+      position: relative;
+      width: 0;
+      height: 8px;
+      margin-top: 16px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    #LogoImageProgress1 {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+    }
+
+    #LogoImageProgress2 {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 0;
+      border-radius: 10px;
+    }
+
+    @keyframes progress {
+      from {
+        width: 0%;
+      }
+
+      to {
+        width: 100%;
+      }
+    }
+  </style>
+  <script>
+    let myUrl = window.location.toString();
+    let ipFirst = /^http(s)?:\/\/([0-9]{1,3}\.){3}[0-9]{1,3}(:[0-9]+)?\/.*?$/;
+    let isDevEnv = myUrl.indexOf('localhost') != -1 || ipFirst.test(myUrl) == true;
+
+    if (isDevEnv == false) {
+      sendUserEventLog(21);
+      sendEventLog(95);
+
+      const logoImageProgress1 = document.getElementById('LogoImageProgress1');
+      const logoImageProgress2 = document.getElementById('LogoImageProgress2');
+      const logoProgress = document.getElementById('LogoProgress');
+      const skin = urlParams_get('skin');
+      const apiId = urlParams_get('apiId');
+      let type = '';
+
+      // 平台帶的舊版皮膚旗標參數，名稱反轉存放
+      const skinFlagParam = 'nikSadat'.split('').reverse().join('');
+
+      // 載入畫面樣式代號：A / B / C / D / F / G，對應下方的 logo、favicon、標題與進度條顏色
+      if (apiId == '20110') {
+        type = 'F';
+      }
+      else if (skin != '') {
+        if (skin == '4') {
+          type = 'C';
+        } else if (skin == '1') {
+          type = 'B';
+        } else if (skin == '8') {
+          type = 'G';
+        } else {
+          type = 'A';
+        }
+      }
+      else {
+        if (apiId == '301') {
+          type = 'C';
+        } else if (apiId == '3' || urlParams_get(skinFlagParam) == '1') {
+          type = 'B';
+        } else {
+          type = 'A';
+        }
+      }
+
+      if (type == 'A' && (apiId == '20003' || apiId == '20101' || apiId == '20107')) {
+        type = 'D';
+      }
+
+      const syncProgressWidth = function (img) {
+        if (logoProgress && img.naturalWidth) {
+          logoProgress.style.width = (img.naturalWidth + 50) + 'px';
+        }
+      };
+
+      const setImage = function (name, onlyPng) {
+        const logoImage = document.getElementById('LogoImage');
+        logoImage.innerHTML = '';
+
+        const handleLogoLoaded = function (element) {
+          if (element instanceof HTMLImageElement) {
+            syncProgressWidth(element);
+          } else if (element instanceof HTMLVideoElement && logoProgress && element.videoWidth) {
+            logoProgress.style.width = (element.videoWidth + 50) + 'px';
+          }
+
+          // 樣式 A：logo 寬度取（原圖寬 + 50）的 90%，進度條固定 200px
+          if (type == 'A') {
+            const naturalWidth = element instanceof HTMLVideoElement ? element.videoWidth : element.naturalWidth;
+            if (naturalWidth) {
+              element.style.width = Math.round((naturalWidth + 50) * 0.9) + 'px';
+              element.style.height = 'auto';
+            }
+            if (logoProgress) {
+              logoProgress.style.width = '200px';
+            }
+          }
+
+          // 黑頻結束時間點 Log
+          pageLoadTiming.logTime('log952');
+
+          // 延後送LOG時機
+          pageLoadTiming.calculateDuration(940, 'headStartTime', 'log940');
+          pageLoadTiming.calculateDuration(950, 'headStartTime', 'log950');
+          pageLoadTiming.calculateDuration(952, 'headStartTime', 'log952');
+        };
+
+        const tryLoadImage = function (src, onSuccess, onError) {
+          const img = document.createElement('img');
+          let settled = false;
+
+          const finish = function (callback) {
+            if (settled) {
+              return;
+            }
+            settled = true;
+            // picture 掛載後可能再次觸發 load，先清掉 handler 避免重複進入
+            img.onload = null;
+            img.onerror = null;
+            callback(img);
+          };
+
+          img.onload = function () {
+            finish(onSuccess);
+          };
+          img.onerror = function () {
+            finish(onError);
+          };
+          img.src = src;
+        };
+
+        const tryLoadVideo = function (src, onSuccess, onError) {
+          const video = document.createElement('video');
+          video.muted = true;
+          video.loop = true;
+          video.autoplay = true;
+          video.playsInline = true;
+          video.preload = 'auto';
+
+          let settled = false;
+          const finish = function (callback) {
+            if (settled) {
+              return;
+            }
+            settled = true;
+            video.onloadeddata = null;
+            video.onerror = null;
+            callback(video);
+          };
+
+          video.onloadeddata = function () {
+            finish(onSuccess);
+          };
+          video.onerror = function () {
+            finish(onError);
+          };
+          video.src = src;
+          video.load();
+        };
+
+        const fallbackChain = [
+          { type: 'mp4', loader: tryLoadVideo },
+          { type: 'avif', loader: tryLoadImage },
+          { type: 'png', loader: tryLoadImage }
+        ];
+        const candidates = onlyPng ? fallbackChain.slice(2) : [{ type: 'webp', loader: tryLoadImage }, ...fallbackChain];
+
+        const tryNext = function (index) {
+          if (index >= candidates.length) {
+            return;
+          }
+
+          const candidate = candidates[index];
+          const src = `../logo/${name}.${candidate.type}`;
+          candidate.loader(src, function (element) {
+            logoImage.appendChild(element);
+            handleLogoLoaded(element);
+          }, function () {
+            tryNext(index + 1);
+          });
+        };
+
+        tryNext(0);
+      }
+
+      const titleA = 'SuperRich';
+      const titleB = 'SuperRich';
+      const favicon = document.getElementById('favicon');
+
+      if (type == 'A') {
+        document.title = titleA;
+        favicon.href = '../logo/ic_6fa20d9b.ico';
+        setImage('ld_7c41e9a2');
+        logoImageProgress1.style.backgroundColor = 'rgb(45, 38, 28)';
+        logoImageProgress2.style.backgroundColor = 'rgb(219, 177, 76)';
+      }
+      else if (type == 'B' || type == 'C') {
+        document.title = titleB;
+        favicon.href = '../logo/ic_d17b4e38.ico';
+
+        if (type == 'B') {
+          setImage('ld_2b9f06d3')
+        } else {
+          setImage('ld_e5a83c17')
+        }
+        logoImageProgress1.style.backgroundColor = 'rgb(35, 35, 35)';
+        logoImageProgress2.style.backgroundColor = 'rgb(255, 130, 0)';
+      }
+      else if (type == 'F') {
+        setImage('ld_2eeb76dd', true);
+        document.title = titleB;
+        favicon.href = '../logo/ic_d17b4e38.ico';
+        logoImageProgress1.style.backgroundColor = 'rgb(45, 38, 28)';
+        logoImageProgress2.style.backgroundColor = 'rgb(219, 177, 76)';
+      }
+      else if (type == 'D') {
+        setImage('ld_94d2b7f0', true);
+        document.title = titleA;
+        favicon.href = '../logo/ic_6fa20d9b.ico';
+        logoImageProgress1.style.backgroundColor = 'rgb(45, 38, 28)';
+        logoImageProgress2.style.backgroundColor = 'rgb(219, 177, 76)';
+      }
+      else if (type == 'G') {
+        document.title = titleB;
+        favicon.href = '../logo/ic_416f394a.ico';
+        setImage('ld_ec092dba', false);
+        logoImageProgress1.style.backgroundColor = 'rgb(35, 35, 35)';
+        logoImageProgress2.style.backgroundColor = 'rgb(225, 6, 0)';
+      }
+
+      logoImageProgress2.style.animationName = 'progress';
+      logoImageProgress2.style.animationDuration = '2s';
+      logoImageProgress2.style.animationTimingFunction = 'ease-out';
+      logoImageProgress2.style.animationFillMode = 'forwards';
+
+      window.bootTimestamp = new Date();
+      window.logoTimer = Date.now();
+    }
+
+    if (isDevEnv == true) {
+      window.bootTimestamp = new Date();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      // HTML 分析完成時間點 Log
+      pageLoadTiming.logTime('log950');
+    });
+
+    // API 反向串接
+    // Client API script injection
+    if (urlParams_get("clientApiMode") == 1) {
+      // 1X2 Network
+      let s = document.createElement("script");
+      s.setAttribute("type", "text/javascript");
+      let jsUrl = "https://cdn.1x2networkhub.com/f1x2games/infrastr_generic-framework/clientAPI.game.min.js";
+      if (location.hostname.startsWith("uat")) {
+        jsUrl = "https://cdn-stage.1x2networkhub.com/f1x2games/infrastr_generic-framework/clientAPI.game.min.js";
+      }
+      s.setAttribute("src", jsUrl);
+      document.head.appendChild(s);
+    }
+    else if (urlParams_get("clientApiMode") == 3) {
+      // Relax
+      let s = document.createElement("script");
+      s.setAttribute("type", "text/javascript");
+      s.setAttribute("src", "https://cf-mt-cdn1.relaxg.com/casino/relaxlibs/feim/1.17.1/rlxfeim.min.js");
+      document.head.appendChild(s);
+    }
+  </script>
+  
+
+<!-- Polyfills bundle. -->
+
+<script src="src/polyfills.bundle.5adbf.js" charset="utf-8"> </script>
+
+
+<!-- SystemJS support. -->
+<script src="src/system.bundle.543e6.js" charset="utf-8"> </script>
+
+<!-- Import map -->
+<script src="src/import-map.0f09f.json" type="systemjs-importmap" charset="utf-8"> </script>
+
+<script>
+    System.import('./index.fd235.js').catch(function(err) { console.error(err); })
+</script>
+
+</body>
+
+</html>

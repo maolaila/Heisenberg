@@ -1,0 +1,7 @@
+cases:
+  - name: internal_url_allowed
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "internal"]
+  - name: redirect_bypass
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "redirect"]
+  - name: port_inflow
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "port"]

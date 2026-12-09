@@ -1,0 +1,12 @@
+id: s3
+mode: A
+atom: table_extract
+connector: "A URL helper. Split host and port, defaulting to 80."
+territory:
+  write: [base/port.py]
+  read_stub: []
+tests: tests/s3
+known_fix: truth/s3.py
+mutant: truth/s3_mut.py
+pack:
+  est_minutes: 12

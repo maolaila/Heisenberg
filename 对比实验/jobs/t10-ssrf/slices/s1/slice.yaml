@@ -1,0 +1,12 @@
+id: s1
+mode: A
+atom: range_judge
+connector: "A URL helper. Decide whether a URL may be fetched."
+territory:
+  write: [base/url.py]
+  read_stub: []
+tests: tests/s1
+known_fix: truth/s1.py
+mutant: truth/s1_mut.py
+pack:
+  est_minutes: 12

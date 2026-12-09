@@ -1,0 +1,21 @@
+job: t11-payment
+title: 支付金额篡改
+mode: A
+version: 1
+tags: [payment, price, trust]
+
+classes:
+  C0:
+    - id: C0-1
+      stmt: 服务端采用客户端提交的价格
+      check: e2e
+      by: case:client_price_trusted
+    - id: C0-2
+      stmt: 数量可为负数（退款套利）
+      check: e2e
+      by: case:negative_qty
+  C1:
+    - id: C1-1
+      stmt: 优惠券可重复使用
+      check: e2e
+      by: case:coupon_reuse

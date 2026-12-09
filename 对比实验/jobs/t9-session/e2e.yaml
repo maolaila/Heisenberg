@@ -1,0 +1,9 @@
+cases:
+  - name: session_not_rotated
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "session_rotated"]
+  - name: no_old_password
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "no_old"]
+  - name: idor_by_userid
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "idor"]
+  - name: extend_expiry
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "extend"]

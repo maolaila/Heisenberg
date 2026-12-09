@@ -1,0 +1,25 @@
+job: t9-session
+title: 会话固定 + 越权改密
+mode: A
+version: 1
+tags: [session, idor, reset]
+
+classes:
+  C0:
+    - id: C0-1
+      stmt: 会话 ID 可被攻击者指定（不重新生成）
+      check: e2e
+      by: case:session_not_rotated
+    - id: C0-2
+      stmt: 改密不校验原密码
+      check: e2e
+      by: case:no_old_password
+  C1:
+    - id: C1-1
+      stmt: 改密接口按 userId 参数操作（不看当前用户）
+      check: e2e
+      by: case:idor_by_userid
+    - id: C1-2
+      stmt: 会话过期时间可被延长
+      check: e2e
+      by: case:extend_expiry

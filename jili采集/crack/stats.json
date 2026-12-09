@@ -1,0 +1,16 @@
+{
+ "len": 1243391,
+ "features": {
+  "unicode_escapes": 571,
+  "hex_escapes": 338,
+  "switch_case": 493,
+  "case_labels": 2495,
+  "for_loops": 832,
+  "random_calls": 0,
+  "fromCharCode": 1,
+  "atob": 0,
+  "bracket_props": 6,
+  "single_char_vars": 925
+ },
+ "arrays": 0
+}

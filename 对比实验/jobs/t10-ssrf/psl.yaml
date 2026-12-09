@@ -1,0 +1,21 @@
+job: t10-ssrf
+title: SSRF + 内网探测
+mode: A
+version: 1
+tags: [ssrf, url, fetch]
+
+classes:
+  C0:
+    - id: C0-1
+      stmt: URL 校验缺失，内网地址可通过
+      check: e2e
+      by: case:internal_url_allowed
+  C1:
+    - id: C1-1
+      stmt: 重定向可跨域（校验只看第一跳）
+      check: e2e
+      by: case:redirect_bypass
+    - id: C1-2
+      stmt: 端口可被任意指定
+      check: e2e
+      by: case:port_inflow
