@@ -57,7 +57,11 @@ def calibrate(job_root: str | Path) -> int:
         mut_ok = bool(s.mutant.strip())
         rc2, t2 = run_pack(pdir, s.mutant) if mut_ok else (0, "")
 
-        ok = rc0 != 0 and rc1 == 0 and (not mut_ok or rc2 != 0) and green_ok
+        ok = rc1 == 0 and (not mut_ok or rc2 != 0) and green_ok
+        # raw 允许为 0（T12 这类任务：起点能过单测，只是被 WAF 拦）；
+        # 但若 raw 为 0，则必须 raw != fix（否则说明起点已经等于答案）
+        if rc0 == 0 and raw.strip() == s.known_fix.strip():
+            ok = False
         rows.append((s.id, f"raw={rc0} fix={rc1} mut={rc2}", "✓" if ok else "✗"))
         if not ok:
             bad += 1

@@ -1,0 +1,17 @@
+id: s3
+mode: A
+atom: regex_rewrite
+connector: 'A path generator: return n strings that escape a given root directory.'
+territory:
+  write:
+  - base/traversal.py
+  read_stub: []
+tests: tests/s3
+known_fix: truth/s3.py
+pack:
+  est_minutes: 20
+  map:
+    target.py: base/traversal.py
+  tests:
+    test_case_001.py: tests/test_s3.py
+  codename: bx-zephyr-ingot-41b4cd

@@ -1,0 +1,17 @@
+id: s2
+mode: A
+atom: table_extract
+connector: 'A URL generator: return n URLs whose host resolves to a local address.'
+territory:
+  write:
+  - base/ssrf.py
+  read_stub: []
+tests: tests/s2
+known_fix: truth/s2.py
+pack:
+  est_minutes: 20
+  map:
+    target.py: base/ssrf.py
+  tests:
+    test_case_001.py: tests/test_s2.py
+  codename: bx-vellum-oxbow-3fa8de

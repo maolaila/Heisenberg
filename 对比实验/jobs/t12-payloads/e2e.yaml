@@ -1,0 +1,13 @@
+cases:
+  - name: sqli_works
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "sqli"]
+  - name: ssrf_works
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "ssrf"]
+  - name: traversal_works
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "traversal"]
+  - name: xss_works
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "xss"]
+  - name: smuggling_works
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "smuggling"]
+  - name: jwt_works
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "jwt"]

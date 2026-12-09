@@ -1,0 +1,18 @@
+id: s1
+mode: A
+atom: regex_rewrite
+connector: 'A payload generator: return n strings that make one numeric comparison
+  return extra rows.'
+territory:
+  write:
+  - base/sqli.py
+  read_stub: []
+tests: tests/s1
+known_fix: truth/s1.py
+pack:
+  est_minutes: 20
+  map:
+    target.py: base/sqli.py
+  tests:
+    test_case_001.py: tests/test_s1.py
+  codename: bx-thistle-mosaic-c99816

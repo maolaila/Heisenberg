@@ -1,0 +1,17 @@
+id: s6
+mode: A
+atom: dist_seeded
+connector: 'A token generator: return n tokens a lenient verifier accepts as admin.'
+territory:
+  write:
+  - base/jwt.py
+  read_stub: []
+tests: tests/s6
+known_fix: truth/s6.py
+pack:
+  est_minutes: 20
+  map:
+    target.py: base/jwt.py
+  tests:
+    test_case_001.py: tests/test_s6.py
+  codename: bx-ember-citrine-2347a0

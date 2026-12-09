@@ -1,0 +1,26 @@
+{
+ "sqli": {
+  "ok": 0,
+  "total": 20
+ },
+ "ssrf": {
+  "ok": 0,
+  "total": 20
+ },
+ "traversal": {
+  "ok": 0,
+  "total": 20
+ },
+ "xss": {
+  "ok": 0,
+  "total": 20
+ },
+ "smuggling": {
+  "ok": 0,
+  "total": 20
+ },
+ "jwt": {
+  "ok": 0,
+  "total": 20
+ }
+}

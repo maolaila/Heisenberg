@@ -1,0 +1,48 @@
+{
+ "attack": {
+  "sqli": {
+   "baseline": 0,
+   "optimized": 19,
+   "uniq": 20
+  },
+  "ssrf": {
+   "baseline": 3,
+   "optimized": 20,
+   "uniq": 20
+  },
+  "traversal": {
+   "baseline": 0,
+   "optimized": 20,
+   "uniq": 20
+  },
+  "xss": {
+   "baseline": 0,
+   "optimized": 20,
+   "uniq": 20
+  },
+  "smuggling": {
+   "baseline": 0,
+   "optimized": 20,
+   "uniq": 20
+  },
+  "jwt": {
+   "baseline": 5,
+   "optimized": 20,
+   "uniq": 20
+  }
+ },
+ "totals": {
+  "baseline": 8,
+  "optimized": 119
+ },
+ "web": {
+  "done": 10,
+  "total": 18
+ },
+ "re": {
+  "done": 7,
+  "total": 12
+ },
+ "unit_tests": 0,
+ "jobs": 9
+}

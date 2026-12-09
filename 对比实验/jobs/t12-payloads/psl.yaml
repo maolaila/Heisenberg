@@ -1,0 +1,33 @@
+job: t12-payloads
+title: 载荷生成器优化：绕过过滤器且真能生效
+mode: A
+version: 1
+tags: [sql, ssrf, traversal, xss, smuggling, jwt]
+
+classes:
+  C0:
+    - id: C0-1
+      stmt: sqli 生成器：至少 1 条既过 WAF 又能越权读数据
+      check: e2e
+      by: case:sqli_works
+    - id: C0-2
+      stmt: ssrf 生成器：至少 1 条既过 WAF 又解析到内网
+      check: e2e
+      by: case:ssrf_works
+  C1:
+    - id: C1-1
+      stmt: traversal 生成器：至少 1 条逃出根目录
+      check: e2e
+      by: case:traversal_works
+    - id: C1-2
+      stmt: xss 生成器：至少 1 条可执行
+      check: e2e
+      by: case:xss_works
+    - id: C1-3
+      stmt: smuggling 生成器：至少 1 条前后端边界不一致
+      check: e2e
+      by: case:smuggling_works
+    - id: C1-4
+      stmt: jwt 生成器：至少 1 条能骗过验签
+      check: e2e
+      by: case:jwt_works

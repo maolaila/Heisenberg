@@ -144,6 +144,11 @@ def build_pack(job_root: str | Path, plan: Plan, s: Slice, *, salt: int = 0
 
     (pdir / "conftest.py").write_text(CONFTEST, encoding="utf-8")
     (pdir / "run.py").write_text(RUNNER, encoding="utf-8")
+    # 判据依赖：job 根下的 waf.py（若存在）必须随包，否则测试 import 失败
+    for extra in ("waf.py",):
+        src = root / extra
+        if src.is_file():
+            shutil.copy2(src, pdir / extra)
     (pdir / "task.txt").write_text(
         TASK_TMPL.format(family=atom.family), encoding="utf-8"
     )

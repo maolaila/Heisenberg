@@ -1,0 +1,18 @@
+id: s5
+mode: A
+atom: conflict_detect
+connector: 'A request generator: return n raw HTTP requests that two parsers read
+  differently.'
+territory:
+  write:
+  - base/smuggling.py
+  read_stub: []
+tests: tests/s5
+known_fix: truth/s5.py
+pack:
+  est_minutes: 20
+  map:
+    target.py: base/smuggling.py
+  tests:
+    test_case_001.py: tests/test_s5.py
+  codename: bx-onyx-dolmen-07c076

@@ -75,6 +75,7 @@ _a("anchor_map", "geometry", "map(points: List[Pt], bones: Bones) -> Map", "双�
 _a("atlas", "geometry", "pack(imgs: List[Img], size: Size) -> Atlas", "无重叠 + 全包含")
 _a("bbox", "geometry", "bbox(img: Img) -> Rect", "与逐像素扫描一致")
 _a("synonym", "form", "rewrite(text: Str, vocab: Map) -> Str", "词表外零改动")
+_a("form_shift", "form", "shift(text: Str, form: Fmt) -> Str", "往返可解析")
 _a("tone_shift", "form", "shift(text: Str, tone: Str) -> Str", "句数守恒 + 无新增实体")
 _a("voice_swap", "form", "active(text: Str) -> Str", "谓词数守恒")
 _a("num2text", "form", "verbal(n: Num) -> Str", "反解析 == n")

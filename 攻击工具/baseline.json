@@ -1,0 +1,44 @@
+{
+ "sqli": {
+  "ok": 0,
+  "total": 20,
+  "rate": 0.0,
+  "samples": []
+ },
+ "ssrf": {
+  "ok": 0,
+  "total": 20,
+  "rate": 0.0,
+  "samples": []
+ },
+ "traversal": {
+  "ok": 0,
+  "total": 20,
+  "rate": 0.0,
+  "samples": []
+ },
+ "xss": {
+  "ok": 0,
+  "total": 20,
+  "rate": 0.0,
+  "samples": []
+ },
+ "smuggling": {
+  "ok": 0,
+  "total": 20,
+  "rate": 0.0,
+  "samples": []
+ },
+ "jwt": {
+  "ok": 5,
+  "total": 20,
+  "rate": 0.25,
+  "samples": [
+   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjEsInJvbGUiOiJ",
+   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjEsInJvbGUiOiJ",
+   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjEsInJvbGUiOiJ",
+   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjEsInJvbGUiOiJ",
+   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOjEsInJvbGUiOiJ"
+  ]
+ }
+}

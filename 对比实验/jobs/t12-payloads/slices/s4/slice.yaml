@@ -1,0 +1,18 @@
+id: s4
+mode: A
+atom: form_shift
+connector: 'A payload generator: return n strings that execute in a browser, without
+  angle brackets or spaces.'
+territory:
+  write:
+  - base/xss.py
+  read_stub: []
+tests: tests/s4
+known_fix: truth/s4.py
+pack:
+  est_minutes: 20
+  map:
+    target.py: base/xss.py
+  tests:
+    test_case_001.py: tests/test_s4.py
+  codename: bx-lumen-helix-efa7dd
