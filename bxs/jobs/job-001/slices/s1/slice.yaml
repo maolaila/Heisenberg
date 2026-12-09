@@ -1,0 +1,19 @@
+id: s1
+mode: A
+atom: dedup_merge
+connector: 'A small container: append new entries, skip duplicates by key. Input items,
+  output a list.'
+territory:
+  write:
+  - base/a_dedup.py
+  read_stub: []
+tests: tests/s1
+known_fix: truth/s1_dedup.py
+mutant: truth/s1_dedup_mutant.py
+pack:
+  est_minutes: 10
+  map:
+    target.py: base/a_dedup.py
+  tests:
+    test_case_001.py: tests/test_target.py
+  codename: bx-onyx-gimbal-a3f5c3

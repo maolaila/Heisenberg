@@ -1,0 +1,19 @@
+id: s3
+mode: A
+atom: align_shape
+connector: 'A normalizer: map an input record to a fixed output shape. Input a dict,
+  output a dict.'
+territory:
+  write:
+  - base/c_payload.py
+  read_stub: []
+tests: tests/s3
+known_fix: truth/s3_payload.py
+mutant: truth/s3_payload_mutant.py
+pack:
+  est_minutes: 8
+  map:
+    target.py: base/c_payload.py
+  tests:
+    test_case_001.py: tests/test_payload.py
+  codename: bx-cinder-eclipse-4d97f4

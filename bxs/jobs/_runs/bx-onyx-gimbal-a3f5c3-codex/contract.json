@@ -1,0 +1,10 @@
+{
+  "sig": "merge(list: List[T], key: Fn) -> List[T]",
+  "judge": "无重复 + 原有全保留",
+  "files": [
+    "target.py"
+  ],
+  "tests": [
+    "test_case_001.py"
+  ]
+}

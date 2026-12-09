@@ -1,0 +1,19 @@
+id: s2
+mode: A
+atom: threshold
+connector: 'A comparator: decide whether a counter has reached a limit. Input two
+  numbers, output a bool.'
+territory:
+  write:
+  - base/b_thresh.py
+  read_stub: []
+tests: tests/s2
+known_fix: truth/s2_thresh.py
+mutant: truth/s2_thresh_mutant.py
+pack:
+  est_minutes: 8
+  map:
+    target.py: base/b_thresh.py
+  tests:
+    test_case_001.py: tests/test_thresh.py
+  codename: bx-torus-lattice-e9b134

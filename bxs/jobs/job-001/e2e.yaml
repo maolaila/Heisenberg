@@ -1,0 +1,19 @@
+﻿cases:
+  - name: one_per_session
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "one_per_session"]
+    expect_rc: 0
+  - name: before_threshold_silent
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "before_threshold"]
+    expect_rc: 0
+  - name: boundary_inclusive
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "boundary"]
+    expect_rc: 0
+  - name: cross_session_independent
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "cross_session"]
+    expect_rc: 0
+  - name: payload_shape
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "payload_shape"]
+    expect_rc: 0
+  - name: same_session_one_event
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "same_session_different_code"]
+    expect_rc: 0

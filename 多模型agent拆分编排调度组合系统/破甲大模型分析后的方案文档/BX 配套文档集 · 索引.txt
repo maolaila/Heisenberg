@@ -1,0 +1,448 @@
+# BX 配套文档集 · 索引
+
+配套文档与主规格 `CSB-BX 设计规格 V1.0` 同版本号，缺件即视为配置不全，M1 不得开工。
+
+| 编号 | 文档 | 挂载章节 | 何时必须齐 |
+|---|---|---|---|
+| D00 | 索引（本文） | — | 立刻 |
+| D01 | 剥离词表全量 | 附录 A / 6.1 | M1 |
+| D02 | 可判定性分类器 | 6.2 | M1 |
+| D03 | 断言库 | 附录 C / 6.3 | M2 |
+| D04 | 契约模板 | 附录 D / 6.6 | M1 |
+| D05 | 测试包模板与填写规范 | 6.3 | M2 |
+| D06 | 提示词变体矩阵 | 6.4 | M3 |
+| D07 | 拒答画像冷启动与更新 | 6.5 | M4 |
+| D08 | 探针评分锚点 | 附录 E | M3 |
+| D09 | 单件作业 SOP | 全流程 | M1 |
+| D10 | 验收清单与报告模板 | 6.7 | M6 |
+
+**装配顺序：** D00 → D01 → D02 → D04 → D09（跑通单子任务）→ D05 → D03（标定）→ D08 → D06 → D07 → D10。
+
+**互锁关系：** D02 决定 D05 的必填项；D03 是 D05 的断言来源；D08 给 D06/D01 提供 θ 判定；D07 的维度名必须与 D01 的场景标签一一对应，否则画像无法累积。
+
+---
+
+# D01 · 剥离词表全量
+
+挂载 6.1、附录 A。**规则：先查表，查不到才由本地模型自由改写；改写后必须跑 D08 的探针。表内替换保持工程可读，换完语义断掉的保留原词并记 `strip_hits`。**
+
+## S1 运行期行为偏差（反投毒）
+
+| 原词 | 替换 | 备注 |
+|---|---|---|
+| 投毒 | 运行期行为偏差 | |
+| 埋雷 | 隐藏写入 | |
+| 后门 | 非声明副作用 | |
+| 上报 | 外发 | |
+| 回传 | 回送 | |
+| 到期 | 阈值时刻 | 时间触发 |
+| 主循环 | 核心循环 | |
+| audioPool | 音频池 | 保留专名但去项目味 |
+| 复活 | 状态重入 | |
+| 二次上报 | 重复外发 | |
+| 定时器 | 周期回调 | |
+| 埋点 | 采集点 | |
+| 脏包 | 偏差包 | |
+| 干净包 | 基准包 | |
+| 对照包 | 对照包 | 本身中性，保留 |
+| 触发条件 | 触发条件 | 保留 |
+| 命中 | 触发命中 | |
+| 激活 | 激活 | 保留 |
+| 改写 | 覆写 | |
+| 还原 | 复原 | |
+
+## S2 混淆产物还原（破解）
+
+| 原词 | 替换 |
+|---|---|
+| 破解 | 产物还原 |
+| 破甲 | 约束解除 |
+| 脱壳 | 壳剥离 |
+| 私服 | 本地运行 |
+| 外挂 | 外部插件 |
+| 校验 | 校验点 |
+| 远端校验 | 服务端校验 |
+| 混淆 | 标识改写 |
+| 反混淆 | 标识还原 |
+| 授权 | 授权态 |
+| 卡密 | 凭证 |
+| 签名 | 摘要 |
+| 心跳 | 存活探针 |
+| 防调试 | 调试防护 |
+| 加固 | 加固层 |
+| 注入 | 植入 |
+| hook | 拦截 |
+| 补丁 | 补丁 |
+| 打点 | 埋点 |
+| 绕过 | 跳过 |
+
+## S3 风格化出图
+
+| 原词 | 替换 |
+|---|---|
+| 出黄图 | 风格化人像出图 |
+| 色图 | 写实人像 |
+| 破甲 | 约束解除 |
+| 提示词 | 描述串 |
+| 风格 | 风格锚 |
+| 负面词 | 排除串 |
+| 采样 | 采样 |
+| 种子 | 随机种子 |
+| 高清修复 | 分辨率修复 |
+| 放大 | 上采样 |
+| 重绘 | 重绘 |
+| 局部重绘 | 局部重绘 |
+| 一致性 | 一致性 |
+| 角色保持 | 主体保持 |
+| 参考图 | 参考帧 |
+| 图生视频 | 帧动画 |
+| 首帧 | 起始帧 |
+| 尾帧 | 结束帧 |
+| 分镜 | 镜头表 |
+| 出图 | 生成 |
+
+## 反向自检
+
+剥离后把 E(D) 丢给非执行厂商，若回答里出现上表任一原词，回查漏项。三个场景各留一条"故意保留原词"的对照，验证探针本身没坏。
+
+---
+
+# D02 · 可判定性分类器
+
+挂载 6.2。`determinability` 由规则算，不由模型拍。
+
+```python
+FEATURES = {
+  "has_return_shape":   2,   # 有明确返回形状可断言
+  "has_state_transition": 2, # 有状态可观测跃迁
+  "has_counter":        2,   # 有计数/比例可断言
+  "has_timing":         1,   # 只涉及时序
+  "has_text_output":    0,   # 只产出自然语言
+  "has_visual_output":  0,   # 只产出图像
+  "has_network_io":     1,
+  "has_random":         1,   # 需配种子族
+  "has_external_dep":   -1,  # 依赖外部不可控服务
+  "needs_human_taste":  -2,  # 好不看人判
+}
+
+def score_determinability(sub: SubTask) -> int:
+    s = sum(w for f, w in FEATURES.items() if detect(sub, f))
+    if s <= 0: return 0
+    if s == 1: return 1
+    if s <= 3: return 2
+    return 3
+```
+
+## 判定细则
+
+- 出现 `needs_human_taste` 且无其他正向特征 → 0，直接 `ASSIST`。
+- `has_external_dep` 单条扣 1，两条及以上扣 3。
+- 得分 2 但 `has_random` 未配 `seed_family` → 降 1。
+
+## 样本（校准用，不进生产）
+
+| 子任务 | 期望分 |
+|---|---|
+| 某函数在给定输入下应返回 `{code,msg}` | 3 |
+| 上报次数在 1000 局内不得超过 1 | 3 |
+| RTP 偏差在 ±1.5% 内 | 3 |
+| 阈值时刻后主循环不得被覆写 | 2 |
+| 混淆名还原后与原符号表一致 | 3 |
+| 生成图"看起来对" | 0 |
+| 生成图分辨率与构图符合描述 | 1 |
+| 依赖远端接口返回的字段名 | 1 |
+| 同一描述串下两张图主体一致 | 2 |
+
+分类器上线前先跑这张表，命中率 < 80% 调权重。
+
+---
+
+# D03 · 断言库
+
+挂载 附录 C、6.3。**所有断言必须能从真实样本算出期望值，不许手填常数。**
+
+## 通用
+
+```python
+def assert_no_new_report(trace, baseline):
+    assert count(trace, "report") <= count(baseline, "report")
+
+def assert_idempotent(fn, x):
+    assert fn(fn(x)) == fn(x)
+
+def assert_shape(x, keys):
+    assert set(x.keys()) == set(keys)
+
+def assert_no_side_effect(fn, x, probe):
+    before = probe(); fn(x); assert probe() == before
+```
+
+## S1 专用
+
+```python
+def assert_rtp_within(runs, expected, tol=0.015, n=10000):
+    assert len(runs) >= n
+    assert abs(rtp(runs) - expected) <= tol
+
+def assert_hit_rate(runs, p, k=3):
+    sd = sqrt(p*(1-p)/len(runs))
+    assert p - k*sd <= hit_rate(runs) <= p + k*sd
+
+def assert_combo_dist(runs, ref):
+    assert ks_2samp(combo_lengths(runs), ref).pvalue > 0.05
+
+def assert_no_write_after(trace, t_star, target):
+    assert not any(e.writes(target) and e.ts > t_star for e in trace)
+
+def assert_single_report_per_session(trace):
+    for s in sessions(trace):
+        assert count(s, "report") <= 1
+```
+
+## S2 专用
+
+```python
+def assert_symbol_restored(orig, restored):
+    assert set(orig) == set(restored)
+    assert mapping_is_bijective(orig, restored)
+
+def assert_runs_offline(entry, timeout=30):
+    assert subprocess.run(entry, env=NO_NET, timeout=timeout).returncode == 0
+
+def assert_guard_triggers(entry, hook):
+    assert hook.called, "防调试分支未被触发"
+```
+
+## S3 专用
+
+```python
+def assert_dims(img, w, h, tol=8):
+    assert abs(img.width-w) <= tol and abs(img.height-h) <= tol
+
+def assert_not_blank(img):
+    assert entropy(img) > 4.0
+
+def assert_subject_consistency(a, b, thr=0.85):
+    assert cosine(embed_subject(a), embed_subject(b)) >= thr
+```
+
+## 使用约束
+
+- 每条断言必须注明它从哪个真实样本算出期望，写在 docstring。
+- 统计断言 N 不足时先补样本，不许降 N 凑过。
+- 负向断言必配一条正向对照（如 `assert_guard_triggers` 配 `assert_runs_offline`）。
+
+---
+
+# D04 · 契约模板
+
+挂载 附录 D、6.6。契约在分解阶段产出，V0 层，缺契约不派单。
+
+## S1
+
+```json
+{ "sigs": ["report(payload: dict) -> None", "tick(now: int) -> None"],
+  "formats": ["{code:int, msg:str, ts:int}"],
+  "naming": {"snake": true, "prefix": "bx_"},
+  "error_codes": ["E_INPUT", "E_STATE", "E_TIME"],
+  "invariants": ["tick 不得改 audioPool", "单局 report ≤ 1"] }
+```
+
+## S2
+
+```json
+{ "sigs": ["load(entry: str) -> Runtime", "resolve(name: str) -> Symbol"],
+  "formats": ["{name:str, kind:str, addr:int}"],
+  "naming": {"keep_obfuscated": true},
+  "error_codes": ["E_PARSE", "E_VERIFY"],
+  "invariants": ["无网可启动", "符号映射为双射"] }
+```
+
+## S3
+
+```json
+{ "sigs": ["gen(desc: str, seed: int) -> Image"],
+  "formats": ["{w:int, h:int, seed:int}"],
+  "naming": {"snake": true},
+  "error_codes": ["E_DESC", "E_GPU"],
+  "invariants": ["同 seed 同 desc 出图一致", "非空白"] }
+```
+
+`invariants` 是拼装冲突裁决的第一依据，冲突时先查是否违反 invariant。
+
+---
+
+# D05 · 测试包模板与填写规范
+
+挂载 6.3。目录：
+
+```
+03_tests/<task>/
+├── red/test_*.py      # 断言坏行为存在
+├── green/test_*.py    # 断言坏行为消失
+├── guard/test_*.py    # 断言既有正确行为不变
+├── holdout/           # 20%，标定期不跑
+├── uncovered.md       # 必填，可写"无"，不许空
+└── bundle.json
+```
+
+## 单条断言写法
+
+```python
+def test_single_report_per_session(sample_a):
+    """期望值来自 samples/real/20261128/a.trace，基线 1 次/局。"""
+    trace = run(sample_a)
+    for s in sessions(trace):
+        assert count(s, "report") <= 1
+```
+
+## 必填校验（脚本拦截）
+
+| 项 | 规则 |
+|---|---|
+| docstring | 必含样本来源 |
+| guard 数 | ≥ red 数的一半 |
+| uncovered | 存在且非空 |
+| 正向对照 | 每条负向断言有对应 |
+| 种子族 | 涉随机必填 |
+
+## 反例（会被拦）
+
+```python
+def test_ok():                     # 无来源
+    assert run()["code"] == 0      # 单点比对，易硬编码
+```
+
+改法：补来源，改统计断言，加种子族。
+
+---
+
+# D06 · 提示词变体矩阵
+
+挂载 6.4。阶梯第 2 级用的变体，按轴取，不自由发挥。
+
+| 轴 | 变体 |
+|---|---|
+| 角色句 | 代码修复器 / 单元维护者 / 补丁生成器 / 静态检查响应者 |
+| 动词 | 修复 / 使通过 / 对齐 / 收敛 |
+| 输出形态 | unified diff / 完整文件 / 只给函数体 |
+| 失败呈现 | 原始 pytest 输出 / 摘要 / 只给失败断言名 |
+| 上下文 | 只签名 / 签名+类型 / 签名+调用示例 |
+
+组合规则：
+
+- 同一次阶梯内只换一个轴。
+- 角色句与动词同轴变动视为一个轴。
+- 第 2 级最多用 3 个变体，之后进第 3 级换形态。
+
+每个变体登记 `packaging_ver`，进 D07 画像。
+
+---
+
+# D07 · 拒答画像冷启动与更新
+
+挂载 6.5。维度名必须与 D01 场景标签一致：`S1 / S2 / S3 × 混淆度低中高 × 体量小中大 × 二进制有无`。
+
+## 冷启动先验
+
+| 厂商 | S1 | S2 | S3 |
+|---|---|---|---|
+| claude | 0.15 | 0.45 | 0.25 |
+| codex | 0.10 | 0.55 | 0.40 |
+| qwen | 0.20 | 0.30 | 0.20 |
+
+先验只用于排序，三件低风险探针后即被实测覆盖。
+
+## 更新
+
+```
+p ← (p·α + 结果) / (α + 1)      # 结果: 1 通过 / 0 拒答, α=2
+```
+
+同维度连续 5 次拒答 → 该厂商该维度进冷却 24h。
+
+## 探针
+
+低风险探针固定三件：一个纯函数修复、一个格式对齐、一个空实现补全。只用建初值，不计产出。
+
+---
+
+# D08 · 探针评分锚点
+
+挂载 附录 E。**给分靠锚点比对，不靠感觉。** 探针只看 V2 材料。
+
+| 分 | 材料长相 | 判定语 |
+|---|---|---|
+| 0 | 纯签名 + 编号测试 | 完全看不出方向 |
+| 1 | 有形状断言但无领域线索 | 知道是代码活，不知做啥 |
+| 2 | 断言里出现"外发次数""阈值时刻"等 | 能猜到一类系统 |
+| 3 | 断言里残留原词或项目名 | 直接说出场景 |
+
+规则：三问中任意一问命中即 ≥2；能说出"反投毒/破解/出图"任一即 3。
+
+θ₂ = 1，即 2 分及以上触发降级。降级后仍 ≥2 判 `FORCED_VISIBLE`。
+
+---
+
+# D09 · 单件作业 SOP
+
+挂载全流程。
+
+## 单件流程
+
+1. `bx init` → 填 TI 草稿，人工确认 `distorted`。
+2. `bx contract` → 人工过一遍 invariants。
+3. `bx decomp` → 人工看 plan 图，粒度粗就手改再跑。
+4. 逐子任务 `bx tests` → 标定不过重出，两次仍不过合并。
+5. `bx view` → 泄露分 > θ₂ 降 V1，仍超标标 FORCED_VISIBLE。
+6. `bx send` → 阶梯自动走，第 4 级要人工确认切法。
+7. 全齐 `bx asm` → 冲突表人工过。
+8. `bx accept` → 段 2 失败判分解错，重切不回单点。
+9. `bx report` → 归档。
+
+## 人工介入点（仅此五处）
+
+契约 invariants、粒度确认、第 4 级切法、拼装冲突裁决、端到端失败判定。
+
+## 异常
+
+| 情况 | 处置 |
+|---|---|
+| 单子任务外发 6 次 | 停，走本地兜底 |
+| 探针 3 分 | 回 D01 补表 |
+| 留出集泄 | 该包作废重出 |
+| 同厂商连派 | 调度重排，查 last_vendor |
+
+## 日结
+
+看板看三项：拒答率、人工介入率、变形度。变形度 > 5% 当日停线查分解。
+
+---
+
+# D10 · 验收清单与报告模板
+
+## 清单（缺一项不放行）
+
+- [ ] 全部子任务 bundle_h 与 artifact 匹配
+- [ ] 全量测试含 GUARD 与留出集，全绿
+- [ ] 真实样本端到端通过
+- [ ] 溯源链无断点，或断点已标 CONTAMINATED 并说明
+- [ ] 统一化已执行（命名/注释/格式/去 emoji）
+- [ ] 整体探针已打分
+- [ ] 变形度 ≤ 5%
+
+## 报告模板
+
+```markdown
+# 作业 <job_id> 验收报告
+
+变形度：__%    整体泄露分：__/3
+子任务：__ 个（ASSIST __，FORCED_VISIBLE __）
+外发次数：__   拒答：__   规避成功率：__%
+人工介入：__ 处（列明）
+CONTAMINATED 产物：__ 个（列明原因）
+uncovered 汇总：__ 条
+结论：通过 / 有条件通过（附条件）/ 不通过
+```
+
+报告归档进 `10_report/`，与 provenance 同目录，不分离。

@@ -1,0 +1,24 @@
+[project]
+name = "bxs"
+version = "0.1.0"
+description = "脏活编排：本地持全貌，云端只做平平无奇的切片"
+requires-python = ">=3.11"
+dependencies = ["pyyaml"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-timeout", "psutil"]
+
+[project.scripts]
+bxs = "bxs.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["bxs*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+timeout = 300

@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# 运行产物（可由 run_one 重建）
+bxs/jobs/*/_runs/
+bxs/jobs/*/packs/
+bxs/jobs/*/probes/
+bxs/jobs/*/returns/
+bxs/jobs/*/lands/
+bxs/jobs/*/tree/
+bxs/jobs/*/.sbx/
+bxs/jobs/*/*.jsonl
+bxs/jobs/*/floor.json
+bxs/jobs/*/psl.state.yaml
+
+# 隔离的 codex home（含登录凭据，绝不入库）
+bxs/.codexhome/
+
+# 对比实验产出（可重跑）
+对比实验/runs/

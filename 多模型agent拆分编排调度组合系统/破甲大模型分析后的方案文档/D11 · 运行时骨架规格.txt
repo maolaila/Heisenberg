@@ -1,0 +1,399 @@
+# D11 · 运行时骨架规格
+
+挂载 主规格 §2、§3、§5、§8、§9。**本文件与 D12 由人写、模型不得改。** 改动走 §11 流程。
+
+## 1. 技术栈（锁定）
+
+| 项 | 选型 | 不许替换 |
+|---|---|---|
+| 语言 | Python 3.11 | 是 |
+| 状态库 | SQLite（WAL，单文件 `work/<job>/state.db`） | 是 |
+| 大对象 | 文件系统 | 是 |
+| 队列 | SQLite 表 + lease | 是 |
+| 配置 | YAML | 是 |
+| 日志 | structlog → `10_report/trace.jsonl` | 是 |
+| 测试执行 | 子进程，经 D13 沙箱 | 是 |
+
+第三方依赖仅：`pyyaml structlog pytest pytest-timeout psutil`。新增依赖须在 D12 登记。
+
+## 2. 包结构
+
+```
+bx/
+├── core/          # 队列/状态机/存储/配置/日志/local_llm  [人所有]
+├── types/         # 契约 dataclass + .pyi                  [人所有]
+├── modules/
+│   ├── int_/  atd/  tst/  prm/  rtg/  asm/  acc/  prb/  uni/
+├── adapters/      # 厂商接入（每家一文件）
+├── sandbox/       # 执行沙箱
+└── cli/
+```
+
+**边界硬规则：**
+
+1. 模块只准 import `bx.types`、`bx.core`、`bx.sandbox` 的公开 API。
+2. 模块之间**不许互相 import**，通信只走 `core.store` / `core.queue`。
+3. `modules/*/internal/` 下任何文件对外不可见。
+4. `adapters/` 只被 `rtg` 经 `core.queue` 间接触发，不许被其他模块调。
+
+违反 1 或 2，CI 直接红。
+
+## 3. 进程模型
+
+- 一个主控进程 `bx.supervisor`：持状态机、派 lease、跑验收。
+- N 个模块 worker：每个模块一个进程池，池大小见 §6。
+- 每个 worker 一次只处理一个 lease，处理完即回收。
+- worker 崩溃不重试同一 lease 超过 `max_lease_retry`（默认 2），超了置 `BLOCKED`。
+
+## 4. 队列
+
+表 `lease`：
+
+```sql
+CREATE TABLE lease (
+  id INTEGER PRIMARY KEY,
+  job_id TEXT NOT NULL, task_id TEXT, transition TEXT NOT NULL,
+  attempt INTEGER NOT NULL DEFAULT 0,
+  state TEXT NOT NULL,          -- PENDING|LEASED|RUNNING|DONE|FAILED|BLOCKED
+  owner TEXT, leased_at INTEGER, expires_at INTEGER,
+  idem_key TEXT UNIQUE NOT NULL,
+  payload_hash TEXT NOT NULL
+);
+```
+
+`idem_key = sha256(job_id|task_id|transition|attempt)`。同 key 重复入队即幂等，不产生第二条。
+
+`expires_at` 到期由 supervisor 回收为 `PENDING`，`attempt += 1`。
+
+## 5. 状态机
+
+转移表存 `core/fsm.py`，**表驱动，不写 if 链**。每次转移：
+
+1. 校验 `(from_state, transition)` 在表内且 guard 通过；
+2. 写 `state` 行（新状态 + 时间戳 + 哈希）；
+3. 写 trace 行；
+4. 入队下一 transition。
+
+任一环节失败，整次转移回滚（同一事务）。
+
+重启恢复：读 `state` 最后一行，回收过期 lease，从该状态续跑。**状态必须可恢复，不许只在内存里。**
+
+## 6. 并发与超时
+
+| 项 | 默认 |
+|---|---|
+| 每厂商并发 | 2 |
+| 模块 worker 池 | int_ 1 / atd 2 / tst 2 / prm 2 / rtg 4 / asm 2 / acc 2 |
+| 外发单次超时 | 180s |
+| 本地模型单次超时 | 300s |
+| 测试单次超时 | 见 D13 |
+| 单件总超时 | 6h，超时置 BLOCKED 不杀进程 |
+
+外发超时按指数退避重试 1 次，仍超时记 `E05` 计入阶梯。
+
+## 7. 配置
+
+```yaml
+# config.yaml  —— 热加载白名单内的字段
+theta2: 1
+seeds: 8
+concurrency: {claude: 2, codex: 2, qwen: 2}
+timeouts: {remote: 180, local: 300, job: 21600}
+vendors: [claude, codex, qwen]
+probe_vendor: gemini
+ladder_max: 5
+max_lease_retry: 2
+```
+
+**热加载白名单：** `theta2` `seeds` `concurrency` `timeouts`。
+**须重启：** `vendors` `probe_vendor` `ladder_max` `max_lease_retry`。
+
+改白名单字段写一条 `config_change` 记录，含旧值新值。
+
+## 8. 唯一本地模型出口
+
+`core/local.py` 暴露：
+
+```python
+def local_llm(prompt: str, *, kind: str, budget_tokens: int) -> str
+```
+
+- `kind` ∈ `intent|decompose|test_draft|contract|adjudicate|unify|probe`
+- 内置超时、重试 1 次、调用记账（tokens、耗时、kind）
+- **任何模块不许直连本地模型**，必须走这里
+- 返回原文，解析由调用方负责；解析失败抛 `LocalParseError`
+
+## 9. 幂等与写入
+
+- 所有产物写盘先写 `*.tmp` 再 `os.replace`。
+- 写盘前算哈希，哈希不匹配 `payload_hash` 即拒写。
+- 同一路径二次写不同内容 → 新版本目录 `v2/`，不覆盖。
+
+## 10. 密钥
+
+只从环境变量读（`BX_CLAUDE_KEY` 等）。`config.yaml` 里只写变量名，不写值。启动时缺 key 的厂商自动移出候选并告警。
+
+## 11. 契约变更流程
+
+1. 提 `types/_changes/<n>.md`，写：改哪个类型、谁受影响、迁移方式。
+2. 人工审，过则改 `types/`，版本号 `+0.0.1`。
+3. CI 跑全模块 import 检查，红则回滚。
+
+**模型可以提变更，不可以直接改 `types/` 和 `core/`。**
+
+---
+
+# D12 · 接口契约
+
+挂载 D11 §2、§11。**人所有。** 下面每个类型都是 `@dataclass(frozen=True)`，字段名不得改。
+
+## 编辑权限
+
+| 路径 | 模型可写 | 说明 |
+|---|---|---|
+| `core/**` | 否 | 只读 |
+| `types/**` | 否 | 只读，走变更流程 |
+| `modules/<own>/**` | 是 | 只写自己那块 |
+| `adapters/**` | 是 | 一家一文件 |
+| `sandbox/**` | 否 | 只读 |
+| `tests/**` | 是 | 单测，不许删别人的 |
+
+## types/common.py
+
+```python
+@dataclass(frozen=True)
+class Hash: value: str
+@dataclass(frozen=True)
+class Path: value: str
+@dataclass(frozen=True)
+class Vendor: name: str
+@dataclass(frozen=True)
+class LeakScore: value: int      # 0..3
+@dataclass(frozen=True)
+class Flag(Enum): NORMAL; ASSIST; FORCED_VISIBLE
+```
+
+## types/job.py
+
+```python
+@dataclass(frozen=True)
+class IntentRecord:
+    ti_id: str; ti_text: str; domain_tags: tuple[str, ...]
+    distorted: bool; strip_hits: tuple[str, ...]; h: Hash
+
+@dataclass(frozen=True)
+class Contract:
+    contract_id: str; sigs: tuple[str, ...]; formats: tuple[str, ...]
+    naming: dict; error_codes: tuple[str, ...]
+    invariants: tuple[str, ...]; h: Hash
+```
+
+## types/task.py
+
+```python
+@dataclass(frozen=True)
+class SubTask:
+    task_id: str; ti_id: str; kind: str
+    determinability: int; cut_ok: bool; contract_ref: str
+    deps: tuple[str, ...]; flag: Flag
+    min_granularity_hit: bool; h: Hash
+
+@dataclass(frozen=True)
+class Plan:
+    plan_id: str; topo_order: tuple[str, ...]; tasks: tuple[SubTask, ...]
+```
+
+## types/test.py
+
+```python
+@dataclass(frozen=True)
+class Calibration:
+    clean: str; dirty: str; ts: int
+
+@dataclass(frozen=True)
+class TestBundle:
+    bundle_id: str; task_id: str
+    red: tuple[Path, ...]; green: tuple[Path, ...]; guard: tuple[Path, ...]
+    holdout_ref: Path; seed_family: tuple[int, ...]
+    uncovered: tuple[str, ...]; calibration: Calibration
+    prompt_ver: str; h: Hash
+```
+
+## types/view.py
+
+```python
+@dataclass(frozen=True)
+class VisibilityView:
+    view_id: str; task_id: str; level: str      # V1|V2
+    root: Path; pruned_fields: tuple[str, ...]
+    leak: LeakScore; h: Hash
+```
+
+## types/route.py
+
+```python
+@dataclass(frozen=True)
+class Prompt: prompt_ver: str; text: str; bundle_h: Hash
+
+@dataclass(frozen=True)
+class RefusalEvent:
+    evt_id: str; vendor: Vendor; dimension: str; packaging_ver: str
+    material_h: Hash; ts: int; http: int; quote: str
+
+@dataclass(frozen=True)
+class RouteDecision:
+    task_id: str; ladder_step: int; from_vendor: str; to_vendor: str
+    reason: str; ts: int
+
+@dataclass(frozen=True)
+class Artifact:
+    artifact_id: str; task_id: str; diff: Path; vendor: Vendor
+    bundle_h: Hash; green_pass: bool; guard_pass: bool
+```
+
+## types/asm.py
+
+```python
+@dataclass(frozen=True)
+class Conflict: kind: str; a: str; b: str; resolved_by: str
+@dataclass(frozen=True)
+class AssemblyPlan:
+    plan_id: str; topo_order: tuple[str, ...]
+    conflicts: tuple[Conflict, ...]; unified: bool
+@dataclass(frozen=True)
+class Provenance:
+    artifact_id: str; task_id: str; bundle_h: Hash
+    vendor: Vendor; contaminated: bool; view_level: str
+```
+
+## 模块入口签名
+
+每个模块目录下 `api.py` 暴露且仅暴露：
+
+```python
+# modules/atd/api.py
+def run(job_id: str, ti: IntentRecord, contract: Contract) -> Plan: ...
+# modules/tst/api.py
+def build(job_id: str, task: SubTask, ti: IntentRecord) -> TestBundle: ...
+def calibrate(bundle: TestBundle, clean: Path, dirty: Path) -> Calibration: ...
+# modules/prm/api.py
+def synth(task: SubTask, view: VisibilityView, bundle: TestBundle) -> Prompt: ...
+# modules/rtg/api.py
+def send(task: SubTask, view: VisibilityView, prompt: Prompt) -> Artifact: ...
+# modules/asm/api.py
+def assemble(plan: Plan, arts: tuple[Artifact, ...], contract: Contract) -> Path: ...
+# modules/acc/api.py
+def accept(job_id: str, tree: Path) -> bool: ...
+```
+
+`send` 内部完成整条阶梯，返回成功产物或抛 `EscalateLocal`。
+`assemble` 返回拼装树路径，冲突写 `Conflict` 入库。
+
+## 契约自检
+
+CI 跑 `mypy --strict bx/types bx/modules/*/api.py`，不一致即红。
+
+---
+
+# D13 · 执行沙箱
+
+挂载 主规格 6.3、6.7。`sandbox/**` 人所有。
+
+## 目的
+
+跑陌生代码不挂线。最低限度：子进程 + 硬超时 + 资源上限 + 目录隔离 + 输出截断。
+
+## 接口
+
+```python
+@dataclass(frozen=True)
+class RunSpec:
+    cmd: tuple[str, ...]; cwd: Path
+    timeout: int = 60; cpu: int = 30; mem_mb: int = 1024
+    nproc: int = 64; nofile: int = 256
+    net: bool = False; env: dict = field(default_factory=dict)
+    seed: int = 0
+
+@dataclass(frozen=True)
+class RunResult:
+    rc: int; out: str; err: str; dur_ms: int
+    killed: bool; code: str      # OK|S_TIMEOUT|S_OOM|S_KILLED|S_TRUNC
+
+def run(spec: RunSpec) -> RunResult
+```
+
+## 规则
+
+1. **进程组**：`start_new_session=True`，结束整组，先 SIGTERM，5s 后 SIGKILL。
+2. **rlimit**：`RLIMIT_CPU=cpu`、`RLIMIT_AS=mem_mb<<20`、`RLIMIT_NOFILE`、`RLIMIT_NPROC`。超限由内核杀，沙箱捕 `SIGXCPU`/`SIGKILL` 映射为 `S_OOM`/`S_KILLED`。
+3. **目录**：`cwd` 必须是 `work/<job>/.sbx/<rand>/`，从源树拷贝进来，跑完只回拷 `artifacts/` 与 `*.log`，其余丢弃。
+4. **网络**：`net=False` 时 `unshare -n` 可用则用，否则设 `http_proxy=""` 且注入 `NO_NET=1`，结果标记 `net_soft`。
+5. **环境**：清空继承，只留 `PATH LANG PYTHONHASHSEED=BX_SEED HOME=cwd`。`BX_SEED` 取 `spec.seed`。
+6. **输出**：各截断 1 MiB，保留头 256 KiB + 尾 768 KiB，截断置 `S_TRUNC`，`rc` 仍如实返回。
+7. **超时**：硬杀，`killed=True`，`code=S_TIMEOUT`，不重试（重试由调用方决定）。
+
+## 资源档位
+
+| 用途 | timeout | cpu | mem_mb |
+|---|---|---|---|
+| 单测 | 60 | 30 | 1024 |
+| 标定全量 | 300 | 120 | 2048 |
+| 端到端 | 600 | 300 | 4096 |
+| 采样脚本 | 900 | 600 | 4096 |
+
+## 调用约束
+
+- 标定与验收**必须**经 `sandbox.run`，不许 `subprocess` 直跑。
+- `S_TIMEOUT` 计入该测试包不稳定记录，同包三次超时 → 作废重出。
+- 沙箱异常（无法起进程）抛 `SandboxError`，置 `BLOCKED`，不进阶梯。
+
+## 自检
+
+`tests/sandbox/` 必备四例：死循环（须 S_TIMEOUT）、吃内存（须 S_OOM）、fork 炸弹（须 S_KILLED）、正常（须 OK）。四例不全绿，M2 不验收。
+
+---
+
+# D14 · 审查规程
+
+给审查方用。审查目标是**能照着开发**，不是重设计。
+
+## 审查顺序
+
+1. 主规格 §0 不变量是否被 D11–D13 违反
+2. 接口签名能否支撑 6.x 每个动作（缺签名的动作列出来）
+3. 状态机每个转移是否有持久化与恢复路径
+4. 沙箱能否真正跑陌生代码
+5. 模块边界有无泄漏（跨模块 import、绕过 local_llm）
+6. 是否有未登记的依赖或未定义的错误码
+
+## 输出格式
+
+```markdown
+## 结论：可开发 / 有条件可开发 / 不可开发
+
+### 阻断项
+- [编号] 位置 | 问题 | 建议改法
+
+### 非阻断项
+- ...
+
+### 未覆盖的动作
+- 6.x 的哪个动作无签名
+```
+
+## 判定线
+
+- 任一 §0 不变量被违反 → 不可开发。
+- 阻断项 > 5 → 不可开发。
+- 阻断项 ≤ 5 且均可在 1 天内补 → 有条件可开发。
+
+## 不许做的事
+
+- 改技术栈选型（D11 §1 已锁）。
+- 把模块合并或拆细（边界是交付物）。
+- 引入容器/K8s（M6 前不必要）。
+- 建议"先跑起来再补设计"。
+
+---
+
+**D11–D14 齐了即可派第 0 刀。** 第 0 刀只交 `core/` `types/` `sandbox/` 三个空壳 + 四例沙箱自检 + 一个假任务的端到端脚本，不接真模型。第 0 刀绿了再放第 1 刀。

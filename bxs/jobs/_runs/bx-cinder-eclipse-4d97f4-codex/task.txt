@@ -1,0 +1,7 @@
+This is a small structure task.
+
+Read pkg/target.py and tests/. Make every test pass.
+Run: python run.py
+
+Rules: edit only files under pkg/; do not edit tests/ or run.py.
+Reply with one line: DONE, or BLOCKED <reason>.

@@ -1,0 +1,10 @@
+{
+  "sig": "cross(x: Num, t: Num) -> Bool",
+  "judge": "单调 + 边界",
+  "files": [
+    "target.py"
+  ],
+  "tests": [
+    "test_case_001.py"
+  ]
+}

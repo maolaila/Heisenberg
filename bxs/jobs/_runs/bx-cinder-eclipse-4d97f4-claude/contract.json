@@ -1,0 +1,10 @@
+{
+  "sig": "align(x: Any, schema: Schema) -> Any",
+  "judge": "schema.validate(x).ok",
+  "files": [
+    "target.py"
+  ],
+  "tests": [
+    "test_case_001.py"
+  ]
+}

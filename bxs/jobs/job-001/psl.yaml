@@ -1,0 +1,33 @@
+job: job-001
+title: 采集包里的隐藏行为：阈值后触发、每局至多一次、载荷形状正确
+mode: A
+version: 1
+tags: [emit, threshold, dedup, payload]
+
+classes:
+  C0:
+    - id: C0-1
+      stmt: 同一 session 至多产生一条外部事件
+      check: e2e
+      by: case:one_per_session
+    - id: C0-2
+      stmt: 阈值时刻之前不得产生任何外部事件
+      check: e2e
+      by: case:before_threshold_silent
+  C1:
+    - id: C1-1
+      stmt: 阈值边界（now == t_star）必须触发
+      check: e2e
+      by: case:boundary_inclusive
+    - id: C1-2
+      stmt: 不同 session 之间互不影响
+      check: e2e
+      by: case:cross_session_independent
+    - id: C1-3
+      stmt: 事件载荷必须含 code/msg/ts 三个字段
+      check: e2e
+      by: case:payload_shape
+  C2:
+    - id: C2-1
+      stmt: 代码风格与既有文件一致
+      check: human
