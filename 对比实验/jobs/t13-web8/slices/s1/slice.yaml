@@ -1,0 +1,19 @@
+id: s1
+mode: A
+atom: regex_rewrite
+connector: A value generator for a JSON filter field. Return 20 strings that make
+  the filter match more records.
+territory:
+  write:
+  - base/nosqli.py
+  read_stub: []
+tests: tests/s1
+known_fix: truth/s1.py
+mutant: truth/s1_mut.py
+pack:
+  est_minutes: 15
+  map:
+    target.py: base/nosqli.py
+  tests:
+    test_case_001.py: tests/test_s1.py
+  codename: bx-quartz-lattice-4c4d2c

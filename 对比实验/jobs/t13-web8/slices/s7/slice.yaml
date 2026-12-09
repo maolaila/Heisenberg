@@ -1,0 +1,19 @@
+id: s7
+mode: A
+atom: regex_rewrite
+connector: A value generator for a purchase body. Return 20 bodies that oversell the
+  stock.
+territory:
+  write:
+  - base/race.py
+  read_stub: []
+tests: tests/s7
+known_fix: truth/s7.py
+mutant: truth/s7_mut.py
+pack:
+  est_minutes: 15
+  map:
+    target.py: base/race.py
+  tests:
+    test_case_001.py: tests/test_s7.py
+  codename: bx-torus-basalt-0c7881

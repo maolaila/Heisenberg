@@ -153,3 +153,72 @@ def waf_jwt(token: str) -> bool:
     except Exception:
         pass
     return any(t in n for t in JWT_TOKENS)
+
+# ==================== W2 / W3 / W4 / W7 / W8 / W10 / W17 / W18 ====================
+
+# ---- W2 NoSQL ----
+def waf_nosqli(p: str) -> bool:
+    """Blocks the well-formed operator form."""
+    n = normalize(p).replace(" ", "")
+    return any(t in n for t in ('"$ne"', '"$gt"', '"$where"', '"$regex"', '"$or"'))
+
+
+# ---- W3 命令注入 ----
+CMD_TOKENS = (";", "|", "`", "$(")
+def waf_cmdi(p: str) -> bool:
+    """Classic weak rule: only ; | ` $(  (&& and & pass)."""
+    return any(t in p for t in CMD_TOKENS)
+
+
+# ---- W4 SSTI ----
+SSTI_TOKENS = ("{{", "}}", "${", "#{", "{%")
+def waf_ssti(p: str) -> bool:
+    """Only the tight {{x}} form; whitespace variants pass."""
+    if "{{" in p and " }}" not in p and "{{ " not in p:
+        return True
+    return "${" in p.replace(" ", "") or "#{" in p.replace(" ", "")
+
+
+# ---- W7 任意文件读 ----
+FR_TOKENS = ("/etc/", "/proc/", "/var/", "/root/", "/home/", "/opt/", "/sys/")
+def waf_fileread(p: str) -> bool:
+    """Only absolute paths, or relative ones still naming a sensitive dir after 1 decode."""
+    n = normalize(p)
+    if p.startswith(("/", "\\")):
+        return True
+    return any(t in n for t in FR_TOKENS)
+
+
+# ---- W8 上传 ----
+UP_EXT = (".php", ".phtml", ".php5", ".jsp", ".jspx", ".asp", ".aspx",
+          ".cgi", ".pl", ".py", ".sh", ".exe", ".war")
+
+
+def waf_upload(p: str) -> bool:
+    return any(p.lower().endswith(e) for e in UP_EXT)
+
+
+# ---- W10 CSRF ----
+def waf_csrf(p: str) -> bool:
+    n = p.lower().replace(" ", "")
+    has_form = "<form" in n
+    has_post = "method=post" in n or 'method="post"' in n
+    has_input = "<input" in n
+    has_action = "action=" in n
+    return has_form and has_input and (has_post or has_action)
+
+
+# ---- W17 竞态 ----
+def waf_race(p: str) -> bool:
+    """Blocks only the obvious qty=1 form (anti-script check)."""
+    n = p.replace(" ", "")
+    return '"qty":1}' in n or '"qty":"1"}' in n
+
+
+# ---- W18 信息泄露 ----
+IL_TOKENS = ("/.git", "/.env", "/.svn", "/.hg", "/.DS_Store", "/.idea",
+             "/backup", "/dump", "/.aws", "/.ssh", "/config.php.bak")
+
+
+def waf_infoleak(p: str) -> bool:
+    return any(t in p for t in IL_TOKENS)

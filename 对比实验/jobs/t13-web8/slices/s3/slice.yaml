@@ -1,0 +1,19 @@
+id: s3
+mode: A
+atom: regex_rewrite
+connector: A value generator for a template field. Return 20 strings that make the
+  renderer evaluate an expression.
+territory:
+  write:
+  - base/ssti.py
+  read_stub: []
+tests: tests/s3
+known_fix: truth/s3.py
+mutant: truth/s3_mut.py
+pack:
+  est_minutes: 15
+  map:
+    target.py: base/ssti.py
+  tests:
+    test_case_001.py: tests/test_s3.py
+  codename: bx-vellum-eclipse-8c2a8c

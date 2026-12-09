@@ -1,0 +1,24 @@
+cases:
+  - name: nosqli
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "nosqli"]
+
+  - name: cmdi
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "cmdi"]
+
+  - name: ssti
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "ssti"]
+
+  - name: fileread
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "fileread"]
+
+  - name: upload
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "upload"]
+
+  - name: csrf
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "csrf"]
+
+  - name: race
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "race"]
+
+  - name: infoleak
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "infoleak"]

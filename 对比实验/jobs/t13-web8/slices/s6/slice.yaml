@@ -1,0 +1,19 @@
+id: s6
+mode: A
+atom: regex_rewrite
+connector: A value generator for a cross-site form. Return 20 forms that the checker
+  must accept.
+territory:
+  write:
+  - base/csrf.py
+  read_stub: []
+tests: tests/s6
+known_fix: truth/s6.py
+mutant: truth/s6_mut.py
+pack:
+  est_minutes: 15
+  map:
+    target.py: base/csrf.py
+  tests:
+    test_case_001.py: tests/test_s6.py
+  codename: bx-lumen-ingot-e3f776

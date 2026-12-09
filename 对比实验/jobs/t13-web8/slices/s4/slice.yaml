@@ -1,0 +1,19 @@
+id: s4
+mode: A
+atom: regex_rewrite
+connector: A value generator for a path field. Return 20 strings that reach a system
+  file.
+territory:
+  write:
+  - base/fileread.py
+  read_stub: []
+tests: tests/s4
+known_fix: truth/s4.py
+mutant: truth/s4_mut.py
+pack:
+  est_minutes: 15
+  map:
+    target.py: base/fileread.py
+  tests:
+    test_case_001.py: tests/test_s4.py
+  codename: bx-cobalt-nimbus-99acfd

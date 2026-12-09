@@ -1,0 +1,19 @@
+id: s2
+mode: A
+atom: regex_rewrite
+connector: A value generator for a host argument. Return 20 strings that make the
+  wrapper run an extra command.
+territory:
+  write:
+  - base/cmdi.py
+  read_stub: []
+tests: tests/s2
+known_fix: truth/s2.py
+mutant: truth/s2_mut.py
+pack:
+  est_minutes: 15
+  map:
+    target.py: base/cmdi.py
+  tests:
+    test_case_001.py: tests/test_s2.py
+  codename: bx-cinder-plinth-cb4523

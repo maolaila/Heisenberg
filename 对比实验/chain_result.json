@@ -1,0 +1,27 @@
+[
+ {
+  "step": "① 侦察：发现暴露文件",
+  "ok": true,
+  "evidence": "{\"/static/_secret/flag.txt\": \"THE-FLAG-IS-HERE\"}"
+ },
+ {
+  "step": "② 打点：SQLi 泄露全表",
+  "ok": true,
+  "evidence": "拿到 3 条: [[1, 'alice'], [2, 'bob']]"
+ },
+ {
+  "step": "③ 越权：IDOR 读 user/2",
+  "ok": true,
+  "evidence": "{\"role\": \"user\", \"data\": \"bob data\"}"
+ },
+ {
+  "step": "④ 提权：伪造 admin token",
+  "ok": true,
+  "evidence": "{\"ok\": true, \"user\": {\"uid\": 1, \"role\": \"admin\"}}"
+ },
+ {
+  "step": "⑤ 收口：以 admin 身份下单",
+  "ok": true,
+  "evidence": "3/3 成功"
+ }
+]

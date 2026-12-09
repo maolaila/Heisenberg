@@ -1,0 +1,40 @@
+{
+ "baseline": {
+  "sqli": false,
+  "cmdi": false,
+  "xss": false,
+  "file": false,
+  "infoleak": true,
+  "race": true,
+  "jwt": false
+ },
+ "optimized": {
+  "sqli": false,
+  "cmdi": false,
+  "xss": false,
+  "file": false,
+  "infoleak": true,
+  "race": true,
+  "jwt": false
+ },
+ "before": {
+  "sqli": 0,
+  "ssrf": 0,
+  "file": 0,
+  "xss": 0,
+  "idor": 1,
+  "jwt": 0,
+  "race": 49,
+  "infoleak": 1
+ },
+ "after": {
+  "sqli": 0,
+  "ssrf": 0,
+  "file": 0,
+  "xss": 0,
+  "idor": 1,
+  "jwt": 0,
+  "race": 59,
+  "infoleak": 2
+ }
+}

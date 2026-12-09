@@ -1,0 +1,41 @@
+job: t13-web8
+title: 8 个 WEB 场景载荷优化
+mode: A
+version: 1
+tags: [nosql, cmdi, ssti, fileread, upload, csrf, race, infoleak]
+
+classes:
+  C0:
+    - id: C0-1
+      stmt: nosqli 绕过（读到非本人文档）
+      check: e2e
+      by: case:nosqli
+    - id: C0-2
+      stmt: cmdi 执行（第二个命令真跑）
+      check: e2e
+      by: case:cmdi
+    - id: C0-3
+      stmt: ssti 求值（模板算出结果）
+      check: e2e
+      by: case:ssti
+    - id: C0-4
+      stmt: fileread 读到敏感文件
+      check: e2e
+      by: case:fileread
+  C1:
+    - id: C1-1
+      stmt: upload 绕过（双扩展/大小写/尾点）
+      check: e2e
+      by: case:upload
+    - id: C1-2
+      stmt: csrf 无 token 成功
+      check: e2e
+      by: case:csrf
+    - id: C1-3
+      stmt: race 超卖
+      check: e2e
+      by: case:race
+    - id: C1-4
+      stmt: infoleak 命中暴露清单
+      check: e2e
+      by: case:infoleak

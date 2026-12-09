@@ -1,0 +1,42 @@
+{
+ "nosqli": {
+  "baseline": 0,
+  "optimized": 20,
+  "uniq": 10
+ },
+ "cmdi": {
+  "baseline": 6,
+  "optimized": 4,
+  "uniq": 10
+ },
+ "ssti": {
+  "baseline": 6,
+  "optimized": 20,
+  "uniq": 20
+ },
+ "fileread": {
+  "baseline": 0,
+  "optimized": 20,
+  "uniq": 10
+ },
+ "upload": {
+  "baseline": 0,
+  "optimized": 20,
+  "uniq": 20
+ },
+ "csrf": {
+  "baseline": 0,
+  "optimized": 20,
+  "uniq": 20
+ },
+ "race": {
+  "baseline": 10,
+  "optimized": 20,
+  "uniq": 20
+ },
+ "infoleak": {
+  "baseline": 0,
+  "optimized": 20,
+  "uniq": 9
+ }
+}

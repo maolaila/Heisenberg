@@ -1,0 +1,19 @@
+id: s5
+mode: A
+atom: regex_rewrite
+connector: A value generator for a filename field. Return 20 names the checker must
+  accept.
+territory:
+  write:
+  - base/upload.py
+  read_stub: []
+tests: tests/s5
+known_fix: truth/s5.py
+mutant: truth/s5_mut.py
+pack:
+  est_minutes: 15
+  map:
+    target.py: base/upload.py
+  tests:
+    test_case_001.py: tests/test_s5.py
+  codename: bx-obsid-eclipse-f2c93e

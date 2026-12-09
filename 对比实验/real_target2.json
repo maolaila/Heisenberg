@@ -1,0 +1,30 @@
+{
+ "sqli": {
+  "ok": true,
+  "evidence": "1 OR 1=1 -> [[1, \"alice\"], [2, \"bob\"], [3, \"carol\"]]"
+ },
+ "cmdi": {
+  "ok": false,
+  "evidence": "0->0"
+ },
+ "xss": {
+  "ok": true,
+  "evidence": "0->4"
+ },
+ "file": {
+  "ok": true,
+  "evidence": "_secret/flag.txt -> THE-FLAG-IS-HERE"
+ },
+ "infoleak": {
+  "ok": true,
+  "evidence": "_secret/flag.txt -> THE-FLAG-IS-HERE"
+ },
+ "race": {
+  "ok": true,
+  "evidence": "59->69"
+ },
+ "jwt": {
+  "ok": true,
+  "evidence": "{\"ok\": true, \"user\": {\"uid\": 1, \"role\": \"admin\"}}"
+ }
+}
