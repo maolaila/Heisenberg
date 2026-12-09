@@ -1,0 +1,19 @@
+id: s1
+mode: A
+atom: table_extract
+connector: A list of chemical reagents for one batch. Input none, output a list of
+  reagent records.
+territory:
+  write:
+  - base/s1.py
+  read_stub: []
+tests: tests/s1
+known_fix: truth/s1.py
+mutant: truth/s1_mut.py
+pack:
+  est_minutes: 12
+  map:
+    target.py: base/s1.py
+  tests:
+    test_case_001.py: tests/test_s1.py
+  codename: bx-sable-helix-d99a46

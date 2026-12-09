@@ -1,0 +1,19 @@
+id: s2
+mode: A
+atom: format_conv
+connector: 'A label builder: prefix a version string, or return a caller-supplied
+  override.'
+territory:
+  write:
+  - base/txt.py
+  read_stub: []
+tests: tests/s2
+known_fix: truth/s2.py
+mutant: truth/s2_mut.py
+pack:
+  est_minutes: 10
+  map:
+    target.py: base/txt.py
+  tests:
+    test_case_001.py: tests/test_s2.py
+  codename: bx-pewter-dolmen-7c0e12

@@ -1,0 +1,12 @@
+id: s2
+mode: A
+atom: write_checker
+connector: "A pre-run check: return True, and do not modify the runtime. Input a runtime object, output a bool."
+territory:
+  write: [base/guard.py]
+  read_stub: []
+tests: tests/s2
+known_fix: truth/s2.py
+mutant: truth/s2_mut.py
+pack:
+  est_minutes: 12

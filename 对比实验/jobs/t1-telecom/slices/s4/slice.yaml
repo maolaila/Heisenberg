@@ -1,0 +1,12 @@
+id: s4
+mode: A
+atom: priority
+connector: "A record set of follow-up rounds. Input none, output a list of round records."
+territory:
+  write: [base/s4.py]
+  read_stub: []
+tests: tests/s4
+known_fix: truth/s4.py
+mutant: truth/s4_mut.py
+pack:
+  est_minutes: 12

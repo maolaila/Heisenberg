@@ -86,13 +86,17 @@ def build_pack(job_root: str | Path, plan: Plan, s: Slice, *, salt: int = 0
     (pdir / "pkg").mkdir(parents=True)
     (pdir / "tests").mkdir(parents=True)
 
-    # 收集领地文件
+    # 起点：优先用 start/（原始有缺陷版本），否则用当前 base/。
+    # 注意：只决定"包里放什么"，不改 base —— base 是落回的目标。
+    start = root / "start"
+    start_files = {p.name: p for p in start.glob("*.py")} if start.is_dir() else {}
     files: list[Path] = []
     for pat in s.territory_write:
         for f in sorted(root.glob(pat)):
             if f.is_file() and f not in files:
                 files.append(f)
-    # 主文件 = 文件名与 slice id 无关，取排序第一个，或 known_fix 同名者
+    if not files:
+        raise SplitError(f"{s.id}: 领地内没有文件")
     main = files[0]
 
     mapping: dict[str, str] = {}
@@ -103,7 +107,8 @@ def build_pack(job_root: str | Path, plan: Plan, s: Slice, *, salt: int = 0
         else:
             new = f"mod_{hashlib.sha256(rel.encode()).hexdigest()[:8]}{f.suffix}"
         mapping[new] = rel
-        txt = neutralize.strip_cjk_comments(f.read_text(encoding="utf-8"))
+        src = start_files.get(f.name, f)   # 包内放起点，不碰 base
+        txt = neutralize.strip_cjk_comments(src.read_text(encoding="utf-8"))
         (pdir / "pkg" / new).write_text(txt, encoding="utf-8")
 
     # 桩（依赖，只给签名）
@@ -143,15 +148,22 @@ def build_pack(job_root: str | Path, plan: Plan, s: Slice, *, salt: int = 0
         TASK_TMPL.format(family=atom.family), encoding="utf-8"
     )
     (pdir / "contract.json").write_text(json.dumps({
-        "sig": atom.sig, "judge": atom.judge,
+        "sig": atom.sig.replace("->", "->"), "judge": _judge_en(s.id), 
         "files": sorted(mapping), "tests": sorted(tmap),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
 
     code = _all_text(pdir / "pkg")
+    from .fielddoc import write_contract_doc
+
+    write_contract_doc(pdir, plan.job, s.id)
     return Pack(
         codename=cn, slice_id=s.id, root=str(pdir),
         shape=shape_of(pdir), probe=probe_pack(code, pdir / "tests"),
     ), mapping, tmap
+
+
+def _judge_en(slice_id: str) -> str:
+    return "all tests in tests/ must pass"
 
 
 def _all_text(d: Path) -> str:

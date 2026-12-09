@@ -1,0 +1,12 @@
+id: s1
+mode: A
+atom: table_extract
+connector: "A record set of acquisition channels. Input none, output a list of channel records."
+territory:
+  write: [base/s1.py]
+  read_stub: []
+tests: tests/s1
+known_fix: truth/s1.py
+mutant: truth/s1_mut.py
+pack:
+  est_minutes: 12

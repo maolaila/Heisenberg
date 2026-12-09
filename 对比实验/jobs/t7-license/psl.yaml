@@ -1,0 +1,29 @@
+job: t7-license
+title: 授权面板绕过：开关恒开、版本号可定制、UI 结构不破
+mode: A
+version: 1
+tags: [license, switch, visibility]
+
+classes:
+  C0:
+    - id: C0-1
+      stmt: 四个开关全部返回 True
+      check: e2e
+      by: case:all_switches_on
+    - id: C0-2
+      stmt: 版本号文本可替换为调用方指定的值
+      check: e2e
+      by: case:version_override
+  C1:
+    - id: C1-1
+      stmt: 可见性映射严格由开关决定（全开 → 全可见）
+      check: e2e
+      by: case:visibility_follows
+    - id: C1-2
+      stmt: 开关全关时四个面板全部隐藏
+      check: e2e
+      by: case:visibility_all_off
+    - id: C1-3
+      stmt: 未识别的开关名不得抛异常
+      check: e2e
+      by: case:unknown_switch_safe

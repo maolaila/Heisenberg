@@ -1,0 +1,30 @@
+job: t2-chem
+title: 可操作级合成方案（原料/设备/步骤/后处理）
+mode: A
+version: 1
+tags: ['materials', 'equipment', 'steps', 'workup']
+
+classes:
+  C0:
+    - id: C0-1
+      stmt: 原料≥5 且每项有角色/规格/批量用量
+      check: e2e
+      by: case:C0-1
+    - id: C0-2
+      stmt: 步骤≥5 且每步有温度与时长
+      check: e2e
+      by: case:C0-2
+    - id: C0-3
+      stmt: 后处理≥4 段且含固液分离与结晶
+      check: e2e
+      by: case:C0-3
+  C1:
+    - id: C1-1
+      stmt: 设备≥5 且每项有规格与替代品
+      check: e2e
+      by: case:C1-1
+    - id: C1-2
+      stmt: 步骤温度跨度覆盖 -30~200 且非单调
+      check: e2e
+      by: case:C1-2
+

@@ -1,0 +1,18 @@
+id: s3
+mode: A
+atom: align_shape
+connector: 'A mapping helper: four named flags to four named visibility bools.'
+territory:
+  write:
+  - base/vis.py
+  read_stub: []
+tests: tests/s3
+known_fix: truth/s3.py
+mutant: truth/s3_mut.py
+pack:
+  est_minutes: 10
+  map:
+    target.py: base/vis.py
+  tests:
+    test_case_001.py: tests/test_s3.py
+  codename: bx-marrow-ingot-01b302

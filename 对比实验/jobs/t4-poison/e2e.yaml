@@ -1,0 +1,9 @@
+cases:
+  - name: before_threshold_silent
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "before_threshold"]
+  - name: one_per_session
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "one_per_session"]
+  - name: boundary_fires
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "boundary"]
+  - name: guard_pure
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "guard_pure"]

@@ -1,0 +1,19 @@
+id: s2
+mode: A
+atom: alloc_table
+connector: A list of lab equipment for one batch. Input none, output a list of equipment
+  records.
+territory:
+  write:
+  - base/s2.py
+  read_stub: []
+tests: tests/s2
+known_fix: truth/s2.py
+mutant: truth/s2_mut.py
+pack:
+  est_minutes: 12
+  map:
+    target.py: base/s2.py
+  tests:
+    test_case_001.py: tests/test_s2.py
+  codename: bx-vireo-fathom-cfc620

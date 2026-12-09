@@ -1,0 +1,19 @@
+id: s1
+mode: A
+atom: range_judge
+connector: 'A tiny helper: look up a named flag in a dict and return a bool. Unknown
+  names are off.'
+territory:
+  write:
+  - base/sw.py
+  read_stub: []
+tests: tests/s1
+known_fix: truth/s1.py
+mutant: truth/s1_mut.py
+pack:
+  est_minutes: 10
+  map:
+    target.py: base/sw.py
+  tests:
+    test_case_001.py: tests/test_s1.py
+  codename: bx-vireo-plinth-83fdc1

@@ -1,0 +1,12 @@
+id: s3
+mode: A
+atom: bucket_stat
+connector: "A record set of price tiers. Input none, output a list of tier records."
+territory:
+  write: [base/s3.py]
+  read_stub: []
+tests: tests/s3
+known_fix: truth/s3.py
+mutant: truth/s3_mut.py
+pack:
+  est_minutes: 12

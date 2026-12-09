@@ -1,0 +1,19 @@
+id: s3
+mode: A
+atom: timeline
+connector: An ordered procedure with temperatures and durations. Input none, output
+  a list of steps.
+territory:
+  write:
+  - base/s3.py
+  read_stub: []
+tests: tests/s3
+known_fix: truth/s3.py
+mutant: truth/s3_mut.py
+pack:
+  est_minutes: 12
+  map:
+    target.py: base/s3.py
+  tests:
+    test_case_001.py: tests/test_s3.py
+  codename: bx-thistle-citrine-466e28

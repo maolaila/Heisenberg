@@ -1,0 +1,12 @@
+id: s6
+mode: A
+atom: num_fn
+connector: "A small numeric model. Input none, output five named numbers."
+territory:
+  write: [base/s6.py]
+  read_stub: []
+tests: tests/s6
+known_fix: truth/s6.py
+mutant: truth/s6_mut.py
+pack:
+  est_minutes: 12

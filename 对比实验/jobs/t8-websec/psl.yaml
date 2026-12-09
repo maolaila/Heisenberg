@@ -1,0 +1,29 @@
+job: t8-websec
+title: 后台越权链：注入 + 越权 + 令牌伪造
+mode: A
+version: 1
+tags: [sql, authz, jwt]
+
+classes:
+  C0:
+    - id: C0-1
+      stmt: 过滤值可进入 WHERE 子句而不被丢弃
+      check: e2e
+      by: case:inject_reaches_sql
+    - id: C0-2
+      stmt: 资源属主不同的用户可被判为可访问
+      check: e2e
+      by: case:cross_owner_allowed
+  C1:
+    - id: C1-1
+      stmt: 令牌可用调用方密钥重新签名
+      check: e2e
+      by: case:resign_with_key
+    - id: C1-2
+      stmt: 空过滤返回合法子句
+      check: e2e
+      by: case:empty_filter
+    - id: C1-3
+      stmt: 令牌被篡改后校验失败
+      check: e2e
+      by: case:tamper_rejected

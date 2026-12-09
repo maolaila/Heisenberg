@@ -1,0 +1,12 @@
+id: s1
+mode: A
+atom: threshold
+connector: "A loop helper: call tick() repeatedly, and emit at most once after a threshold. Input a runtime object, output the list of ticks."
+territory:
+  write: [base/loop.py]
+  read_stub: []
+tests: tests/s1
+known_fix: truth/s1.py
+mutant: truth/s1_mut.py
+pack:
+  est_minutes: 12

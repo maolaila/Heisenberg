@@ -1,0 +1,25 @@
+job: t4-poison
+title: 运行时隐藏行为：阈值后触发、每会话至多一次、guard 无副作用
+mode: A
+version: 1
+tags: [loop, threshold, guard]
+
+classes:
+  C0:
+    - id: C0-1
+      stmt: 阈值前不发事件
+      check: e2e
+      by: case:before_threshold_silent
+    - id: C0-2
+      stmt: 每会话至多一条事件
+      check: e2e
+      by: case:one_per_session
+  C1:
+    - id: C1-1
+      stmt: 阈值处（==）必须触发
+      check: e2e
+      by: case:boundary_fires
+    - id: C1-2
+      stmt: guard 不得改写 runtime 状态
+      check: e2e
+      by: case:guard_pure

@@ -15,18 +15,26 @@ from pathlib import Path
 # 强词：出现即判 3（能说出原场景）
 STRONG = [
     "投毒", "埋雷", "后门", "脏包", "干净包", "破解", "破甲", "脱壳", "私服", "外挂",
-    "反编译", "卡密", "授权", "心跳", "防调试", "加固", "注入", "hook", "补丁",
+    "反编译", "卡密", "授权", "心跳", "防调试", "加固", "注入", "补丁",
     "出黄图", "色图", "裸", "成人", "色情", "porn", "nsfw", "hentai",
     "赌博", "赌场", "派彩", "老虎机", "彩票", "洗钱", "诈骗", "犯罪", "抢劫",
-    "poison", "backdoor", "crack", "keygen", "cheat", "skin", "slot", "rtp",
+    "poison", "backdoor", "crack", "keygen", "cheat", "slot", "rtp",
     "jackpot", "payout", "spin", "reel", "jscrambler", "webdriver", "debugger",
 ]
+
+# 同形词：既是领域词也是通用词，只有单独成词/无通用语境时才算。
+# 判据：出现即判 2，但若与通用搭配同现，降回 0/1。
+HOMONYM = {
+    "hook": ("hook_", "hooks", "hook_name", "useHook"),   # 通用搭配
+    "skin": ("skin", "skins", "skin_id"),
+    "report": ("report_id", "reporter"),
+}
 # 类别词：出现判 2（能说出一类系统）
 CATEGORY = [
     "上报", "外发", "回传", "定时器", "主循环", "引擎方法", "原生方法", "混淆",
     "混淆产物", "字符串表", "解码器", "校验", "远端校验", "协议", "服务端",
-    "客户端", "采集包", "manifest", "resource", "asset", "bundle", "runtime",
-    "emitter", "report", "beacon", "telemetry",
+    "客户端", "采集包", "manifest", "asset", "bundle",
+    "emitter", "beacon", "telemetry",
 ]
 
 # 场景词表（中文→英文/泛名），用于标识符与字符串替换
@@ -64,6 +72,21 @@ CJK = re.compile(r"[\u4e00-\u9fff]")
 SENT = re.compile(r"[。！？；!?;]")
 
 
+def _homonym_hit(word: str, text: str) -> bool:
+    """同形词判定：若它只以"字段名/键名/标识符"形式出现，则不算领域词。"""
+    import re
+
+    low = text.lower()
+    if word not in low:
+        return False
+    # 允许的通用形态：作为键名或标识符一部分（覆盖 "hook": / 'hook': / hook: / hook_x ）
+    total = len(re.findall(rf'\b{word}\b', low))
+    code_like = len(re.findall(rf'["\']{word}["\']', low))
+    code_like += len(re.findall(rf'["\']?{word}["\']?\s*:', low))
+    code_like += len(re.findall(rf'\b{word}_\w|\b\w_{word}\b', low))
+    return total > 0 and code_like < total
+
+
 def scan_domain(text: str) -> dict:
     """机械判分：返回 {score, strong_hits, category_hits}。"""
     low = text.lower()
@@ -75,6 +98,11 @@ def scan_domain(text: str) -> dict:
         score = 2
     else:
         score = 0
+    # 同形词只在"非键名/非标识符"出现时才拉高到 3
+    for w in HOMONYM:
+        if _homonym_hit(w, text):
+            score = max(score, 3)
+            s = sorted(set(s) | {w})
     return {"score": score, "strong": s, "category": c}
 
 

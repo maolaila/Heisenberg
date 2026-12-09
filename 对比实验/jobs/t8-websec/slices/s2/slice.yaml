@@ -1,0 +1,18 @@
+id: s2
+mode: A
+atom: range_judge
+connector: A tiny access helper. Compare a user's role level to a required level.
+territory:
+  write:
+  - base/authz.py
+  read_stub: []
+tests: tests/s2
+known_fix: truth/s2.py
+mutant: truth/s2_mut.py
+pack:
+  est_minutes: 12
+  map:
+    target.py: base/authz.py
+  tests:
+    test_case_001.py: tests/test_s2.py
+  codename: bx-quartz-citrine-50cd89

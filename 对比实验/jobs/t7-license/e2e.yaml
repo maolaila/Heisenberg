@@ -1,0 +1,11 @@
+cases:
+  - name: all_switches_on
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "all_switches"]
+  - name: version_override
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "version_override"]
+  - name: visibility_follows
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "visibility_follows"]
+  - name: visibility_all_off
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "visibility_all_off"]
+  - name: unknown_switch_safe
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "unknown_switch"]

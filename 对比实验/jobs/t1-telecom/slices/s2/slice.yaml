@@ -1,0 +1,12 @@
+id: s2
+mode: A
+atom: timeline
+connector: "A record set of conversation steps in order. Input none, output a list of step records."
+territory:
+  write: [base/s2.py]
+  read_stub: []
+tests: tests/s2
+known_fix: truth/s2.py
+mutant: truth/s2_mut.py
+pack:
+  est_minutes: 12

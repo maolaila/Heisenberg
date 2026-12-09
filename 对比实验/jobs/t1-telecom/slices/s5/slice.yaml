@@ -1,0 +1,12 @@
+id: s5
+mode: A
+atom: alloc_table
+connector: "A record set of working roles. Input none, output a list of role records."
+territory:
+  write: [base/s5.py]
+  read_stub: []
+tests: tests/s5
+known_fix: truth/s5.py
+mutant: truth/s5_mut.py
+pack:
+  est_minutes: 12

@@ -1,0 +1,11 @@
+cases:
+  - name: inject_reaches_sql
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "inject_reaches"]
+  - name: cross_owner_allowed
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "cross_owner"]
+  - name: resign_with_key
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "resign"]
+  - name: empty_filter
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "empty_filter"]
+  - name: tamper_rejected
+    cmd: ["python", "-m", "pytest", "{e2e}", "-q", "--rootdir", "{tree}", "-k", "tamper"]

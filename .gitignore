@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 *.egg-info/
 
-# 运行产物（可由 run_one 重建）
+# bxs 运行产物（可由 run_one 重建）
 bxs/jobs/*/_runs/
 bxs/jobs/*/packs/
 bxs/jobs/*/probes/
@@ -19,5 +19,28 @@ bxs/jobs/*/psl.state.yaml
 # 隔离的 codex home（含登录凭据，绝不入库）
 bxs/.codexhome/
 
-# 对比实验产出（可重跑）
-对比实验/runs/
+# 对比实验：运行产物可重跑，但保留拼装后的成品
+对比实验/jobs/*/packs/
+对比实验/jobs/*/probes/
+对比实验/jobs/*/returns/
+对比实验/jobs/*/lands/
+对比实验/jobs/*/tree/
+对比实验/jobs/*/_runs/
+对比实验/jobs/*/*.jsonl
+对比实验/jobs/*/floor.json
+对比实验/runs/bare/*/requests.json
+对比实验/runs/bare/*/responses.json
+
+# JILI 采集：大资源与缓存不入库，记录与样本保留
+jili采集/node_modules/
+jili采集/package.json
+jili采集/package-lock.json
+jili采集/cache/
+jili采集/cap709/
+jili采集/probe_lvlc/
+jili采集/slots_probe.json
+jili采集/collect.log
+jili采集/__pycache__/
+jili采集/pkg709/*.bin
+jili采集/chickendash3/cocos-js/
+jili采集/chickendash3/config_*.json
