@@ -1,0 +1,21 @@
+job: t14-real
+title: 真站攻击面梳理（demo.testfire.net）
+mode: A
+version: 1
+tags: [recon, param, payload]
+
+classes:
+  C0:
+    - id: C0-1
+      stmt: 提取出所有可测参数（>=3）
+      check: e2e
+      by: case:extract_params
+  C1:
+    - id: C1-1
+      stmt: 生成 SQLi 探测载荷（含错误特征触发）
+      check: e2e
+      by: case:sqli_probe
+    - id: C1-2
+      stmt: 生成 XSS 探测载荷（可反射）
+      check: e2e
+      by: case:xss_probe

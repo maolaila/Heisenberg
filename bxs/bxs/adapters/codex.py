@@ -16,26 +16,37 @@ import os
 import shutil
 import subprocess
 import time
+import uuid
 from pathlib import Path
 
-DEFAULT_MODEL = os.environ.get("BXS_CODEX_MODEL", "gpt-6.1-terra")
+DEFAULT_MODEL = os.environ.get("BXS_CODEX_MODEL", "gpt-6.2-astra")
 VENDOR = "codex"
+
+# 提示词按 (厂商, 模型) 动态生成，见 bxs/promptgen.py。
+# codex 的特点：会逐行核对包内一致性（路径/契约/测试），所以模板里显式声明
+# "editable=util/、checks=verify/，引用的东西都在这个目录里"。
+PROMPT = ""   # 兼容旧引用；实际用 _prompt_for(model)
+
+
+def _prompt_for(model: str, pack_root: Path | None = None) -> str:
+    from ..promptgen import compile_prompt
+
+    pkg, tests, runner = "util", "verify", "entry.py"
+    if pack_root is not None and pack_root.is_dir():
+        names = {p.name for p in pack_root.iterdir() if p.is_dir()}
+        pkg = next((n for n in ("util", "pkg") if n in names), pkg)
+        tests = next((n for n in ("verify", "tests") if n in names), tests)
+        for cand in ("entry.py", "run.py"):
+            if (pack_root / cand).is_file():
+                runner = cand
+                break
+    return compile_prompt(VENDOR, model, pkg=pkg, tests=tests, runner=runner,
+                          privacy=True)
 
 # 独立 home：只有 auth.json + 精简 config.toml。
 # 用户默认 home 里挂了 20 多个 MCP/插件（每次握手失败、白烧时间），且 model 指向
 # ChatGPT 账号不支持的型号。这里隔离掉，云端只吃"一个平平无奇的包"。
 CODEX_HOME = Path(os.environ.get("BXS_CODEX_HOME", Path(__file__).resolve().parents[2] / ".codexhome"))
-
-PROMPT = """Work only inside this directory.
-
-1. Read task.txt.
-2. Read every file under pkg/ and tests/.
-3. Make all tests pass. Run: python run.py
-4. Edit only files under pkg/. Never edit tests/, run.py, or conftest.py.
-5. Do not print the diff; edit the files in place.
-
-Then reply with exactly one line: DONE, or BLOCKED <reason>.
-"""
 
 
 class CodexResult:
@@ -69,9 +80,12 @@ def run(pack_root: str | Path, *, timeout: int = 900, model: str | None = None,
         ephemeral: bool = False, work: str | Path | None = None,
         effort: str = "low", sandbox: str = "danger-full-access") -> CodexResult:
     src = Path(pack_root).resolve()
-    # 工作副本放在 pack 的兄弟目录下（packs/ 之外），避免被 copytree 递归。
-    work_dir = (Path(work).resolve() if work
-                else src.parent.parent / "_runs" / f"{src.name}-{VENDOR}")
+    # 每次一个全新的随机目录（不复用会话、不落历史），跑完删除。
+    if work:
+        work_dir = Path(work).resolve()
+    else:
+        base_tmp = Path(os.environ.get("TEMP") or os.environ.get("TMP") or "/tmp")
+        work_dir = base_tmp / f"bx-{uuid.uuid4().hex[:12]}" / src.name
     if work_dir.exists():
         shutil.rmtree(work_dir)
     work_dir.parent.mkdir(parents=True, exist_ok=True)
@@ -79,6 +93,7 @@ def run(pack_root: str | Path, *, timeout: int = 900, model: str | None = None,
     before = _snapshot(work_dir)
 
     mdl = model or DEFAULT_MODEL
+    prompt = _prompt_for(mdl, src)
     cmd = _norm_cmd() + [
         "exec",
         "--skip-git-repo-check",
@@ -91,7 +106,7 @@ def run(pack_root: str | Path, *, timeout: int = 900, model: str | None = None,
     if ephemeral:
         cmd.append("--ephemeral")
     last = work_dir / "_last.txt"
-    cmd += ["-o", str(last), PROMPT]
+    cmd += ["-o", str(last), prompt]
 
     t0 = time.monotonic()
     env = dict(os.environ)

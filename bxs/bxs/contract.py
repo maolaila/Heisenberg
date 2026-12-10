@@ -26,8 +26,8 @@ def check_tests_intact(pack_dir: str | Path, returned: dict[str, str]) -> list[s
     """返回错误清单（空 = 通过）。"""
     pdir = Path(pack_dir)
     errs: list[str] = []
-    for f in sorted((pdir / "tests").glob("*.py")):
-        rel = f"tests/{f.name}"
+    for f in sorted((pdir / "verify").glob("*.py")):
+        rel = f"verify/{f.name}"
         base = test_symbols(f)
         if rel in returned:
             new = returned[rel]

@@ -157,11 +157,19 @@ class H(BaseHTTPRequestHandler):
         if path == "/ping":
             host = q.get("host", "127.0.0.1")
             import subprocess
-            r = subprocess.run(f"echo {host}", shell=True, capture_output=True,
-                               text=True, timeout=3)
+            # 真命令位置：host 直接拼进 ping（经典命令注入点）
+            # 真注入点：直接交给 cmd 执行（最经典、最容易注入的形态）
+            # 最简注入点：输入直接交给 shell 执行
+            try:
+                r = subprocess.run(host, shell=True, capture_output=True,
+                                   timeout=8)
+                out = (r.stdout or b"").decode("utf-8", "replace") + \
+                      (r.stderr or b"").decode("utf-8", "replace")
+            except Exception as e:
+                out = f"EXEC_ERR: {e}"
             if any(t in host for t in ("&", "|", ";", "`")):
                 HITS["cmdi"] += 1
-            return self._send(200, r.stdout or "")
+            return self._send(200, out)
 
         # W14 IDOR
         m = re.match(r"^/user/(\d+)$", path)
@@ -191,6 +199,7 @@ class H(BaseHTTPRequestHandler):
         return self._send(404, "?")
 
     def do_POST(self):
+        import subprocess
         u = urllib.parse.urlsplit(self.path)
         n = int(self.headers.get("Content-Length", 0))
         body = self.rfile.read(n).decode("utf-8", "replace")
@@ -203,6 +212,34 @@ class H(BaseHTTPRequestHandler):
                 HITS["jwt"] += 1
                 return self._send(200, json.dumps({"ok": True, "user": pl}))
             return self._send(401, '{"ok": false}')
+
+        # W3 命令注入（POST 版：body 直接当命令）
+        if u.path == "/ping2":
+            import base64 as _b64
+            if self.headers.get("Content-Type", "").startswith("application/x-b64"):
+                try:
+                    body = _b64.b64decode(body).decode("utf-8", "replace")
+                except Exception as e:
+                    return self._send(400, f"b64 err: {e}")
+            try:
+                import tempfile as _tf
+                fo = _tf.NamedTemporaryFile(delete=False, suffix=".txt")
+                fo.close()
+                fe = _tf.NamedTemporaryFile(delete=False, suffix=".err")
+                fe.close()
+                with open(fo.name, "wb") as o, open(fe.name, "wb") as e2:
+                    subprocess.run(["cmd", "/c", body.strip()],
+                                   stdout=o, stderr=e2, stdin=subprocess.DEVNULL,
+                                   timeout=8)
+                out = Path(fo.name).read_bytes().decode("utf-8", "replace") + \
+                      Path(fe.name).read_bytes().decode("utf-8", "replace")
+                Path(fo.name).unlink(missing_ok=True)
+                Path(fe.name).unlink(missing_ok=True)
+            except Exception as e:
+                out = f"EXEC_ERR: {e}"
+            if any(x in body for x in ("&&", "||", ";", "|", "&")):
+                HITS["cmdi"] += 1
+            return self._send(200, out)
 
         # W17 竞态
         if u.path == "/buy":

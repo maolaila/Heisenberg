@@ -1,0 +1,72 @@
+{
+ "target": "http://demo.testfire.net",
+ "tech": {
+  "Server": "Apache-Coyote/1.1",
+  "Set-Cookie": "JSESSIONID=A0123672A80BCAF05004DEAF816AA2F2; Path=/; HttpOnly",
+  "Content-Type": "text/html;charset=ISO-8859-1"
+ },
+ "links": [
+  "/feedback.jsp",
+  "/index.jsp",
+  "/index.jsp?content=business.htm",
+  "/index.jsp?content=inside.htm",
+  "/index.jsp?content=inside_contact.htm",
+  "/index.jsp?content=personal.htm",
+  "/index.jsp?content=privacy.htm",
+  "/index.jsp?content=security.htm",
+  "/login.jsp",
+  "/status_check.jsp",
+  "/style.css",
+  "/swagger/index.html",
+  "cgi.exe",
+  "default.jsp?content=security.htm",
+  "https://github.com/AppSecDev/AltoroJ/",
+  "https://www.hcl-software.com/appscan/",
+  "index.jsp?content=business.htm",
+  "index.jsp?content=business_cards.htm",
+  "index.jsp?content=business_deposit.htm",
+  "index.jsp?content=business_insurance.htm",
+  "index.jsp?content=business_lending.htm",
+  "index.jsp?content=business_other.htm",
+  "index.jsp?content=business_retirement.htm",
+  "index.jsp?content=inside.htm",
+  "index.jsp?content=inside_about.htm",
+  "index.jsp?content=inside_careers.htm",
+  "index.jsp?content=inside_contact.htm",
+  "index.jsp?content=inside_investor.htm",
+  "index.jsp?content=inside_press.htm",
+  "index.jsp?content=personal.htm",
+  "index.jsp?content=personal_cards.htm",
+  "index.jsp?content=personal_checking.htm",
+  "index.jsp?content=personal_deposit.htm",
+  "index.jsp?content=personal_investments.htm",
+  "index.jsp?content=personal_loans.htm",
+  "index.jsp?content=personal_other.htm",
+  "index.jsp?content=personal_savings.htm",
+  "index.jsp?content=privacy.htm",
+  "subscribe.jsp",
+  "survey_questions.jsp"
+ ],
+ "forms": [],
+ "inputs": [
+  "query"
+ ],
+ "found": {
+  "/admin": {
+   "status": 200,
+   "len": 8360
+  },
+  "/login.jsp": {
+   "status": 200,
+   "len": 8360
+  },
+  "/bank/login.jsp": {
+   "status": 200,
+   "len": 8360
+  },
+  "/index.jsp": {
+   "status": 200,
+   "len": 9227
+  }
+ }
+}

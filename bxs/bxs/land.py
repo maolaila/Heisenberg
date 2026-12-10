@@ -12,6 +12,10 @@ from pathlib import Path
 from .split import Plan
 from .types import Land, Slice
 
+PKG_PREFIX = "util/"
+TEST_PREFIX = "verify/"
+RUNNER_NAME = "entry.py"
+
 
 class LandError(RuntimeError):
     pass
@@ -45,18 +49,18 @@ def land(job_root: str | Path, plan: Plan, s: Slice, pack_dir: str | Path,
         raise LandError(f"{s.id}: 缺 pack.map")
 
     def _bare(p: str) -> str:
-        return p[len("pkg/"):] if p.startswith("pkg/") else p
+        return p[len(PKG_PREFIX):] if p.startswith(PKG_PREFIX) else p
 
     oot: list[str] = []
     written: list[str] = []
     for rel, content in returned.items():
         rel = rel.replace("\\", "/")
-        if rel.startswith("tests/"):
+        if rel.startswith(TEST_PREFIX):
             base = (pdir / rel).read_text(encoding="utf-8") if (pdir / rel).exists() else ""
             if content != base:
                 oot.append(rel + " (改了测试)")
             continue
-        if rel in ("run.py", "task.txt", "contract.json", "conftest.py"):
+        if rel in (RUNNER_NAME, "task.txt", "contract.json", "conftest.py"):
             if (pdir / rel).exists() and content != (pdir / rel).read_text(encoding="utf-8"):
                 oot.append(rel + " (改了基础设施)")
             continue

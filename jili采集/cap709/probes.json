@@ -1,0 +1,3 @@
+{
+ "evalError": "Error: page.evaluate: ReferenceError: Int8Array is not defined\n    at <anonymous>:94:7\n    at <anonymous>:405:9"
+}

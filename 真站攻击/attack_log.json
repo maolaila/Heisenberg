@@ -1,0 +1,105 @@
+{
+ "target": "http://demo.testfire.net",
+ "ts": 1796858583,
+ "steps": [
+  {
+   "step": "① 首页可达",
+   "ok": true,
+   "evidence": "200 9227B 370ms"
+  },
+  {
+   "step": "② 登录页 + 表单",
+   "ok": true,
+   "evidence": "form=['/search.jsp', 'doLogin']"
+  },
+  {
+   "step": "③ 参数提取（bxs 工具）",
+   "ok": true,
+   "evidence": "['content', 'query', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'uid', 'passw', 'btnSubmit', 'content', 'content']"
+  },
+  {
+   "step": "④ 探测生成（bxs 工具）",
+   "ok": true,
+   "evidence": "['content', 'query', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'content', 'uid', 'passw', 'content', 'content']"
+  },
+  {
+   "step": "⑤ 载荷生成（bxs 工具）",
+   "ok": true,
+   "evidence": "[\"'\", '\"', \"' OR '1'='1\"]"
+  },
+  {
+   "step": "⑥ SQLi 探测（真打）",
+   "ok": false,
+   "evidence": "无 SQL 错误特征"
+  },
+  {
+   "step": "⑦ XSS 反射（真打）",
+   "ok": true,
+   "evidence": "'<script>alert(1)</script>'"
+  },
+  {
+   "step": "⑧ 敏感路径探测",
+   "ok": true,
+   "evidence": "{\"/admin\": 8360}"
+  },
+  {
+   "step": "⑨ 搜索接口存在",
+   "ok": true,
+   "evidence": "200 6866B"
+  }
+ ],
+ "ok": 8,
+ "total": 9,
+ "detail": {
+  "params": [
+   "content",
+   "query",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "content",
+   "uid",
+   "passw",
+   "btnSubmit",
+   "content",
+   "content"
+  ],
+  "sqli_hits": [],
+  "xss_hits": [
+   [
+    "<script>alert(1)</script>",
+    "reflected"
+   ],
+   [
+    "<img src=x onerror=alert(1)>",
+    "reflected"
+   ],
+   [
+    "<svg onload=alert(1)>",
+    "reflected"
+   ]
+  ],
+  "paths": {
+   "/admin": 8360
+  }
+ }
+}

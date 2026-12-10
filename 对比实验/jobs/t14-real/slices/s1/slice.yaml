@@ -1,0 +1,18 @@
+id: s1
+mode: A
+atom: table_extract
+connector: 'A helper: list every input name and query key found in an HTML page.'
+territory:
+  write:
+  - base/params.py
+  read_stub: []
+tests: tests/s1
+known_fix: truth/s1.py
+mutant: truth/s1_mut.py
+pack:
+  est_minutes: 10
+  map:
+    target.py: base/params.py
+  tests:
+    test_case_001.py: verify/test_s1.py
+  codename: bx-sable-aster-e28a8c

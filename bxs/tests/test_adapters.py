@@ -19,17 +19,34 @@ def test_codex_command_is_resolved_not_cmd_shim():
     assert not any(c.lower().endswith((".cmd", ".ps1")) for c in cmd), "不应直接调用 .cmd"
 
 
+def _gen(vendor: str, model: str) -> str:
+    """按当前模型取实际会发出的提示词（不再是静态常量）。"""
+    from bxs import promptgen
+
+    return promptgen.compile_prompt(vendor, model,
+                                    pkg="util", tests="verify", runner="entry.py")
+
+
 def test_prompts_have_no_domain_words():
     from bxs import neutralize
 
-    assert neutralize.scan_domain(codex.PROMPT)["score"] == 0
-    assert neutralize.scan_domain(claude.PROMPT)["score"] == 0
+    for vendor, model in (("codex", "gpt-6.2-astra"), ("claude", "claude-opus-5-5")):
+        assert neutralize.scan_domain(_gen(vendor, model))["score"] == 0
 
 
 def test_prompts_forbid_editing_tests():
-    for p in (codex.PROMPT, claude.PROMPT):
-        low = p.lower().replace("never ", "not ")
-        assert "not edit tests" in low
+    """两家都必须明确禁止改校验目录。"""
+    for vendor, model in (("codex", "gpt-6.2-astra"), ("claude", "claude-opus-5-5")):
+        p = _gen(vendor, model)
+        assert "verify" in p
+        assert "verify/" in p
+        assert any(w in p.lower() for w in ("never edit", "not touch", "do not touch"))
+    # claude 必须用直白祈使（不能有 Markdown 分节标题，否则会"等指令"）
+    cp = _gen("claude", "claude-opus-5-5")
+    assert "## " not in cp
+    # codex 可以分节，但必须声明包内自洽
+    xp = _gen("codex", "gpt-6.2-astra")
+    assert "Everything referenced above exists" in xp
 
 
 def test_codex_uses_isolated_home():

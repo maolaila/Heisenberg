@@ -1,46 +1,25 @@
+﻿# 工作产物、大日志、缓存不入库
+
 __pycache__/
 *.pyc
-.pytest_cache/
-.venv/
-*.egg-info/
 
-# bxs 运行产物（可由 run_one 重建）
-bxs/jobs/*/_runs/
-bxs/jobs/*/packs/
-bxs/jobs/*/probes/
-bxs/jobs/*/returns/
-bxs/jobs/*/lands/
-bxs/jobs/*/tree/
-bxs/jobs/*/.sbx/
-bxs/jobs/*/*.jsonl
-bxs/jobs/*/floor.json
-bxs/jobs/*/psl.state.yaml
+# codex 独立 home（含 auth.json，绝不入库）
+.codexhome/
 
-# 隔离的 codex home（含登录凭据，绝不入库）
-bxs/.codexhome/
+# bxs 台账与探针结果（本地累积，按需另外备份）
+bxs/bxs/*.jsonl
+bxs/bxs/probe_result.json
 
-# 对比实验：运行产物可重跑，但保留拼装后的成品
+# bxs 打包/落回/运行的中间产物
 对比实验/jobs/*/packs/
-对比实验/jobs/*/probes/
+对比实验/jobs/*/retry/
 对比实验/jobs/*/returns/
 对比实验/jobs/*/lands/
-对比实验/jobs/*/tree/
 对比实验/jobs/*/_runs/
-对比实验/jobs/*/*.jsonl
-对比实验/jobs/*/floor.json
-对比实验/runs/bare/*/requests.json
-对比实验/runs/bare/*/responses.json
+对比实验/jobs/*/e2e/
+对比实验/jobs/*/probes/
 
-# JILI 采集：大资源与缓存不入库，记录与样本保留
-jili采集/node_modules/
-jili采集/package.json
-jili采集/package-lock.json
-jili采集/cache/
-jili采集/cap709/
-jili采集/probe_lvlc/
-jili采集/slots_probe.json
-jili采集/collect.log
-jili采集/__pycache__/
-jili采集/pkg709/*.bin
-jili采集/chickendash3/cocos-js/
-jili采集/chickendash3/config_*.json
+# 防护层的本地产物（含出口 IP 等现场信息）
+shield/__pycache__/
+shield/recon.json
+shield/baseline.json

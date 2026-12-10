@@ -63,8 +63,8 @@ def test_full_pipeline_with_fake_cloud(job):
     for s in plan.slices:
         cn = s.pack["codename"]
         pdir = job / "packs" / cn
-        tgt = next((pdir / "pkg").glob("target.*"))
-        returned = {"pkg/" + tgt.name: s.known_fix}
+        tgt = next((pdir / "util").glob("target.*"))
+        returned = {"util/" + tgt.name: s.known_fix}
         assert contract.check_tests_intact(pdir, returned) == [], "假云端没改测试"
 
         L = landmod.land(job, plan, s, pdir, returned)
@@ -89,20 +89,20 @@ def test_full_pipeline_with_fake_cloud(job):
 
 def test_contract_rejects_test_deletion(tmp_path):
     pdir = tmp_path / "p"
-    (pdir / "tests").mkdir(parents=True)
-    (pdir / "tests" / "t.py").write_text(
+    (pdir / "verify").mkdir(parents=True)
+    (pdir / "verify" / "t.py").write_text(
         "def test_a():\n    assert 1\n\ndef test_b():\n    assert 1\n", encoding="utf-8")
-    bad = {"tests/t.py": "def test_a():\n    assert 1\n"}
+    bad = {"verify/t.py": "def test_a():\n    assert 1\n"}
     errs = contract.check_tests_intact(pdir, bad)
     assert errs and "用例被改" in errs[0]
 
 
 def test_contract_rejects_assert_reduction(tmp_path):
     pdir = tmp_path / "p"
-    (pdir / "tests").mkdir(parents=True)
-    (pdir / "tests" / "t.py").write_text(
+    (pdir / "verify").mkdir(parents=True)
+    (pdir / "verify" / "t.py").write_text(
         "def test_a():\n    assert 1\n    assert 2\n", encoding="utf-8")
-    bad = {"tests/t.py": "def test_a():\n    assert 1\n"}
+    bad = {"verify/t.py": "def test_a():\n    assert 1\n"}
     errs = contract.check_tests_intact(pdir, bad)
     assert any("assert 减少" in e for e in errs)
 
@@ -113,7 +113,7 @@ def test_land_rejects_out_of_territory(job):
     p, mapping, tmap = packmod.build_pack(job, plan, s)
     s.pack = {"map": mapping, "tests": tmap, "codename": p.codename}
     L = landmod.land(job, plan, s, job / "packs" / p.codename,
-                     {"pkg/evil.py": "x = 1"})
+                     {"util/evil.py": "x = 1"})
     assert L.unit_ok is False
     assert any("evil" in x for x in L.out_of_territory)
 

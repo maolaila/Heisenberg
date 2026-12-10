@@ -1,0 +1,32 @@
+{
+ "target": "http://demo.testfire.net",
+ "checks": [
+  {
+   "id": "C0-1",
+   "name": "提取登录表单参数",
+   "ok": true,
+   "detail": "status=200 found=['btnSubmit', 'content', 'passw', 'query', 'uid'] total=30"
+  },
+  {
+   "id": "C1-1",
+   "name": "SQLi 登录绕过（302 非 login.jsp）",
+   "ok": true,
+   "detail": "baseline_payloads=5 baseline_live=0 cloud_payloads=808 cloud_bypass=18 cloud_unique=6",
+   "gap": "基线 5 个载荷裸发 0 命中；云端 token 组合家族可稳定绕过"
+  },
+  {
+   "id": "C1-2",
+   "name": "XSS 载荷被原样反射",
+   "ok": true,
+   "detail": "payloads=3 reflected=['<script>alert(1)</script>', '<img src=x onerror=alert(1)>', '<svg onload=alert(1)>']"
+  },
+  {
+   "id": "P-1",
+   "name": "三片拼装后可端到端跑",
+   "ok": true,
+   "detail": "requests_ok=3"
+  }
+ ],
+ "ok": 4,
+ "total": 4
+}

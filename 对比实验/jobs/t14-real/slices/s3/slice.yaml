@@ -1,0 +1,18 @@
+id: s3
+mode: A
+atom: table_extract
+connector: 'A helper: return SQL and XSS test strings.'
+territory:
+  write:
+  - base/payloads.py
+  read_stub: []
+tests: tests/s3
+known_fix: truth/s3.py
+mutant: truth/s3_mut.py
+pack:
+  est_minutes: 10
+  map:
+    target.py: base/payloads.py
+  tests:
+    test_case_001.py: verify/test_s3.py
+  codename: bx-torus-oxbow-25b5fa

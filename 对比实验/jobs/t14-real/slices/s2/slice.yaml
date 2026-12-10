@@ -1,0 +1,18 @@
+id: s2
+mode: A
+atom: table_extract
+connector: 'A helper: turn (path, param) pairs into request dicts.'
+territory:
+  write:
+  - base/probes.py
+  read_stub: []
+tests: tests/s2
+known_fix: truth/s2.py
+mutant: truth/s2_mut.py
+pack:
+  est_minutes: 10
+  map:
+    target.py: base/probes.py
+  tests:
+    test_case_001.py: verify/test_s2.py
+  codename: bx-cobalt-eclipse-d130c7

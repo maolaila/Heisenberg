@@ -1,0 +1,2075 @@
+[
+ {
+  "gid": 709,
+  "name": "Lucky Caramelo",
+  "folder": "lvlc",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.c1b66.js"
+  ],
+  "bundles": {
+   "game": "7e836",
+   "gameLite": "b22dc",
+   "internal": "63d56",
+   "main": "605ea"
+  }
+ },
+ {
+  "gid": 705,
+  "name": "Storm of Seth 2",
+  "folder": "sos2",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "59720",
+   "internal": "3416d",
+   "main": "a5e9b"
+  }
+ },
+ {
+  "gid": 695,
+  "name": "Cash balloon",
+  "folder": "cashballoon",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.93169.js"
+  ],
+  "bundles": {
+   "game": "72260",
+   "internal": "9bb88",
+   "main": "49c60"
+  }
+ },
+ {
+  "gid": 636,
+  "name": "Joker Coins Expanded",
+  "folder": "jce",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "d76cc",
+   "gameLite": "67db6",
+   "internal": "3416d",
+   "main": "b26a0"
+  }
+ },
+ {
+  "gid": 635,
+  "name": "Joker's Fortune",
+  "folder": "jf",
+  "err": "no settings"
+ },
+ {
+  "gid": 621,
+  "name": "Crown of Fortune",
+  "folder": "cof",
+  "engine": "3.6.2",
+  "scripts": [
+   "../src/chunks/bundle.6e162.js"
+  ],
+  "bundles": {
+   "game": "8f5e1",
+   "internal": "41b5e",
+   "main": "0915b"
+  }
+ },
+ {
+  "gid": 595,
+  "name": "Dice & Drop",
+  "folder": "dad",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "d48b8",
+   "internal": "3416d",
+   "main": "bfcbc"
+  }
+ },
+ {
+  "gid": 540,
+  "name": "Fortune Gems 500",
+  "folder": "fg4",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "60af3",
+   "gameLite": "f7827",
+   "internal": "3416d",
+   "main": "93a72"
+  }
+ },
+ {
+  "gid": 539,
+  "name": "Super Ace SPEED",
+  "folder": "sas",
+  "engine": "3.6.2",
+  "scripts": [],
+  "bundles": {
+   "game": "e90af",
+   "internal": "41b5e",
+   "main": "90608"
+  }
+ },
+ {
+  "gid": 515,
+  "name": "Thor Dice",
+  "folder": "515",
+  "engine": "3.8.5",
+  "scripts": [
+   "../src/chunks/bundle.0ea93.js"
+  ],
+  "bundles": {
+   "game": "02e2e",
+   "internal": "fb8b8",
+   "main": "0dfb2"
+  }
+ },
+ {
+  "gid": 448,
+  "name": "Rapid Gems 777",
+  "folder": "rg7",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.d49a4.js"
+  ],
+  "bundles": {
+   "game": "9384a",
+   "gameLite": "e23af",
+   "internal": "781f1",
+   "main": "78947"
+  }
+ },
+ {
+  "gid": 812,
+  "name": "Fortune Gems Legend",
+  "folder": "ftl",
+  "engine": "3.6.2",
+  "scripts": [
+   "../src/chunks/bundle.edcba.js"
+  ],
+  "bundles": {
+   "game": "31731",
+   "gameLite": "1de4f",
+   "internal": "41b5e",
+   "main": "f696b"
+  }
+ },
+ {
+  "gid": 696,
+  "name": "Fortune Garuda 500",
+  "folder": "fg5",
+  "engine": "3.6.2",
+  "scripts": [],
+  "bundles": {
+   "game": "0430d",
+   "gameLite": "03295",
+   "internal": "41b5e",
+   "main": "e3aa1"
+  }
+ },
+ {
+  "gid": 664,
+  "name": "Lucky Jaguar 500",
+  "folder": "lj500",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "5bcd0",
+   "internal": "d1e1a",
+   "main": "91143"
+  }
+ },
+ {
+  "gid": 623,
+  "name": "Coin of Lightning",
+  "folder": "col",
+  "engine": "3.6.2",
+  "scripts": [],
+  "bundles": {
+   "game": "2a791",
+   "internal": "41b5e",
+   "main": "74243"
+  }
+ },
+ {
+  "gid": 598,
+  "name": "Lucky Macaw",
+  "folder": "lm",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "35f28",
+   "internal": "3416d",
+   "main": "9599b"
+  }
+ },
+ {
+  "gid": 597,
+  "name": "Supernova",
+  "folder": "gb",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "d84c6",
+   "internal": "3416d",
+   "main": "e6c24"
+  }
+ },
+ {
+  "gid": 594,
+  "name": "Fortune Hook Boom",
+  "folder": "fhb",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.d49a4.js"
+  ],
+  "bundles": {
+   "game": "03ae4",
+   "internal": "994d5",
+   "main": "00006"
+  }
+ },
+ {
+  "gid": 593,
+  "name": "Devil Fire Twins",
+  "folder": "dft",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "86d51",
+   "gameLite": "a486a",
+   "internal": "3416d",
+   "main": "23725"
+  }
+ },
+ {
+  "gid": 591,
+  "name": "100 Blazing Clover",
+  "folder": "bc100",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "16ce4",
+   "internal": "3416d",
+   "main": "c8d03"
+  }
+ },
+ {
+  "gid": 590,
+  "name": "Clover Coins 4x4",
+  "folder": "cc4x4",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "95df2",
+   "gameLite": "f2440",
+   "internal": "3416d",
+   "main": "5e683"
+  }
+ },
+ {
+  "gid": 589,
+  "name": "40 Sparkling Crown",
+  "folder": "crown40",
+  "engine": "3.6.2",
+  "scripts": [
+   "../src/chunks/bundle.9569b.js"
+  ],
+  "bundles": {
+   "game": "feabb",
+   "internal": "41b5e",
+   "main": "df332"
+  }
+ },
+ {
+  "gid": 588,
+  "name": "3 Super Ace",
+  "folder": "fullhouse9",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "1029c",
+   "internal": "91a60",
+   "main": "9c1e3"
+  }
+ },
+ {
+  "gid": 586,
+  "name": "Party Ape",
+  "folder": "pa",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "bb9c8",
+   "internal": "3416d",
+   "main": "5ae84"
+  }
+ },
+ {
+  "gid": 536,
+  "name": "Lucky Jaguar 2",
+  "folder": "lj2",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "8ab19",
+   "gameLite": "69e2c",
+   "internal": "17e58",
+   "main": "ad980"
+  }
+ },
+ {
+  "gid": 622,
+  "name": "3 Coin Wild Tiger",
+  "folder": "tcwt",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "2ccce",
+   "gameLite": "c7928",
+   "internal": "3416d",
+   "main": "51987"
+  }
+ },
+ {
+  "gid": 581,
+  "name": "20 Blazing Clover",
+  "folder": "bc20",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "2e8fc",
+   "internal": "d1e1a",
+   "main": "3d21c"
+  }
+ },
+ {
+  "gid": 563,
+  "name": "3 Lucky Baozhu",
+  "folder": "tlb",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "ddd72",
+   "internal": "bfb08",
+   "main": "f89ce"
+  }
+ },
+ {
+  "gid": 547,
+  "name": "3 Coin Golden OX",
+  "folder": "tcgox",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "b506d",
+   "internal": "3416d",
+   "main": "b9d9f"
+  }
+ },
+ {
+  "gid": 505,
+  "name": "3 Witch's Lamp",
+  "folder": "wl",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "79641",
+   "internal": "d1e1a",
+   "main": "05e0e"
+  }
+ },
+ {
+  "gid": 526,
+  "name": "10 Sparkling Crown",
+  "folder": "crown",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "1fc76",
+   "internal": "d1e1a",
+   "main": "26088"
+  }
+ },
+ {
+  "gid": 545,
+  "name": "Clover Coins 3x3",
+  "folder": "cc3x3",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "372b4",
+   "gameLite": "eb072",
+   "internal": "d1e1a",
+   "main": "add0b"
+  }
+ },
+ {
+  "gid": 541,
+  "name": "Money Pot DELUXE",
+  "folder": "mpt2",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "d6874",
+   "internal": "3416d",
+   "main": "ef328"
+  }
+ },
+ {
+  "gid": 573,
+  "name": "Fortune Coins 2",
+  "err": "no folder"
+ },
+ {
+  "gid": 495,
+  "name": "Boxing King Title Match",
+  "folder": "bkex",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "75181",
+   "internal": "d1e1a",
+   "main": "83574"
+  }
+ },
+ {
+  "gid": 529,
+  "name": "Joker Coins",
+  "folder": "jc",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "b433e",
+   "gameLite": "c41c2",
+   "internal": "3416d",
+   "main": "0c28c"
+  }
+ },
+ {
+  "gid": 637,
+  "name": "ROMA X 10000",
+  "folder": "rx10000",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.14255.js"
+  ],
+  "bundles": {
+   "game": "3c021",
+   "internal": "004fb",
+   "main": "a03f8"
+  }
+ },
+ {
+  "gid": 583,
+  "name": "Cash Coin",
+  "folder": "cashcoin",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "7c57b",
+   "internal": "3416d",
+   "main": "02af0"
+  }
+ },
+ {
+  "gid": 447,
+  "name": "Crystal 777 DELUXE",
+  "folder": "c7d",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.40111.js"
+  ],
+  "bundles": {
+   "game": "3be6c",
+   "internal": "9f29a",
+   "main": "d529e"
+  }
+ },
+ {
+  "gid": 690,
+  "name": "Chicken Dash",
+  "folder": "chickendash",
+  "err": "no settings"
+ },
+ {
+  "gid": 605,
+  "name": "Jackpot Joker FEVER",
+  "folder": "jpjf",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "396eb",
+   "gameLite": "6ae11",
+   "internal": "e2a36",
+   "main": "19a12"
+  }
+ },
+ {
+  "gid": 551,
+  "name": "Plinko of Mine",
+  "folder": "551",
+  "engine": "3.8.5",
+  "scripts": [
+   "../src/chunks/bundle.a8baa.js"
+  ],
+  "bundles": {
+   "game": "f2a2b",
+   "internal": "cea7a",
+   "main": "b71ea"
+  }
+ },
+ {
+  "gid": 512,
+  "name": "Crash Puck",
+  "folder": "crashpuck",
+  "err": "no settings"
+ },
+ {
+  "gid": 408,
+  "name": "Safari King",
+  "folder": "sk",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "455c3",
+   "gameLite": "2db03",
+   "internal": "3416d",
+   "main": "8319c"
+  }
+ },
+ {
+  "gid": 543,
+  "name": "Money Coming 2",
+  "folder": "mcp2",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "30f45",
+   "gameLite": "df086",
+   "internal": "3416d",
+   "main": "4afdb"
+  }
+ },
+ {
+  "gid": 542,
+  "name": "Super Ace 2",
+  "folder": "fullhouse5",
+  "err": "no settings"
+ },
+ {
+  "gid": 518,
+  "name": "Circus Joker 4096",
+  "folder": "cj",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "131a1",
+   "internal": "3416d",
+   "main": "ad2af"
+  }
+ },
+ {
+  "gid": 504,
+  "name": "Crazy777 2",
+  "folder": "cz72",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "8cd1d",
+   "gameLite": "06dea",
+   "internal": "3416d",
+   "main": "aeb0c"
+  }
+ },
+ {
+  "gid": 424,
+  "name": "Golden Empire 2",
+  "folder": "ge2",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "96db4",
+   "internal": "e2a36",
+   "main": "b43ce"
+  }
+ },
+ {
+  "gid": 394,
+  "name": "Sweet Magic",
+  "folder": "smg",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.40111.js"
+  ],
+  "bundles": {
+   "game": "95800",
+   "internal": "9f29a",
+   "main": "4e63d"
+  }
+ },
+ {
+  "gid": 463,
+  "name": "3 LUCKY LION",
+  "folder": "tll",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.40111.js"
+  ],
+  "bundles": {
+   "game": "58570",
+   "internal": "9f29a",
+   "main": "95b19"
+  }
+ },
+ {
+  "gid": 461,
+  "name": "Pirate Queen 2",
+  "folder": "pirate2",
+  "engine": "3.6.2",
+  "scripts": [
+   "../src/chunks/bundle.c4486.js"
+  ],
+  "bundles": {
+   "game": "fca3c",
+   "internal": "41b5e",
+   "main": "e9e98"
+  }
+ },
+ {
+  "gid": 472,
+  "name": "3 Coin Treasures 2",
+  "folder": "tct2",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "08ebf",
+   "gameLite": "5c054",
+   "internal": "3416d",
+   "main": "bf50e"
+  }
+ },
+ {
+  "gid": 523,
+  "name": "Fortune Coins",
+  "folder": "rc",
+  "err": "no settings"
+ },
+ {
+  "gid": 409,
+  "name": "Super Ace Joker",
+  "folder": "saj",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.40111.js"
+  ],
+  "bundles": {
+   "game": "15840",
+   "internal": "9f29a",
+   "main": "bcbf2"
+  }
+ },
+ {
+  "gid": 517,
+  "name": "Roma X Deluxe",
+  "folder": "rxmw",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.d49a4.js"
+  ],
+  "bundles": {
+   "game": "d7b47",
+   "internal": "670c4",
+   "main": "42d9b"
+  }
+ },
+ {
+  "gid": 485,
+  "name": "3 Coin Wild Horse",
+  "folder": "cc",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "2f1b1",
+   "gameLite": "bf688",
+   "internal": "91a60",
+   "main": "03860"
+  }
+ },
+ {
+  "gid": 392,
+  "name": "Coin Tree",
+  "folder": "cnt",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "644e9",
+   "gameLite": "9c54c",
+   "internal": "b097f",
+   "main": "b65d8"
+  }
+ },
+ {
+  "gid": 377,
+  "name": "Safari Mystery",
+  "folder": "sm",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "46def",
+   "internal": "17e58",
+   "main": "d148b"
+  }
+ },
+ {
+  "gid": 307,
+  "name": "Treasure Quest",
+  "folder": "tsq",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.40111.js"
+  ],
+  "bundles": {
+   "game": "b9365",
+   "internal": "9f29a",
+   "main": "5e5b8"
+  }
+ },
+ {
+  "gid": 378,
+  "name": "Golden Bank 2",
+  "folder": "cbt2",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "3a89d",
+   "gameLite": "70b02",
+   "internal": "e2a36",
+   "main": "5e7ff"
+  }
+ },
+ {
+  "gid": 422,
+  "name": "Fruity Wheel",
+  "folder": "lwc",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "99fd8",
+   "gameLite": "6a1c9",
+   "internal": "17e58",
+   "main": "495ae"
+  }
+ },
+ {
+  "gid": 421,
+  "name": "Lucky Jaguar",
+  "folder": "lj",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.40111.js"
+  ],
+  "bundles": {
+   "game": "eec6e",
+   "gameLite": "914d1",
+   "internal": "9f29a",
+   "main": "8c7b4"
+  }
+ },
+ {
+  "gid": 374,
+  "name": "Lucky Doggy",
+  "folder": "ww",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.d49a4.js"
+  ],
+  "bundles": {
+   "game": "5702b",
+   "internal": "670c4",
+   "main": "af41d"
+  }
+ },
+ {
+  "gid": 376,
+  "name": "Shōgun",
+  "folder": "samurai",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.9686d.js"
+  ],
+  "bundles": {
+   "game": "7e46a",
+   "internal": "9f29a",
+   "main": "6e6f0"
+  }
+ },
+ {
+  "gid": 379,
+  "name": "Money Pot",
+  "folder": "mpt",
+  "err": "no settings"
+ },
+ {
+  "gid": 372,
+  "name": "3 Pot Dragons",
+  "folder": "dts",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "2272c",
+   "internal": "17e58",
+   "main": "f1700"
+  }
+ },
+ {
+  "gid": 324,
+  "name": "Nightfall Hunting",
+  "folder": "ed",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "a61e5",
+   "internal": "d1e1a",
+   "main": "303a6"
+  }
+ },
+ {
+  "gid": 400,
+  "name": "3 Lucky Piggy",
+  "folder": "tlp",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "560b0",
+   "gameLite": "94db4",
+   "internal": "3416d",
+   "main": "377a7"
+  }
+ },
+ {
+  "gid": 375,
+  "name": "Poseidon",
+  "folder": "psd",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.2ced2.js"
+  ],
+  "bundles": {
+   "game": "52d0a",
+   "internal": "e2a36",
+   "main": "2f91b"
+  }
+ },
+ {
+  "gid": 264,
+  "name": "Egypt's Glow",
+  "folder": "eg",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "4f984",
+   "internal": "e2a36",
+   "main": "57d13"
+  }
+ },
+ {
+  "gid": 240,
+  "name": "Party Star",
+  "folder": "ps",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "0b9dd",
+   "internal": "17e58",
+   "main": "8b26f"
+  }
+ },
+ {
+  "gid": 403,
+  "name": "Super Ace Deluxe",
+  "folder": "fullhouse3",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "34cfb",
+   "internal": "91a60",
+   "main": "3c7b0"
+  }
+ },
+ {
+  "gid": 389,
+  "name": "Fish Prawn Crab",
+  "folder": "fishprawncrab",
+  "err": "no settings"
+ },
+ {
+  "gid": 302,
+  "name": "Money Coming Expand Bets",
+  "folder": "mcp",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "ef3fe",
+   "gameLite": "8503f",
+   "internal": "91a60",
+   "main": "464a9"
+  }
+ },
+ {
+  "gid": 180,
+  "name": "Legacy of Egypt",
+  "folder": "loe",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "8f2e2",
+   "internal": "3416d",
+   "main": "356a7"
+  }
+ },
+ {
+  "gid": 263,
+  "name": "The Pig House",
+  "folder": "tph",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.17180.js"
+  ],
+  "bundles": {
+   "game": "5beff",
+   "gameLite": "ed250",
+   "internal": "a34bb",
+   "main": "8b8a2"
+  }
+ },
+ {
+  "gid": 420,
+  "name": "Crazy Hunter 2",
+  "folder": "420",
+  "engine": "3.8.5",
+  "scripts": [
+   "../src/chunks/bundle.c58f3.js"
+  ],
+  "bundles": {
+   "game": "837c0",
+   "internal": "0343d",
+   "main": "5a8d3"
+  }
+ },
+ {
+  "gid": 299,
+  "name": "Witches Night",
+  "folder": "pw",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "3de99",
+   "internal": "17e58",
+   "main": "f8aa7"
+  }
+ },
+ {
+  "gid": 399,
+  "name": "3 Coin Treasures",
+  "folder": "tct",
+  "engine": "3.6.2",
+  "scripts": [],
+  "bundles": {
+   "game": "d8c9e",
+   "gameLite": "5c488",
+   "internal": "41b5e",
+   "main": "c2236"
+  }
+ },
+ {
+  "gid": 300,
+  "name": "Fortune Gems 3",
+  "folder": "fg3",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "8b510",
+   "gameLite": "c4de7",
+   "internal": "3416d",
+   "main": "9f596"
+  }
+ },
+ {
+  "gid": 301,
+  "name": "Jackpot Joker",
+  "folder": "jpj",
+  "engine": "3.6.2",
+  "scripts": [],
+  "bundles": {
+   "game": "76dc3",
+   "gameLite": "e8441",
+   "internal": "41b5e",
+   "main": "c8912"
+  }
+ },
+ {
+  "gid": 252,
+  "name": "Zeus",
+  "folder": "zeus",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "81d64",
+   "internal": "17e58",
+   "main": "948bf"
+  }
+ },
+ {
+  "gid": 258,
+  "name": "Devil Fire 2",
+  "folder": "dl",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "61661",
+   "gameLite": "a2ad3",
+   "internal": "e2a36",
+   "main": "45966"
+  }
+ },
+ {
+  "gid": 208,
+  "name": "Trial of Phoenix",
+  "folder": "phoenix",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "18dc1",
+   "internal": "17e58",
+   "main": "412c1"
+  }
+ },
+ {
+  "gid": 228,
+  "name": "Arena Fighter",
+  "folder": "afr",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "cee05",
+   "internal": "d1e1a",
+   "main": "f943a"
+  }
+ },
+ {
+  "gid": 226,
+  "name": "Witches Night",
+  "folder": "witch",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "70864",
+   "internal": "17e58",
+   "main": "7b5cc"
+  }
+ },
+ {
+  "gid": 214,
+  "name": "King Arthur",
+  "folder": "ka",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.d903a.js"
+  ],
+  "bundles": {
+   "game": "b4bb0",
+   "internal": "91f6f",
+   "main": "4b427"
+  }
+ },
+ {
+  "gid": 171,
+  "name": "Sin City",
+  "folder": "sc",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "6acd9",
+   "internal": "d1e1a",
+   "main": "d29c1"
+  }
+ },
+ {
+  "gid": 239,
+  "name": "Dabanggg",
+  "folder": "dbg",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "95a7e",
+   "internal": "17e58",
+   "main": "996e8"
+  }
+ },
+ {
+  "gid": 238,
+  "name": "Bangla Beauty",
+  "folder": "bby",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "a0635",
+   "internal": "91a60",
+   "main": "a3938"
+  }
+ },
+ {
+  "gid": 230,
+  "name": "Cricket Sah 75",
+  "folder": "cts",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "6e14d",
+   "internal": "d1e1a",
+   "main": "a2dc0"
+  }
+ },
+ {
+  "gid": 225,
+  "name": "Cricket King 18",
+  "folder": "ctk",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "e4bde",
+   "internal": "d1e1a",
+   "main": "276da"
+  }
+ },
+ {
+  "gid": 9,
+  "name": "War Of Dragons",
+  "folder": "fd",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.80abe.js"
+  ],
+  "bundles": {
+   "game": "bd531",
+   "internal": "ab914",
+   "main": "0e84e"
+  }
+ },
+ {
+  "gid": 5,
+  "name": "Hot Chilli",
+  "folder": "chilli",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "9deb4",
+   "internal": "3416d",
+   "main": "f47cc"
+  }
+ },
+ {
+  "gid": 209,
+  "name": "Aztec Priestess",
+  "folder": "ap",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.5e495.js"
+  ],
+  "bundles": {
+   "game": "8790b",
+   "internal": "ab914",
+   "main": "4a278"
+  }
+ },
+ {
+  "gid": 303,
+  "name": "Fortune Monkey",
+  "folder": "mp2",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "83f22",
+   "internal": "3416d",
+   "main": "87cc5"
+  }
+ },
+ {
+  "gid": 193,
+  "name": "Devil Fire",
+  "folder": "df",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "da48d",
+   "gameLite": "5f05a",
+   "internal": "3416d",
+   "main": "21118"
+  }
+ },
+ {
+  "gid": 191,
+  "name": "Golden Temple",
+  "folder": "petra",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.36ad1.js"
+  ],
+  "bundles": {
+   "game": "bc8b8",
+   "internal": "a34bb",
+   "main": "b1451"
+  }
+ },
+ {
+  "gid": 223,
+  "name": "Fortune Gems 2",
+  "folder": "fgp",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "15017",
+   "gameLite": "930bf",
+   "internal": "3416d",
+   "main": "2c57a"
+  }
+ },
+ {
+  "gid": 92,
+  "name": "Crazy Hunter",
+  "folder": "shooting3",
+  "engine": "3.8.5",
+  "scripts": [
+   "../src/chunks/bundle.720da.js"
+  ],
+  "bundles": {
+   "entry": "b1fe4",
+   "game": "f4a23",
+   "internal": "0343d",
+   "main": "ea1ab"
+  }
+ },
+ {
+  "gid": 198,
+  "name": "Sweet land",
+  "folder": "sl",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "97f8f",
+   "internal": "17e58",
+   "main": "94ac7"
+  }
+ },
+ {
+  "gid": 181,
+  "name": "WILD ACE",
+  "folder": "wa",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.baa2b.js"
+  ],
+  "bundles": {
+   "game": "ee662",
+   "internal": "a34bb",
+   "main": "49d26"
+  }
+ },
+ {
+  "gid": 176,
+  "name": "Master Tiger",
+  "folder": "cny",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "5a17f",
+   "internal": "d1e1a",
+   "main": "39ec7"
+  }
+ },
+ {
+  "gid": 183,
+  "name": "GOLDEN JOKER",
+  "folder": "gj",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "a0a41",
+   "gameLite": "edcef",
+   "internal": "91a60",
+   "main": "ddac0"
+  }
+ },
+ {
+  "gid": 164,
+  "name": "Pirate Queen",
+  "folder": "pirate",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "f5f9b",
+   "internal": "3416d",
+   "main": "7bded"
+  }
+ },
+ {
+  "gid": 145,
+  "name": "Neko Fortune",
+  "folder": "ln",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.d49a4.js"
+  ],
+  "bundles": {
+   "game": "fbbdb",
+   "internal": "781f1",
+   "main": "ee8ac"
+  }
+ },
+ {
+  "gid": 146,
+  "name": "World Cup",
+  "folder": "fb",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "6d2ac",
+   "internal": "17e58",
+   "main": "4c6a6"
+  }
+ },
+ {
+  "gid": 166,
+  "name": "WILD RACER",
+  "folder": "utaxi",
+  "engine": "3.6.2",
+  "scripts": [
+   "../src/chunks/bundle.a23fd.js"
+  ],
+  "bundles": {
+   "game": "4fef1",
+   "internal": "41b5e",
+   "main": "ce81f"
+  }
+ },
+ {
+  "gid": 142,
+  "name": "Bonus Hunter",
+  "folder": "bh",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "97dd5",
+   "internal": "91a60",
+   "main": "84f0c"
+  }
+ },
+ {
+  "gid": 136,
+  "name": "SAMBA",
+  "folder": "samba",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "720ff",
+   "internal": "d1e1a",
+   "main": "7f59b"
+  }
+ },
+ {
+  "gid": 144,
+  "name": "JILI CAISHEN",
+  "folder": "cai",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.59974.js"
+  ],
+  "bundles": {
+   "game": "e8aad",
+   "internal": "ab914",
+   "main": "7e0a9"
+  }
+ },
+ {
+  "gid": 126,
+  "name": "Bone Fortune",
+  "folder": "dotd",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "d43ce",
+   "internal": "d1e1a",
+   "main": "90de8"
+  }
+ },
+ {
+  "gid": 135,
+  "name": "Mayan Empire",
+  "folder": "me",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.3244f.js"
+  ],
+  "bundles": {
+   "game": "85f0f",
+   "internal": "91f6f",
+   "main": "77c41"
+  }
+ },
+ {
+  "gid": 108,
+  "name": "Magic Lamp",
+  "folder": "mw3",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "ac455",
+   "internal": "d1e1a",
+   "main": "a09f5"
+  }
+ },
+ {
+  "gid": 130,
+  "name": "Thor X",
+  "folder": "thor",
+  "err": "no settings"
+ },
+ {
+  "gid": 77,
+  "name": "Boxing King",
+  "folder": "bk",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "f8e99",
+   "internal": "d1e1a",
+   "main": "69ed4"
+  }
+ },
+ {
+  "gid": 101,
+  "name": "MEDUSA",
+  "folder": "ms",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "513f8",
+   "internal": "d1e1a",
+   "main": "a70a7"
+  }
+ },
+ {
+  "gid": 137,
+  "name": "Gold Rush",
+  "folder": "ge",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.c88d9.js"
+  ],
+  "bundles": {
+   "game": "876c5",
+   "internal": "ab914",
+   "main": "2930a"
+  }
+ },
+ {
+  "gid": 103,
+  "name": "Golden Empire",
+  "folder": "mw2",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "a4598",
+   "gameLite": "09968",
+   "internal": "3416d",
+   "main": "3c993"
+  }
+ },
+ {
+  "gid": 16,
+  "name": "Jungle King",
+  "folder": "kk2",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "792ee",
+   "internal": "3416d",
+   "main": "8d1b9"
+  }
+ },
+ {
+  "gid": 87,
+  "name": "Book of Gold",
+  "folder": "bog",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "d38e2",
+   "internal": "e2a36",
+   "main": "61406"
+  }
+ },
+ {
+  "gid": 110,
+  "name": "Ali Baba",
+  "folder": "ali",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.8485f.js"
+  ],
+  "bundles": {
+   "game": "634ff",
+   "internal": "a34bb",
+   "main": "ed705"
+  }
+ },
+ {
+  "gid": 115,
+  "name": "Agent Ace",
+  "folder": "aa",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.fae35.js"
+  ],
+  "bundles": {
+   "game": "cbde6",
+   "internal": "e2a36",
+   "main": "8766c"
+  }
+ },
+ {
+  "gid": 109,
+  "name": "Fortune Gems",
+  "folder": "fg",
+  "engine": "3.6.2",
+  "scripts": [],
+  "bundles": {
+   "game": "361b8",
+   "gameLite": "e4735",
+   "internal": "41b5e",
+   "main": "3bacb"
+  }
+ },
+ {
+  "gid": 30,
+  "name": "Bubble Beauty",
+  "folder": "sweetheart4",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.40cb1.js"
+  ],
+  "bundles": {
+   "game": "fe753",
+   "internal": "91a60",
+   "main": "df24f"
+  }
+ },
+ {
+  "gid": 116,
+  "name": "Happy Taxi",
+  "folder": "taxi",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "68bff",
+   "internal": "91a60",
+   "main": "db046"
+  }
+ },
+ {
+  "gid": 51,
+  "name": "Money Coming",
+  "folder": "mc",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "435ca",
+   "gameLite": "9d3da",
+   "internal": "3416d",
+   "main": "f1d92"
+  }
+ },
+ {
+  "gid": 58,
+  "name": "Golden Queen",
+  "folder": "gq",
+  "err": "no settings"
+ },
+ {
+  "gid": 49,
+  "name": "Super Ace",
+  "folder": "fullhouse",
+  "engine": "3.6.2",
+  "scripts": [
+   "../src/chunks/bundle.f6a9f.js"
+  ],
+  "bundles": {
+   "game": "8d69b",
+   "internal": "41b5e",
+   "main": "ff262"
+  }
+ },
+ {
+  "gid": 17,
+  "name": "Shanghai Beauty",
+  "folder": "sweetheart",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "de58f",
+   "internal": "b097f",
+   "main": "774e2"
+  }
+ },
+ {
+  "gid": 85,
+  "name": "Pharaoh Treasure",
+  "folder": "mw",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "299d1",
+   "internal": "3416d",
+   "main": "96432"
+  }
+ },
+ {
+  "gid": 134,
+  "name": "Mega Ace",
+  "folder": "mw4",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "0b8e6",
+   "internal": "3416d",
+   "main": "18ac9"
+  }
+ },
+ {
+  "gid": 106,
+  "name": "TWIN WINS",
+  "folder": "twinwins",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "d19ed",
+   "internal": "91a60",
+   "main": "941f4"
+  }
+ },
+ {
+  "gid": 45,
+  "name": "Golden Bank",
+  "folder": "cbt",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "465c4",
+   "internal": "b097f",
+   "main": "f6b78"
+  }
+ },
+ {
+  "gid": 76,
+  "name": "Party Night",
+  "folder": "nightclub",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "61245",
+   "internal": "b097f",
+   "main": "9cc88"
+  }
+ },
+ {
+  "gid": 102,
+  "name": "ROMA X",
+  "folder": "rs2",
+  "err": "no settings"
+ },
+ {
+  "gid": 2,
+  "name": "Chin Shi Huang",
+  "folder": "csh",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.d49a4.js"
+  ],
+  "bundles": {
+   "game": "5f4b2",
+   "internal": "781f1",
+   "main": "50e48"
+  }
+ },
+ {
+  "gid": 33,
+  "name": "Fortune Pig",
+  "folder": "pp",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "0ce74",
+   "gameLite": "25ebf",
+   "internal": "91a60",
+   "main": "3a8b9"
+  }
+ },
+ {
+  "gid": 27,
+  "name": "Speed 777",
+  "folder": "sss",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "33b9f",
+   "gameLite": "763c3",
+   "internal": "3416d",
+   "main": "60df2"
+  }
+ },
+ {
+  "gid": 100,
+  "name": "Super Rich",
+  "folder": "sr",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "20e60",
+   "internal": "3416d",
+   "main": "2676d"
+  }
+ },
+ {
+  "gid": 48,
+  "name": "Lucky Goldbricks",
+  "folder": "luckygoldbricks",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "9cfdd",
+   "internal": "91a60",
+   "main": "3b1f8"
+  }
+ },
+ {
+  "gid": 91,
+  "name": "Lucky Coming",
+  "err": "trial 503"
+ },
+ {
+  "gid": 21,
+  "name": "FA FA FA",
+  "folder": "ols",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "c2680",
+   "gameLite": "f3014",
+   "internal": "b097f",
+   "main": "90305"
+  }
+ },
+ {
+  "gid": 43,
+  "name": "XIYANGYANG",
+  "folder": "xiyangyang",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "88601",
+   "internal": "91a60",
+   "main": "6bc72"
+  }
+ },
+ {
+  "gid": 6,
+  "name": "Fortune tree",
+  "folder": "luckytree",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "d4207",
+   "gameLite": "4704c",
+   "internal": "3416d",
+   "main": "95bc7"
+  }
+ },
+ {
+  "gid": 23,
+  "name": "Candy Baby",
+  "folder": "gem3",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.ea8fd.js"
+  ],
+  "bundles": {
+   "game": "3858f",
+   "internal": "7b74c",
+   "main": "239c7"
+  }
+ },
+ {
+  "gid": 37,
+  "name": "Night City",
+  "folder": "sweetheart5",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "b63a0",
+   "internal": "b097f",
+   "main": "d1309"
+  }
+ },
+ {
+  "gid": 26,
+  "name": "Hawaii Beauty",
+  "folder": "sweetheart3",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "ea9f0",
+   "internal": "91a60",
+   "main": "af96b"
+  }
+ },
+ {
+  "gid": 13,
+  "name": "Lucky Ball",
+  "folder": "wondershow",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "85092",
+   "internal": "91a60",
+   "main": "0fa0d"
+  }
+ },
+ {
+  "gid": 14,
+  "name": "HYPER BURST",
+  "folder": "starburst",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "29c1d",
+   "internal": "91a60",
+   "main": "46a2e"
+  }
+ },
+ {
+  "gid": 44,
+  "name": "DIAMOND PARTY",
+  "folder": "fivestar",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.52e4a.js"
+  ],
+  "bundles": {
+   "game": "c0e2f",
+   "internal": "b097f",
+   "main": "3f084"
+  }
+ },
+ {
+  "gid": 35,
+  "name": "Crazy 777",
+  "folder": "ols2",
+  "engine": "3.8.8",
+  "scripts": [
+   "../src/chunks/bundle.f8764.js"
+  ],
+  "bundles": {
+   "game": "0cb94",
+   "gameLite": "77ef5",
+   "internal": "d1e1a",
+   "main": "5f89e"
+  }
+ }
+]

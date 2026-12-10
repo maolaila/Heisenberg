@@ -27,11 +27,11 @@ def run_pack(pdir: Path, target_text: str) -> tuple[int, str]:
     tmp = Path(tempfile.mkdtemp(prefix="calib-"))
     wd = tmp / "p"
     shutil.copytree(pdir, wd)
-    tgt = next((wd / "pkg").glob("target.*"), None)
+    tgt = next((wd / "util").glob("target.*"), None)
     if tgt is None:
         return 9, "no target"
     tgt.write_text(target_text, encoding="utf-8")
-    p = subprocess.run([sys.executable, "run.py"], cwd=str(wd), capture_output=True,
+    p = subprocess.run([sys.executable, "entry.py"], cwd=str(wd), capture_output=True,
                        text=True, encoding="utf-8", errors="replace", timeout=180)
     shutil.rmtree(tmp, ignore_errors=True)
     return p.returncode, (p.stdout + p.stderr)[-600:]
@@ -49,7 +49,7 @@ def calibrate(job_root: str | Path) -> int:
             bad += 1
             continue
         pdir = root / "packs" / cn
-        raw = next((pdir / "pkg").glob("target.*")).read_text(encoding="utf-8")
+        raw = next((pdir / "util").glob("target.*")).read_text(encoding="utf-8")
 
         rc0, _ = run_pack(pdir, raw)
         green_ok = bool(s.known_fix.strip())

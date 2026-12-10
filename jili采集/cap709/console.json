@@ -1,0 +1,8 @@
+{
+ "consoles": [],
+ "errors": [
+  "TypeError: o.apply is not a function",
+  "TypeError: t.output.push is not a function",
+  "TypeError: H.apply is not a function"
+ ]
+}
