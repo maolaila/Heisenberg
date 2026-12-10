@@ -1,0 +1,92 @@
+{
+ "file": "C:\\Heisenberg\\破解流水线\\re_out\\index.2676d.deflat.js",
+ "predicate_sites": 158,
+ "likely_checks": 9,
+ "neutered": 8,
+ "remaining": 147,
+ "prelude_bytes": 1395,
+ "out": "C:\\Heisenberg\\破解流水线\\re_out\\index.2676d.deflat.anti-debug.js",
+ "checks": [
+  {
+   "var": "X41",
+   "pred": "P3GNO.F7",
+   "args": "H8,N0J,N0J,H1K",
+   "true_br": 265,
+   "false_br": 412,
+   "pos": 15214,
+   "raw": "X41=P3GNO.F7(H8,N0J,N0J,H1K)?265:412;"
+  },
+  {
+   "var": "e45",
+   "pred": "typeof",
+   "args": "",
+   "true_br": 3,
+   "false_br": 23,
+   "pos": 17884,
+   "raw": "e45=typeof P3GNO[M5U]()[Y2] !== B7?3:23;"
+  },
+  {
+   "var": "c1J",
+   "pred": "P3GNO.F7",
+   "args": "Function.prototype.toString,v8F,a5i",
+   "true_br": 12,
+   "false_br": 47,
+   "pos": 34301,
+   "raw": "c1J=P3GNO.F7(Function.prototype.toString,v8F,a5i)?12:47;"
+  },
+  {
+   "var": "c1J",
+   "pred": "expr",
+   "args": "P3GNO.F7(Function.prototype.toString,v8F,a5i)",
+   "true_br": 12,
+   "false_br": 47,
+   "pos": 34301,
+   "raw": "c1J=P3GNO.F7(Function.prototype.toString,v8F,a5i)?12:47;"
+  },
+  {
+   "var": "b3S",
+   "pred": "typeof",
+   "args": "",
+   "true_br": 4,
+   "false_br": 33,
+   "pos": 52520,
+   "raw": "b3S=typeof P3GNO[f4q]()[v5G] !== i1Z?4:33;"
+  },
+  {
+   "var": "S3F",
+   "pred": "typeof",
+   "args": "",
+   "true_br": 58,
+   "false_br": 33,
+   "pos": 75879,
+   "raw": "S3F=typeof y$f[A$X];H6X=S3F === Y$8?58:33;"
+  },
+  {
+   "var": "q1M",
+   "pred": "typeof",
+   "args": "",
+   "true_br": 8,
+   "false_br": 9,
+   "pos": 227382,
+   "raw": "q1M=typeof window[f5y] !== N0b?8:9;"
+  },
+  {
+   "var": "H0_",
+   "pred": "typeof",
+   "args": "",
+   "true_br": 2,
+   "false_br": 25,
+   "pos": 273192,
+   "raw": "H0_=typeof O7U !== P3GNO.M_r(53)?2:25;"
+  },
+  {
+   "var": "K28",
+   "pred": "typeof",
+   "args": "",
+   "true_br": 8,
+   "false_br": 5,
+   "pos": 273885,
+   "raw": "K28=typeof window[d$p] !== w5l?8:5;"
+  }
+ ]
+}

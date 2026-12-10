@@ -75,54 +75,81 @@ _SKIP = {"top", "bottom", "left", "right", "length", "apply", "call", "bind"}
 
 
 def locate(src: str) -> dict:
-    """找字符串池 + 拼接链。"""
-    m = re.search(r"\b([A-Za-z_$][\w$]*)\s*=\s*\[arguments\]", src)
-    pool_name = m.group(1) if m else "A09"
-    # 池
-    pool = {}
-    for mm in re.finditer(rf"\b{re.escape(pool_name)}\[(\d+)\]\s*=\s*'((?:[^'\\]|\\.)*)'", src):
-        pool[int(mm.group(1))] = mm.group(2)
-    # 链
-    pat = re.compile(rf"\b{re.escape(pool_name)}\[(\d+)\]\s*(=|\+=)\s*{re.escape(pool_name)}\[(\d+)\]")
-    chains, cur, srcs = {}, None, []
-    for mm in pat.finditer(src):
-        dest, op, s = int(mm.group(1)), mm.group(2), int(mm.group(3))
-        if op == "=":
-            if cur is not None and srcs:
-                chains.setdefault(cur, srcs)
-            cur, srcs = dest, [s]
-        elif cur == dest:
-            srcs.append(s)
-        else:
-            if cur is not None and srcs:
-                chains.setdefault(cur, srcs)
-            cur, srcs = dest, [s]
-    if cur is not None and srcs:
-        chains.setdefault(cur, srcs)
-    return {"pool_name": pool_name, "pool": pool, "chains": chains}
+    """字符串池 + 拼接链（v2：支持 Jscrambler 真实结构）。
+
+    实测结构：
+        var NAME=[arguments];
+        NAME[n]="lit";            <- 种子（双/单引号均可）
+        NAME[dst] += NAME[src];   <- 拼接链
+        NAME[dst] = NAME[src];    <- 链起点
+    """
+    from locate_v2 import pick_pool, parse_assignments, build_pool_fixpoint, decode_usage
+
+    pool_name = pick_pool(src)
+    if not pool_name:
+        return {"pool_name": "", "pool": {}, "chains": {}, "usages": {}}
+
+    assigns = parse_assignments(src, pool_name)
+    pool = build_pool_fixpoint(src, pool_name)
+    usages = decode_usage(src, pool_name, pool)
+
+    # 兼容旧接口：把赋值链还原成 {dst: [src...]} 形式
+    chains: dict[int, list[int]] = {}
+    for op, kind, dest, payload in assigns:
+        if kind == "ref":
+            chains.setdefault(dest, []).append(payload)
+
+    return {"pool_name": pool_name, "pool": pool, "chains": chains,
+            "usages": usages, "assignments": len(assigns)}
 
 
 def decode(loc: dict) -> dict:
+    """返回所有还原出的字符串（池条目 + 使用点）。"""
     out = {}
-    for dest, srcs in loc["chains"].items():
-        parts, ok = [], True
-        for s in srcs:
-            if s in loc["pool"]:
-                parts.append(loc["pool"][s])
-            else:
-                ok = False
-                break
-        if ok and parts:
-            v = "".join(parts)
-            if v not in _SKIP:
-                out[dest] = v
+    for k, v in (loc.get("pool") or {}).items():
+        if v:
+            out[f"pool[{k}]"] = v
+    for k, v in (loc.get("usages") or {}).items():
+        if v:
+            out[f"use[{k}]"] = v
     return out
 
 
+# 会被字符串池混淆的锚点（这些是真正的验收标准）
+MANGLEABLE_ANCHORS = [
+    "window", "Proxy", "WeakMap", "WeakSet", "JSON", "Error",
+    "parseInt", "setTimeout", "atob", "decodeURIComponent",
+    "performance", "Float32Array", "Uint8ClampedArray", "execArgv",
+    "undefined", "Math", "Array", "Object", "String", "Number", "Boolean",
+    "Reflect", "XMLHttpRequest", "navigator", "process", "Map", "Date",
+    "RegExp", "Function", "isFinite",
+]
+
+# 语法关键字：不会被混淆，仅作参考
+SYNTAX_ANCHORS = ["function", "return", "prototype", "constructor", "NaN"]
+
+
+def deflatten(src: str) -> tuple[str, int]:
+    """控制流展平还原。返回 (新源码, 解掉的块数)。"""
+    from deflatten import flatten_all
+
+    out, blocks = flatten_all(src)
+    return out, len(blocks)
+
+
 def verify(decoded: dict) -> dict:
-    found = [a for a in KNOWN_ANCHORS if any(a in v for v in decoded.values())]
-    return {"anchors_found": found, "coverage": f"{len(found)}/{len(KNOWN_ANCHORS)}",
-            "ok": len(found) >= 5}
+    vals = list(decoded.values())
+    found = [a for a in MANGLEABLE_ANCHORS if any(a in v for v in vals)]
+    missing = [a for a in MANGLEABLE_ANCHORS if a not in found]
+    cov = len(found) / len(MANGLEABLE_ANCHORS) if MANGLEABLE_ANCHORS else 0
+    return {
+        "anchors_found": found,
+        "anchors_missing": missing,
+        "coverage": f"{len(found)}/{len(MANGLEABLE_ANCHORS)}",
+        "pct": round(cov * 100, 1),
+        "ok": cov >= 0.9,
+        "note": "NaN/function/return/prototype/constructor 是语法词，不在池里",
+    }
 
 
 def main() -> int:
@@ -164,8 +191,21 @@ def main() -> int:
     (out / f"{p.stem}_strings.json").write_text(
         json.dumps(dec, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / f"{p.stem}_report.json").write_text(json.dumps(
-        {"detect": d, "locate": {"pool": len(loc["pool"]), "chains": len(loc["chains"])},
+        {"detect": d, "locate": {"pool": len(loc["pool"]), "chains": len(loc["chains"]), "deflatten": loc.get("deflatten")},
          "decoded": len(dec), "verify": v}, ensure_ascii=False, indent=1), encoding="utf-8")
+    # ---- 5. 控制流展平 ----
+    if d["kind"] == "jscrambler":
+        print("\n== 5. 控制流展平")
+        flat, nblk = deflatten(src)
+        n_before = len(re.findall(r"for\s*\(\s*;\s*[A-Za-z_$][\w$]*\s*!==\s*\d+\s*;\s*\)",
+                                 src))
+        n_after = len(re.findall(r"for\s*\(\s*;\s*[A-Za-z_$][\w$]*\s*!==\s*\d+\s*;\s*\)",
+                                flat))
+        print(f"   状态机: {n_before} -> {n_after}   解掉 {nblk} 个块")
+        print(f"   体积: {len(src):,} -> {len(flat):,} chars")
+        (out / f"{p.stem}.deflat.js").write_text(flat, encoding="utf-8")
+        loc["deflatten"] = {"blocks": nblk, "before": n_before, "after": n_after}
+
     print(f"\n   -> re_out/")
     return 0 if v["ok"] or d["kind"] == "plain" else 1
 

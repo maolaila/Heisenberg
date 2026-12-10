@@ -15,13 +15,48 @@
   }
  },
  "locate": {
-  "pool": 0,
-  "chains": 0
+  "pool": 280,
+  "chains": 185,
+  "deflatten": null
  },
- "decoded": 0,
+ "decoded": 294,
  "verify": {
-  "anchors_found": [],
-  "coverage": "0/27",
-  "ok": false
+  "anchors_found": [
+   "window",
+   "Proxy",
+   "WeakMap",
+   "WeakSet",
+   "JSON",
+   "Error",
+   "parseInt",
+   "setTimeout",
+   "atob",
+   "decodeURIComponent",
+   "performance",
+   "Float32Array",
+   "Uint8ClampedArray",
+   "execArgv",
+   "undefined",
+   "Math",
+   "Array",
+   "Object",
+   "String",
+   "Number",
+   "Boolean",
+   "Reflect",
+   "XMLHttpRequest",
+   "navigator",
+   "process",
+   "Map",
+   "Date",
+   "RegExp",
+   "Function",
+   "isFinite"
+  ],
+  "anchors_missing": [],
+  "coverage": "30/30",
+  "pct": 100.0,
+  "ok": true,
+  "note": "NaN/function/return/prototype/constructor 是语法词，不在池里"
  }
 }

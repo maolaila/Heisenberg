@@ -1,0 +1,113 @@
+{
+ "input": "C:\\Heisenberg\\jili采集\\cap100js\\js\\index.2676d.js",
+ "kind": "jscrambler",
+ "features": {
+  "switch_case": 493,
+  "case_labels": 2495,
+  "unicode_esc": 571,
+  "hex_esc": 338,
+  "fromCharCode": 1
+ },
+ "pool_name": "A09",
+ "pool_size": 280,
+ "strings_decoded": 294,
+ "anchors": "30/30",
+ "anchors_found": [
+  "window",
+  "Proxy",
+  "WeakMap",
+  "WeakSet",
+  "JSON",
+  "Error",
+  "parseInt",
+  "setTimeout",
+  "atob",
+  "decodeURIComponent",
+  "performance",
+  "Float32Array",
+  "Uint8ClampedArray",
+  "execArgv",
+  "undefined",
+  "Math",
+  "Array",
+  "Object",
+  "String",
+  "Number",
+  "Boolean",
+  "Reflect",
+  "XMLHttpRequest",
+  "navigator",
+  "process",
+  "Map",
+  "Date",
+  "RegExp",
+  "Function",
+  "isFinite"
+ ],
+ "anchors_missing": [],
+ "inline_substitutions": 2352,
+ "deflatten": {
+  "blocks": 258,
+  "full_cover": 206,
+  "visited_ge2": 112
+ },
+ "antidebug": {
+  "predicate_sites": 14,
+  "likely": 2,
+  "neutered": 1,
+  "remaining": 12
+ },
+ "metrics": {
+  "stage0_raw": {
+   "chars": 1243391,
+   "lines": 1,
+   "switch": 493,
+   "case": 2495,
+   "state_loops": 271,
+   "unic_esc": 571,
+   "hex_esc": 338,
+   "pool_refs": 4373
+  },
+  "stage1_unescape": {
+   "chars": 1239522,
+   "lines": 1,
+   "switch": 493,
+   "case": 2495,
+   "state_loops": 271,
+   "unic_esc": 0,
+   "hex_esc": 0,
+   "pool_refs": 4373
+  },
+  "stage2_inline": {
+   "chars": 1236450,
+   "lines": 1,
+   "switch": 493,
+   "case": 2495,
+   "state_loops": 271,
+   "unic_esc": 0,
+   "hex_esc": 0,
+   "pool_refs": 2021
+  },
+  "stage3_deflatten": {
+   "chars": 1152474,
+   "lines": 1,
+   "switch": 230,
+   "case": 1129,
+   "state_loops": 12,
+   "unic_esc": 0,
+   "hex_esc": 0,
+   "pool_refs": 1789
+  },
+  "stage4_antidebug": {
+   "chars": 1153821,
+   "lines": 45,
+   "switch": 230,
+   "case": 1129,
+   "state_loops": 12,
+   "unic_esc": 0,
+   "hex_esc": 0,
+   "pool_refs": 1789
+  }
+ },
+ "elapsed_s": 18.4
+}

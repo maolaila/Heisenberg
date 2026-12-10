@@ -246,7 +246,34 @@ class Client:
     # ---- 请求 ----
     def request(self, method: str, url: str, *, body: bytes | str | None = None,
                 extra: dict[str, str] | None = None, referer: str | None = None,
-                fetch_site: str | None = None) -> Resp:
+                fetch_site: str | None = None, retries: int = 5) -> Resp:
+        last: Exception | None = None
+        for attempt in range(retries):
+            try:
+                return self._request_once(method, url, body=body, extra=extra,
+                                          referer=referer, fetch_site=fetch_site)
+            except OSError as e:
+                last = e
+                # SOCKS 层失败（出口波动）：稍等后换一条电路再试
+                msg = str(e)
+                if "socks5" in msg or "handshake" in msg:
+                    # Tor 对 NEWNYM 有频率限制（Rate limiting NEWNYM request）。
+                    # 所以：先等，让现有电路自己恢复；等两次之后才换电路。
+                    if attempt == 0:
+                        time.sleep(3.0)
+                    elif attempt == 1:
+                        self._ctl.newnym()
+                        time.sleep(6.0)
+                    else:
+                        self._ctl.newnym()
+                        time.sleep(8.0 + attempt * 3.0)
+                    continue
+                raise
+        raise last if last else OSError("request failed")
+
+    def _request_once(self, method: str, url: str, *, body: bytes | str | None = None,
+                      extra: dict[str, str] | None = None, referer: str | None = None,
+                      fetch_site: str | None = None) -> Resp:
         self._throttle()
         self._maybe_rotate()
 

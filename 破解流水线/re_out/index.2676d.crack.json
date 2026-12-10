@@ -1,0 +1,66 @@
+{
+ "input": "C:\\Heisenberg\\jili采集\\cap100js\\js\\index.2676d.js",
+ "stages": [
+  {
+   "name": "0_raw",
+   "chars": 1243391,
+   "switch": 493,
+   "case": 2495,
+   "state_loops": 275,
+   "unic": 571,
+   "hex": 338,
+   "pool_refs": 2699,
+   "syntax_ok": true,
+   "err": ""
+  },
+  {
+   "name": "1_unescape",
+   "chars": 1243057,
+   "switch": 493,
+   "case": 2495,
+   "state_loops": 275,
+   "unic": 527,
+   "hex": 300,
+   "pool_refs": 2699,
+   "syntax_ok": true,
+   "err": ""
+  },
+  {
+   "name": "2_inline",
+   "chars": 1225144,
+   "switch": 493,
+   "case": 2495,
+   "state_loops": 275,
+   "unic": 527,
+   "hex": 300,
+   "pool_refs": 285,
+   "syntax_ok": true,
+   "err": ""
+  },
+  {
+   "name": "3_deflatten",
+   "chars": 1140834,
+   "switch": 230,
+   "case": 1129,
+   "state_loops": 12,
+   "unic": 474,
+   "hex": 277,
+   "pool_refs": 277,
+   "syntax_ok": true,
+   "err": ""
+  },
+  {
+   "name": "4_antidebug",
+   "chars": 1140785,
+   "switch": 230,
+   "case": 1129,
+   "state_loops": 12,
+   "unic": 474,
+   "hex": 277,
+   "pool_refs": 277,
+   "syntax_ok": true,
+   "err": ""
+  }
+ ],
+ "elapsed_s": 17.9
+}

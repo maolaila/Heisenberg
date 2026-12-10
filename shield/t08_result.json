@@ -1,0 +1,44 @@
+{
+ "login": [
+  {
+   "name": "empty",
+   "uid": "",
+   "status": 200,
+   "bytes": 26224,
+   "msgs": [],
+   "has_pw": true
+  },
+  {
+   "name": "malformed",
+   "uid": "not-an-email",
+   "status": 200,
+   "bytes": 26259,
+   "msgs": [],
+   "has_pw": true
+  },
+  {
+   "name": "likely-none",
+   "uid": "zzz-not-exist-9f3a@example.com",
+   "status": 200,
+   "bytes": 26223,
+   "msgs": [],
+   "has_pw": true
+  },
+  {
+   "name": "likely-none2",
+   "uid": "zzz-not-exist-9f3a@example.jp",
+   "status": 200,
+   "bytes": 26240,
+   "msgs": [],
+   "has_pw": true
+  }
+ ],
+ "inquiry": {
+  "status": 200,
+  "bytes": 24800,
+  "marker": "bxs-test-please-ignore",
+  "confirm": true,
+  "errs": [],
+  "url_after": "https://marutaka-iryo.co.jp/Form/Inquiry/InquiryInput.aspx"
+ }
+}
