@@ -1,0 +1,121 @@
+{
+ "note": "这些文件未处理（clean 或非 js）",
+ "count": 23,
+ "files": [
+  {
+   "path": "bkex/src/polyfills.bundle.5adbf.js",
+   "class": "clean",
+   "sha": "f1e4ced3322168d6b9915e782e4c1cf1055d75f66f2b38e7fcd60f48cf89082b"
+  },
+  {
+   "path": "bkex/src/system.bundle.543e6.js",
+   "class": "clean",
+   "sha": "90f192f3b04f7fcb5bba9c15745cdd1a798d9b855f752c5ee7e48bb526dd543d"
+  },
+  {
+   "path": "bkex/index.05ba3.js",
+   "class": "clean",
+   "sha": "9be215dcc1169e763ae822b266f0aac6497bee3e5c48419b7a1092567fb69776"
+  },
+  {
+   "path": "bkex/cocos-js/cc.69fda.js",
+   "class": "clean",
+   "sha": "f00f74bbe6bca71b61bc916a2a8a4ec344882271b598cb616232e3756d14cdfc"
+  },
+  {
+   "path": "bkex/application.c996c.js",
+   "class": "clean",
+   "sha": "8593301fefb13879dd8815957cd0976b8381af5792fc981bf0a6b171b79a13fe"
+  },
+  {
+   "path": "bkex/cocos-js/_virtual_cc-d3cD_s98.js",
+   "class": "clean",
+   "sha": "d8d997dd5baf7f1000cef8cb9401cccd8347811e7aa8ec12b405d699037b4201"
+  },
+  {
+   "path": "bkex/cocos-js/spine.wasm-ds7sgase.js",
+   "class": "clean",
+   "sha": "5242d6334b60e92956290a4c0bb85e438ae187046f05663c1d3084c410b734df"
+  },
+  {
+   "path": "bkex/cocos-js/spine-BGFFnNyc.js",
+   "class": "clean",
+   "sha": "df3e7ef18435df7ceea12c8c235d1cef37fc9c6cb9ab6a3b4bc735c7d134c7f6"
+  },
+  {
+   "path": "bkex/cocos-js/spine.asm-BCCB8IGt.js",
+   "class": "clean",
+   "sha": "d2f9198f41d75218ae88e4f256987dabac2abb6b4988280ee2e57314c38ee4de"
+  },
+  {
+   "path": "bkex/cocos-js/spine.js-CPHn08RU.js",
+   "class": "clean",
+   "sha": "b9c5485f282af04d7848ca17b78e421128de8d215e9698ba8bf1a18cccc8bf0d"
+  },
+  {
+   "path": "bkex/src/chunks/bundle.f8764.js",
+   "class": "clean",
+   "sha": "cc635260d2526d0d873688d14f4161d219177d16f47c7035bd234a5df06e12d1"
+  },
+  {
+   "path": "bkex/src/aeon-framework/scripts/utils/fflate.min.5fd4f.js",
+   "class": "clean",
+   "sha": "2fbc2fce1d5a4b7aa0baa9c38827185a429b7a9e187c6c64e1c128890a5d6d9a"
+  },
+  {
+   "path": "bkex/assets/internal/index.d1e1a.js",
+   "class": "clean",
+   "sha": "f52620261e7060ac2c9273b36b9a13eb3c71ee038d5215818285a91ac2cf06aa"
+  },
+  {
+   "path": "bkex/index.947eb.js",
+   "class": "clean",
+   "sha": "d20d717ab8b8724d1bd6d5bbec5f964d87160c47b70b19b16fcd091bbe0d704f"
+  },
+  {
+   "path": "bkex/cocos-js/cc.a435d.js",
+   "class": "clean",
+   "sha": "db2c1275713fed7bbc12f1f1ae65afa68b9a4ea0ee25e68426d5b53103f33785"
+  },
+  {
+   "path": "bkex/application.352f8.js",
+   "class": "clean",
+   "sha": "d705850c69f1c096f40df5bcc65549ceb555b1351215b24bd8630aed108180e7"
+  },
+  {
+   "path": "bkex/cocos-js/_virtual_cc-oh5XZhdy.js",
+   "class": "clean",
+   "sha": "ace12a1a37e64b968bd6c0eeca4106861cdcde92017d53a44b12e0f2c7f2b5b5"
+  },
+  {
+   "path": "bkex/cocos-js/spine.wasm-Cl5Wrs0U.js",
+   "class": "clean",
+   "sha": "72d3fa0ba32c36fa0abcc3261485bb78eaf9e0220914e2165efa291285db59f2"
+  },
+  {
+   "path": "bkex/src/chunks/bundle.7be24.js",
+   "class": "plain-obf",
+   "sha": "297a29a5213f080d52de5f32d6628ffe084f41476c852c5d8d6253aaba44bc6a"
+  },
+  {
+   "path": "bkex/assets/game/index.31637.js",
+   "class": "plain-obf",
+   "sha": "c2480bc354b3fbcd05d8ac32423be15dff16914727f711390a738a5906789b69"
+  },
+  {
+   "path": "bkex/assets/internal/index.a34bb.js",
+   "class": "clean",
+   "sha": "41f8a6eca785bc1f21a5909f51644591f421cf83eefc9a685a2a4a52af90311b"
+  },
+  {
+   "path": "bkex/assets/main/index.f5cff.js",
+   "class": "plain-obf",
+   "sha": "9c914b8edca8b6d8c5e8432f2f8dae88c01b3ad3369ea249317a4b436de10803"
+  },
+  {
+   "path": "aeon/3.8/web-mobile/assets/aeon-loading/index.e7ade.js",
+   "class": "clean",
+   "sha": "62f3fb73c593ac28b80917fc945425bee28090249f0aea1084fad04242f9513a"
+  }
+ ]
+}

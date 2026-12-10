@@ -1,0 +1,170 @@
+{
+ "gid": 495,
+ "game": "Boxing_King_Title_Match",
+ "generated": "2026-12-10T09:41:55.166Z",
+ "engine": "ast-babel",
+ "total_jscrambler": 5,
+ "handled": 5,
+ "all_ok": true,
+ "files": [
+  {
+   "path": "bkex/assets/game/index.75181.js",
+   "class": "jscrambler",
+   "original_sha256": "f629bfe5eb0e1f5740b7af49d8e35e37a1c2d076fcd915c47258b5c546ff6305",
+   "action": "replaced",
+   "syntax_ok": true,
+   "elapsed_s": "1.2",
+   "pipeline": {
+    "inline": {
+     "pools": 11,
+     "values": 255,
+     "replaced": 970
+    },
+    "flatten": {
+     "flattened": 53,
+     "skipped_computed": 0,
+     "skipped_cycle": 0,
+     "skipped_break": 0,
+     "skipped_shared": 0,
+     "skipped_nodefault": 0
+    },
+    "dead": {
+     "removed": 801
+    },
+    "antidebug": {
+     "debuggerRemoved": 0
+    },
+    "outbound": {
+     "removed": []
+    }
+   }
+  },
+  {
+   "path": "bkex/assets/main/index.83574.js",
+   "class": "jscrambler",
+   "original_sha256": "d04e917a7596f314cc7fa0a2bc67e5213eaa738b0ed6b5590cbe5776df2c0393",
+   "action": "replaced",
+   "syntax_ok": true,
+   "elapsed_s": "22.3",
+   "pipeline": {
+    "inline": {
+     "pools": 11,
+     "values": 449,
+     "replaced": 2076
+    },
+    "flatten": {
+     "flattened": 57,
+     "skipped_computed": 0,
+     "skipped_cycle": 0,
+     "skipped_break": 0,
+     "skipped_shared": 0,
+     "skipped_nodefault": 0
+    },
+    "dead": {
+     "removed": 1760
+    },
+    "antidebug": {
+     "debuggerRemoved": 0
+    },
+    "outbound": {
+     "removed": []
+    }
+   }
+  },
+  {
+   "path": "commom_v3_1.0.10.js",
+   "class": "jscrambler",
+   "original_sha256": "03282c9cd8a6667c412b3156ac46f9253e918c68fc5f3240680d5c3855d25926",
+   "action": "replaced",
+   "syntax_ok": true,
+   "elapsed_s": "0.5",
+   "pipeline": {
+    "inline": {
+     "pools": 0,
+     "replaced": 0
+    },
+    "flatten": {
+     "flattened": 0,
+     "skipped_computed": 0,
+     "skipped_cycle": 0,
+     "skipped_break": 0,
+     "skipped_shared": 0,
+     "skipped_nodefault": 0
+    },
+    "dead": {
+     "removed": 0
+    },
+    "antidebug": {
+     "debuggerRemoved": 0
+    },
+    "outbound": {
+     "removed": []
+    }
+   }
+  },
+  {
+   "path": "aeon/3.8/web-mobile/src/chunks/bundle.45ecb.js",
+   "class": "jscrambler",
+   "original_sha256": "7c55971cd82312b01f975a6c8c38435d8282a0fb8218266727a4b225c95d8c03",
+   "action": "replaced",
+   "syntax_ok": true,
+   "elapsed_s": "6.5",
+   "pipeline": {
+    "inline": {
+     "pools": 11,
+     "values": 386,
+     "replaced": 1763
+    },
+    "flatten": {
+     "flattened": 79,
+     "skipped_computed": 0,
+     "skipped_cycle": 0,
+     "skipped_break": 0,
+     "skipped_shared": 0,
+     "skipped_nodefault": 0
+    },
+    "dead": {
+     "removed": 1461
+    },
+    "antidebug": {
+     "debuggerRemoved": 0
+    },
+    "outbound": {
+     "removed": []
+    }
+   }
+  },
+  {
+   "path": "aeon/3.8/web-mobile/assets/aeon-script/index.1be1b.js",
+   "class": "jscrambler",
+   "original_sha256": "2d0b428832b7a17b28601c31090c5d8cb63b7a5e6b010ec13b3570e77099e892",
+   "action": "replaced",
+   "syntax_ok": true,
+   "elapsed_s": "128.6",
+   "pipeline": {
+    "inline": {
+     "pools": 131,
+     "values": 655,
+     "replaced": 3622
+    },
+    "flatten": {
+     "flattened": 79,
+     "skipped_computed": 0,
+     "skipped_cycle": 0,
+     "skipped_break": 0,
+     "skipped_shared": 0,
+     "skipped_nodefault": 0
+    },
+    "dead": {
+     "removed": 2695
+    },
+    "antidebug": {
+     "debuggerRemoved": 0
+    },
+    "outbound": {
+     "removed": []
+    }
+   }
+  }
+ ]
+}

@@ -73,5 +73,65 @@
   "pid": "16540",
   "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\find_gid0.py",
   "ts": "2026-12-10 16:53:58"
+ },
+ "inv495": {
+  "pid": "9344",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\gh_inventory_495.py",
+  "ts": "2026-12-10 17:27:00"
+ },
+ "proc495": {
+  "pid": "14908",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\gh_process_495.py",
+  "ts": "2026-12-10 17:28:26"
+ },
+ "mp": {
+  "pid": "10576",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\multi_pool.py",
+  "ts": "2026-12-10 17:31:45"
+ },
+ "mp2": {
+  "pid": "2824",
+  "command": "python -u D:\\work-jobs\\bxs\\code\\破解流水线\\multi_pool2.py",
+  "ts": "2026-12-10 17:34:55"
+ },
+ "mp3": {
+  "pid": "8128",
+  "command": "python -u D:\\work-jobs\\bxs\\code\\破解流水线\\multi_pool2.py",
+  "ts": "2026-12-10 17:43:42"
+ },
+ "fi": {
+  "pid": "13304",
+  "command": "python -u D:\\work-jobs\\bxs\\code\\破解流水线\\full_inline.py",
+  "ts": "2026-12-10 17:52:53"
+ },
+ "pv2": {
+  "pid": "7748",
+  "command": "python -u D:\\work-jobs\\bxs\\code\\破解流水线\\pipeline_v2.py",
+  "ts": "2026-12-10 17:58:20"
+ },
+ "pv3": {
+  "pid": "17124",
+  "command": "python -u D:\\work-jobs\\bxs\\code\\破解流水线\\pipeline_v3.py",
+  "ts": "2026-12-10 18:06:18"
+ },
+ "u495": {
+  "pid": "15844",
+  "command": "cd /d D:\\work-jobs\\bxs\\unpack && node unpack_495_all.js",
+  "ts": "2026-12-10 18:18:11"
+ },
+ "u495b": {
+  "pid": "6904",
+  "command": "cd /d D:\\work-jobs\\bxs\\unpack && node unpack_495_all.js",
+  "ts": "2026-12-10 18:25:11"
+ },
+ "ac": {
+  "pid": "1856",
+  "command": "python -u D:\\work-jobs\\bxs\\code\\破解流水线\\ask_cloud.py all",
+  "ts": "2026-12-10 18:32:15"
+ },
+ "u495c": {
+  "pid": "9464",
+  "command": "cd /d D:\\work-jobs\\bxs\\unpack && node unpack_495_all.js",
+  "ts": "2026-12-10 18:39:14"
  }
 }
