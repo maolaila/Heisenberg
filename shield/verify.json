@@ -1,0 +1,46 @@
+{
+ "results": [
+  {
+   "name": "DNS 由 Tor 远端解析",
+   "ok": true,
+   "evidence": "SOCKS5 回应: socks5 connect failed: b'\\x05\\x04\\x00\\x01'"
+  },
+  {
+   "name": "出口 IP 可轮换",
+   "ok": true,
+   "evidence": "3/4 不同出口: ['204.8.96.159', '104.244.74.51', '185.220.101.16', '185.220.101.16']"
+  },
+  {
+   "name": "真实 IP 与代理出口不同",
+   "ok": true,
+   "evidence": "direct=219.54.86.212 via_tor=185.220.101.16"
+  },
+  {
+   "name": "浏览器指纹自洽",
+   "ok": true,
+   "evidence": "ok"
+  },
+  {
+   "name": "未被 Cloudflare 挑战",
+   "ok": true,
+   "evidence": "0/8 被挑战"
+  },
+  {
+   "name": "请求间隔节流",
+   "ok": true,
+   "evidence": "3 请求耗时 12.1s（期望 >=1.2s）"
+  },
+  {
+   "name": "会话隔离（new_session 清空）",
+   "ok": true,
+   "evidence": "jar={}"
+  },
+  {
+   "name": "Tor 电路 >=3 跳",
+   "ok": true,
+   "evidence": "电路跳数: [3]"
+  }
+ ],
+ "ok": 8,
+ "total": 8
+}

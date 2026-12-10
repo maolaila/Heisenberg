@@ -151,6 +151,7 @@ class Resp:
     body: bytes
     url: str
     ms: int
+    set_cookies: list[str] = field(default_factory=list)
 
     def _decompressed(self) -> bytes:
         enc = (self.headers.get("content-encoding") or "").lower().strip()
@@ -232,15 +233,15 @@ class Client:
         return "; ".join(f"{k}={v}" for k, v in self.jar.items())
 
     def store_cookies(self, resp: Resp) -> None:
-        for k, v in resp.headers.items():
-            if k.lower() != "set-cookie":
+        """处理 **所有** Set-Cookie（顺序很关键：后面的覆盖前面的）。"""
+        for raw in resp.set_cookies:
+            kv = raw.split(";")[0].strip()
+            if "=" not in kv:
                 continue
-        raw = resp.headers.get("set-cookie", "")
-        if raw:
-            kv = raw.split(";")[0]
-            if "=" in kv:
-                k, v = kv.split("=", 1)
-                self.jar[k.strip()] = v.strip()
+            k, v = kv.split("=", 1)
+            k, v = k.strip(), v.strip()
+            if k:
+                self.jar[k] = v
 
     # ---- 请求 ----
     def request(self, method: str, url: str, *, body: bytes | str | None = None,
@@ -297,7 +298,9 @@ class Client:
                 pass
 
         headers = {k.lower(): v for k, v in r.getheaders()}
-        resp = Resp(r.status, headers, data, url, int((time.time() - t0) * 1000))
+        set_cookies = [v for k, v in r.getheaders() if k.lower() == "set-cookie"]
+        resp = Resp(r.status, headers, data, url, int((time.time() - t0) * 1000),
+                    set_cookies)
         self.store_cookies(resp)
         # 多重 Set-Cookie 会互相覆盖；这里补齐（http.client 已合并，用 get_all）
         self.count += 1

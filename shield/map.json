@@ -1,0 +1,593 @@
+{
+ "target": "https://marutaka-iryo.co.jp",
+ "entries": [
+  {
+   "name": "product",
+   "url": "/Form/Product/ProductDetail.aspx?shop=0&pid=B53511&bid=main&cat=BOYSHS",
+   "params": [
+    "shop",
+    "pid",
+    "bid",
+    "cat"
+   ],
+   "baseline": {
+    "status": 200,
+    "bytes": 48160,
+    "title": "*撥水中綿ブーツ シューズ｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+    "anomaly": false
+   },
+   "probes": {
+    "shop|normal": {
+     "value": "0",
+     "status": 200,
+     "bytes": 48235,
+     "title": "*撥水中綿ブーツ シューズ｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": 75
+    },
+    "shop|single": {
+     "value": "'",
+     "status": 404,
+     "bytes": 22833,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 204,
+     "d_bytes": -25327
+    },
+    "shop|double": {
+     "value": "\"",
+     "status": 404,
+     "bytes": 23064,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 204,
+     "d_bytes": -25096
+    },
+    "shop|empty": {
+     "value": "",
+     "status": 200,
+     "bytes": 47784,
+     "title": "*撥水中綿ブーツ シューズ｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -376
+    },
+    "shop|numeric": {
+     "value": "1",
+     "status": 404,
+     "bytes": 22943,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 204,
+     "d_bytes": -25217
+    },
+    "shop|negative": {
+     "value": "-1",
+     "status": 404,
+     "bytes": 23189,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": true,
+     "anomaly": false,
+     "d_status": 204,
+     "d_bytes": -24971
+    },
+    "shop|big": {
+     "value": "999999999",
+     "status": 404,
+     "bytes": 23051,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": true,
+     "anomaly": false,
+     "d_status": 204,
+     "d_bytes": -25109
+    },
+    "shop|traversal": {
+     "value": "../../etc/passwd",
+     "status": 404,
+     "bytes": 23008,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 204,
+     "d_bytes": -25152
+    },
+    "shop|xss": {
+     "value": "<x>",
+     "status": 302,
+     "bytes": 171,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -47989
+    },
+    "pid|normal": {
+     "value": "B53511",
+     "status": 200,
+     "bytes": 48154,
+     "title": "*撥水中綿ブーツ シューズ｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": true,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -6
+    },
+    "pid|single": {
+     "value": "'",
+     "status": 404,
+     "bytes": 22876,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 204,
+     "d_bytes": -25284
+    },
+    "pid|double": {
+     "value": "\"",
+     "status": 404,
+     "bytes": 22928,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 204,
+     "d_bytes": -25232
+    },
+    "pid|empty": {
+     "value": "",
+     "status": 404,
+     "bytes": 22866,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 204,
+     "d_bytes": -25294
+    },
+    "pid|numeric": {
+     "value": "1",
+     "status": 404,
+     "bytes": 23311,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 204,
+     "d_bytes": -24849
+    },
+    "pid|negative": {
+     "value": "-1",
+     "status": 404,
+     "bytes": 22919,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": true,
+     "anomaly": false,
+     "d_status": 204,
+     "d_bytes": -25241
+    },
+    "pid|big": {
+     "value": "999999999",
+     "status": 404,
+     "bytes": 22783,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": true,
+     "anomaly": false,
+     "d_status": 204,
+     "d_bytes": -25377
+    },
+    "pid|traversal": {
+     "value": "../../etc/passwd",
+     "status": 404,
+     "bytes": 23344,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 204,
+     "d_bytes": -24816
+    },
+    "pid|xss": {
+     "value": "<x>",
+     "status": 302,
+     "bytes": 171,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -47989
+    },
+    "bid|normal": {
+     "value": "main",
+     "status": 200,
+     "bytes": 48176,
+     "title": "*撥水中綿ブーツ シューズ｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": true,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": 16
+    },
+    "bid|single": {
+     "value": "'",
+     "status": 302,
+     "bytes": 199,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -47961
+    },
+    "bid|double": {
+     "value": "\"",
+     "status": 302,
+     "bytes": 199,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -47961
+    },
+    "bid|empty": {
+     "value": "",
+     "status": 302,
+     "bytes": 199,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -47961
+    },
+    "bid|numeric": {
+     "value": "1",
+     "status": 302,
+     "bytes": 199,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -47961
+    },
+    "bid|negative": {
+     "value": "-1",
+     "status": 302,
+     "bytes": 199,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -47961
+    },
+    "bid|big": {
+     "value": "999999999",
+     "status": 302,
+     "bytes": 199,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -47961
+    },
+    "bid|traversal": {
+     "value": "../../etc/passwd",
+     "status": 302,
+     "bytes": 199,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -47961
+    },
+    "bid|xss": {
+     "value": "<x>",
+     "status": 302,
+     "bytes": 171,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -47989
+    },
+    "cat|normal": {
+     "value": "BOYSHS",
+     "status": 200,
+     "bytes": 48154,
+     "title": "*撥水中綿ブーツ シューズ｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": true,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -6
+    },
+    "cat|single": {
+     "value": "'",
+     "status": 200,
+     "bytes": 46425,
+     "title": "*撥水中綿ブーツ シューズ｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -1735
+    },
+    "cat|double": {
+     "value": "\"",
+     "status": 200,
+     "bytes": 46440,
+     "title": "*撥水中綿ブーツ シューズ｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -1720
+    },
+    "cat|empty": {
+     "value": "",
+     "status": 200,
+     "bytes": 48832,
+     "title": "*撥水中綿ブーツ シューズ｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": 672
+    },
+    "cat|numeric": {
+     "value": "1",
+     "status": 200,
+     "bytes": 46193,
+     "title": "*撥水中綿ブーツ シューズ｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -1967
+    },
+    "cat|negative": {
+     "value": "-1",
+     "status": 200,
+     "bytes": 46581,
+     "title": "*撥水中綿ブーツ シューズ｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": true,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -1579
+    },
+    "cat|big": {
+     "value": "999999999",
+     "status": 200,
+     "bytes": 46795,
+     "title": "*撥水中綿ブーツ シューズ｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": true,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -1365
+    },
+    "cat|traversal": {
+     "value": "../../etc/passwd",
+     "status": 200,
+     "bytes": 46129,
+     "title": "*撥水中綿ブーツ シューズ｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": true,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -2031
+    },
+    "cat|xss": {
+     "value": "<x>",
+     "status": 302,
+     "bytes": 171,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -47989
+    }
+   }
+  },
+  {
+   "name": "coord",
+   "url": "/Form/Coordinate/CoordinateDetail.aspx?coid=0000000206",
+   "params": [
+    "coid"
+   ],
+   "baseline": {
+    "status": 200,
+    "bytes": 83977,
+    "title": "2025 AUTUMN&WINTER kidsforet STYLE 10｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+    "anomaly": false
+   },
+   "probes": {
+    "coid|normal": {
+     "value": "0000000206",
+     "status": 200,
+     "bytes": 83965,
+     "title": "2025 AUTUMN&WINTER kidsforet STYLE 10｜子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": true,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -12
+    },
+    "coid|single": {
+     "value": "'",
+     "status": 302,
+     "bytes": 133,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -83844
+    },
+    "coid|double": {
+     "value": "\"",
+     "status": 302,
+     "bytes": 133,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -83844
+    },
+    "coid|empty": {
+     "value": "",
+     "status": 302,
+     "bytes": 133,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -83844
+    },
+    "coid|numeric": {
+     "value": "1",
+     "status": 302,
+     "bytes": 133,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -83844
+    },
+    "coid|negative": {
+     "value": "-1",
+     "status": 302,
+     "bytes": 133,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -83844
+    },
+    "coid|big": {
+     "value": "999999999",
+     "status": 302,
+     "bytes": 133,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -83844
+    },
+    "coid|traversal": {
+     "value": "../../etc/passwd",
+     "status": 302,
+     "bytes": 133,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -83844
+    },
+    "coid|xss": {
+     "value": "<x>",
+     "status": 302,
+     "bytes": 171,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -83806
+    }
+   }
+  },
+  {
+   "name": "error",
+   "url": "/Form/Error.aspx?errkbn=ERRMSG_SYSTEM_ERROR",
+   "params": [
+    "errkbn"
+   ],
+   "baseline": {
+    "status": 200,
+    "bytes": 23590,
+    "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+    "anomaly": false
+   },
+   "probes": {
+    "errkbn|normal": {
+     "value": "ERRMSG_SYSTEM_ERROR",
+     "status": 200,
+     "bytes": 23590,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": true,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": 0
+    },
+    "errkbn|single": {
+     "value": "'",
+     "status": 200,
+     "bytes": 23271,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -319
+    },
+    "errkbn|double": {
+     "value": "\"",
+     "status": 200,
+     "bytes": 23268,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -322
+    },
+    "errkbn|empty": {
+     "value": "",
+     "status": 200,
+     "bytes": 23217,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -373
+    },
+    "errkbn|numeric": {
+     "value": "1",
+     "status": 200,
+     "bytes": 23682,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": 92
+    },
+    "errkbn|negative": {
+     "value": "-1",
+     "status": 200,
+     "bytes": 23307,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": true,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -283
+    },
+    "errkbn|big": {
+     "value": "999999999",
+     "status": 200,
+     "bytes": 23276,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": true,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": -314
+    },
+    "errkbn|traversal": {
+     "value": "../../etc/passwd",
+     "status": 200,
+     "bytes": 23644,
+     "title": "子供服・ベビー服の通販はこどもの森 - メーカー直営公式",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 0,
+     "d_bytes": 54
+    },
+    "errkbn|xss": {
+     "value": "<x>",
+     "status": 302,
+     "bytes": 171,
+     "title": "Object moved",
+     "reflected": false,
+     "anomaly": false,
+     "d_status": 102,
+     "d_bytes": -23419
+    }
+   }
+  }
+ ]
+}

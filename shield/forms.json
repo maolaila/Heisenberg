@@ -1,0 +1,275 @@
+{
+ "login": [
+  {
+   "action": "./Login.aspx",
+   "method": "post",
+   "id": "aspnetForm",
+   "fields": [
+    {
+     "tag": "input",
+     "name": "__EVENTTARGET",
+     "type": "hidden",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "__EVENTARGUMENT",
+     "type": "hidden",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "__VIEWSTATE",
+     "type": "hidden",
+     "value": "/wEPDwUJMjIxNjI2NDg5DxYMHgdOZXh0VXJsBQEvHitjdGwwMCRDb250ZW50UGxhY2VIb2"
+    },
+    {
+     "tag": "input",
+     "name": "__VIEWSTATEGENERATOR",
+     "type": "hidden",
+     "value": "46F56D4E"
+    },
+    {
+     "tag": "input",
+     "name": "__EVENTVALIDATION",
+     "type": "hidden",
+     "value": "/wEdAA/HqgUWlhsKYaGt07d8A3uCQ4bLqZSKZxNLr63m6srfZvoaKPIO6gED4AY1mJZRKU"
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$BodyHeaderMain$ctl11$tbSearchWord",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$BodyHeaderMain$ctl16$tbSearchWord",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$BodyHeaderMain$ctl18$ctl00$tbSearchWord",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$tbLoginIdInMailAddr",
+     "type": "email",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$tbPassword",
+     "type": "password",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$cbAutoCompleteLoginIdFlg",
+     "type": "checkbox",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$ucSendAuthenticationCodeModal$hfUserId",
+     "type": "hidden",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$ucSendAuthenticationCodeModal$selectAuthentication",
+     "type": "radio",
+     "value": "rbSendMail"
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$ucSendAuthenticationCodeModal$tbAuthenticationCode",
+     "type": "text",
+     "value": ""
+    }
+   ]
+  }
+ ],
+ "cart": [
+  {
+   "action": "./CartList.aspx",
+   "method": "post",
+   "id": "aspnetForm",
+   "fields": [
+    {
+     "tag": "input",
+     "name": "__EVENTTARGET",
+     "type": "hidden",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "__EVENTARGUMENT",
+     "type": "hidden",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "__VIEWSTATE",
+     "type": "hidden",
+     "value": "/wEPDwUKMTYyNzc5Mjg2NA8WCB4qY3RsMDAkQ29udGVudFBsYWNlSG9sZGVyMS0+ckNhcn"
+    },
+    {
+     "tag": "input",
+     "name": "__VIEWSTATEGENERATOR",
+     "type": "hidden",
+     "value": "F9B7BE15"
+    },
+    {
+     "tag": "input",
+     "name": "__EVENTVALIDATION",
+     "type": "hidden",
+     "value": "/wEdAAhveIH+EbdqPnpuht61RnSjQ4bLqZSKZxNLr63m6srfZvoaKPIO6gED4AY1mJZRKU"
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$BodyHeaderMain$ctl11$tbSearchWord",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$BodyHeaderMain$ctl16$tbSearchWord",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$BodyHeaderMain$ctl18$ctl00$tbSearchWord",
+     "type": "text",
+     "value": ""
+    }
+   ]
+  }
+ ],
+ "inquiry": [
+  {
+   "action": "./InquiryInput.aspx",
+   "method": "post",
+   "id": "aspnetForm",
+   "fields": [
+    {
+     "tag": "input",
+     "name": "__EVENTTARGET",
+     "type": "hidden",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "__EVENTARGUMENT",
+     "type": "hidden",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "__VIEWSTATE",
+     "type": "hidden",
+     "value": "/wEPDwUJOTA2MjUyMjQ5DxYKHg5Qcm9kdWN0SW5xdWlyeWUeDlByb2R1Y3RQYWdlVVJMZR"
+    },
+    {
+     "tag": "input",
+     "name": "__VIEWSTATEGENERATOR",
+     "type": "hidden",
+     "value": "03F32BCD"
+    },
+    {
+     "tag": "input",
+     "name": "__EVENTVALIDATION",
+     "type": "hidden",
+     "value": "/wEdABY+6/ZFg1qRdok1rCYZ6ZsjQ4bLqZSKZxNLr63m6srfZvoaKPIO6gED4AY1mJZRKU"
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$BodyHeaderMain$ctl11$tbSearchWord",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$BodyHeaderMain$ctl16$tbSearchWord",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$BodyHeaderMain$ctl18$ctl00$tbSearchWord",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "select",
+     "name": "ctl00$ContentPlaceHolder1$ddlInquiryTitle",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$hfProductTitlePrefix",
+     "type": "hidden",
+     "value": "商品名 : "
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$tbInquiryText",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "textarea",
+     "name": "ctl00$ContentPlaceHolder1$tbInquiryText",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$tbUserName1",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$tbUserName2",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$tbUserNameKana1",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$tbUserNameKana2",
+     "type": "text",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$tbUserMailAddr",
+     "type": "email",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$tbUserMailAddrConf",
+     "type": "email",
+     "value": ""
+    },
+    {
+     "tag": "input",
+     "name": "ctl00$ContentPlaceHolder1$tbTel1",
+     "type": "tel",
+     "value": ""
+    }
+   ]
+  }
+ ]
+}

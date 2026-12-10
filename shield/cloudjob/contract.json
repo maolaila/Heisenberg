@@ -1,0 +1,10 @@
+{
+ "editable": "util/",
+ "checks": "verify/",
+ "judge": "every check in verify/ must pass",
+ "functions": [
+  "length2",
+  "length3",
+  "length4"
+ ]
+}

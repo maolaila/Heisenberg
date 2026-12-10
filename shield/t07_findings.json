@@ -1,0 +1,139 @@
+{
+ "findings": [
+  {
+   "id": "V1-abc",
+   "name": "shop=abc",
+   "confirmed": true,
+   "evidence": "404 21975B",
+   "severity": "low"
+  },
+  {
+   "id": "V1-0",
+   "name": "shop=0",
+   "confirmed": false,
+   "evidence": "200 48095B",
+   "severity": "low"
+  },
+  {
+   "id": "V1--1",
+   "name": "shop=-1",
+   "confirmed": true,
+   "evidence": "404 23255B",
+   "severity": "low"
+  },
+  {
+   "id": "V1-999999999",
+   "name": "shop=999999999",
+   "confirmed": true,
+   "evidence": "404 22983B",
+   "severity": "low"
+  },
+  {
+   "id": "V1-'",
+   "name": "shop='",
+   "confirmed": true,
+   "evidence": "404 22673B",
+   "severity": "low"
+  },
+  {
+   "id": "V1-\"",
+   "name": "shop=\"",
+   "confirmed": true,
+   "evidence": "404 22910B",
+   "severity": "low"
+  },
+  {
+   "id": "V2-b53511",
+   "name": "B53511 vs b53511",
+   "confirmed": true,
+   "evidence": "200/200 48075/48134B",
+   "severity": "info"
+  },
+  {
+   "id": "V2-B53511",
+   "name": "B53511 vs B53511",
+   "confirmed": true,
+   "evidence": "200/200 48076/48076B",
+   "severity": "info"
+  },
+  {
+   "id": "V2-b5351B",
+   "name": "B53511 vs b5351B",
+   "confirmed": false,
+   "evidence": "200/404 48076/22833B",
+   "severity": "info"
+  },
+  {
+   "id": "V3-ANYTHING",
+   "name": "cat='ANYTHING'",
+   "confirmed": true,
+   "evidence": "200 46455B",
+   "severity": "low"
+  },
+  {
+   "id": "V3-!@#$%^&*",
+   "name": "cat='!@#$%^&*()'",
+   "confirmed": true,
+   "evidence": "200 46864B",
+   "severity": "low"
+  },
+  {
+   "id": "V3-xxxxxxxx",
+   "name": "cat='xxxxxxxxxxxxxx'",
+   "confirmed": true,
+   "evidence": "200 46746B",
+   "severity": "low"
+  },
+  {
+   "id": "V3-\\u0000",
+   "name": "cat='\\\\u0000'",
+   "confirmed": true,
+   "evidence": "200 46560B",
+   "severity": "low"
+  },
+  {
+   "id": "V3-日本",
+   "name": "cat='日本'",
+   "confirmed": true,
+   "evidence": "200 46844B",
+   "severity": "low"
+  },
+  {
+   "id": "V4-crlf",
+   "name": "errkbn crlf",
+   "confirmed": true,
+   "evidence": "404 reflection=True",
+   "severity": "low"
+  },
+  {
+   "id": "V4-at",
+   "name": "errkbn at",
+   "confirmed": true,
+   "evidence": "404 reflection=True",
+   "severity": "low"
+  },
+  {
+   "id": "V4-both",
+   "name": "errkbn both",
+   "confirmed": true,
+   "evidence": "404 reflection=True",
+   "severity": "low"
+  },
+  {
+   "id": "V5",
+   "name": "__VIEWSTATE 单次上传量",
+   "confirmed": false,
+   "evidence": "12024 base64 chars (~8KB)",
+   "severity": "low"
+  },
+  {
+   "id": "V6",
+   "name": "shop=' 连打 3 次",
+   "confirmed": true,
+   "evidence": "status=[404, 404, 404]",
+   "severity": "medium"
+  }
+ ],
+ "confirmed": 16,
+ "total": 19
+}

@@ -1,0 +1,15 @@
+{
+ "results": [
+  {
+   "name": "__VIEWSTATE 存在",
+   "ok": true,
+   "ev": "len=205900 base64, 154425B binary"
+  },
+  {
+   "name": "__VIEWSTATE 有 MAC 保护",
+   "ok": false,
+   "ev": "篡改后 302 (200=可能无MAC)"
+  }
+ ],
+ "requests": 31
+}

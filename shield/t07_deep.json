@@ -1,0 +1,74 @@
+{
+ "redirect_reflect": [
+  "abs evil",
+  "protorel",
+  "backslash",
+  "at-sign",
+  "dot-crlf",
+  "encoded"
+ ],
+ "login": [
+  {
+   "payload": "normal",
+   "status": 200,
+   "bytes": 26239,
+   "sqlerr": false,
+   "msg": ""
+  },
+  {
+   "payload": "sq",
+   "status": 200,
+   "bytes": 26239,
+   "sqlerr": false,
+   "msg": ""
+  },
+  {
+   "payload": "sq2",
+   "status": 200,
+   "bytes": 26227,
+   "sqlerr": false,
+   "msg": ""
+  },
+  {
+   "payload": "sq3",
+   "status": 200,
+   "bytes": 26260,
+   "sqlerr": false,
+   "msg": ""
+  },
+  {
+   "payload": "dq",
+   "status": 200,
+   "bytes": 26241,
+   "sqlerr": false,
+   "msg": ""
+  },
+  {
+   "payload": "semi",
+   "status": 200,
+   "bytes": 26233,
+   "sqlerr": false,
+   "msg": ""
+  }
+ ],
+ "inquiry_fields": [
+  "ctl00$ContentPlaceHolder1$ddlInquiryTitle",
+  "ctl00$ContentPlaceHolder1$hfProductTitlePrefix",
+  "ctl00$ContentPlaceHolder1$tbInquiryText",
+  "ctl00$ContentPlaceHolder1$tbTel1",
+  "ctl00$ContentPlaceHolder1$tbUserMailAddr",
+  "ctl00$ContentPlaceHolder1$tbUserMailAddrConf",
+  "ctl00$ContentPlaceHolder1$tbUserName1",
+  "ctl00$ContentPlaceHolder1$tbUserName2",
+  "ctl00$ContentPlaceHolder1$tbUserNameKana1",
+  "ctl00$ContentPlaceHolder1$tbUserNameKana2"
+ ],
+ "inquiry_hidden": [
+  "__EVENTTARGET",
+  "__EVENTARGUMENT",
+  "__VIEWSTATE",
+  "__VIEWSTATEGENERATOR",
+  "__EVENTVALIDATION",
+  "ctl00$ContentPlaceHolder1$hfProductTitlePrefix"
+ ]
+}

@@ -1,0 +1,5 @@
+A combinatorics helper.
+
+util/target.py defines TOKENS and three functions; verify/ states exactly what
+each must return. Implement them, then run: python entry.py
+Reply one line: DONE, or BLOCKED <reason>.
