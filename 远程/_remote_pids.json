@@ -133,5 +133,175 @@
   "pid": "9464",
   "command": "cd /d D:\\work-jobs\\bxs\\unpack && node unpack_495_all.js",
   "ts": "2026-12-10 18:39:14"
+ },
+ "h1": {
+  "pid": "9292",
+  "command": "cd /d D:\\work-jobs\\bxs\\unpack && node harness495.js --mode=treated --domain=localhost --fast=0.1",
+  "ts": "2026-12-10 18:58:39"
+ },
+ "dbg1": {
+  "pid": "13036",
+  "command": "cd /d D:\\work-jobs\\bxs\\unpack && node dbg_harness.js",
+  "ts": "2026-12-10 19:05:44"
+ },
+ "long2": {
+  "pid": "11544",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_one7b.ps1 V7_35M D:\\gh-deliver\\bis_v7 18950 19450 2100 0",
+  "ts": "2026-12-10 20:41:53"
+ },
+ "ac2": {
+  "pid": "13948",
+  "command": "python -u D:\\work-jobs\\bxs\\code\\破解流水线\\ask_cloud2.py all",
+  "ts": "2026-12-10 21:19:18"
+ },
+ "fast": {
+  "pid": "1688",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_fast.ps1",
+  "ts": "2026-12-10 21:28:25"
+ },
+ "vars": {
+  "pid": "12408",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_variants.ps1",
+  "ts": "2026-12-10 21:31:04"
+ },
+ "rd": {
+  "pid": "7356",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_render.ps1 RENDER_B D:\\gh-deliver\\bis_B_no_interval 19000 19500 60 0",
+  "ts": "2026-12-10 21:46:09"
+ },
+ "cb": {
+  "pid": "4404",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_cb.ps1 D:\\gh-deliver\\bis_B_no_interval 19010 19510 25",
+  "ts": "2026-12-10 21:49:28"
+ },
+ "v8": {
+  "pid": "14428",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_v8.ps1",
+  "ts": "2026-12-10 21:53:04"
+ },
+ "bel": {
+  "pid": "13488",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_beltest.ps1",
+  "ts": "2026-12-10 21:55:34"
+ },
+ "bren": {
+  "pid": "7880",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_bren.ps1",
+  "ts": "2026-12-10 21:57:35"
+ },
+ "gl1": {
+  "pid": "13168",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_gl.ps1 ORIGINAL 19050 19550 40 disablegpu",
+  "ts": "2026-12-10 22:01:28"
+ },
+ "gl2": {
+  "pid": "9016",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_gl.ps1 ORIGINAL 19051 19551 40 swiftshader",
+  "ts": "2026-12-10 22:03:26"
+ },
+ "gl3": {
+  "pid": "15920",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_gl2.ps1 D:\\gh-deliver\\bis_B_no_interval 19060 19560 60 swiftshader 1",
+  "ts": "2026-12-10 22:06:10"
+ },
+ "er": {
+  "pid": "13972",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_early.ps1 ORIGINAL 19080 19580",
+  "ts": "2026-12-10 22:08:53"
+ },
+ "er2": {
+  "pid": "13868",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_early.ps1 D:\\gh-deliver\\bis_B_no_interval 19081 19581",
+  "ts": "2026-12-10 22:10:30"
+ },
+ "eg": {
+  "pid": "14572",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_eg.ps1 D:\\gh-deliver\\bis_B_no_interval 19100 19600",
+  "ts": "2026-12-10 22:23:20"
+ },
+ "eg2": {
+  "pid": "8632",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_eg.ps1 D:\\gh-deliver\\bis_B_no_interval 19101 19601",
+  "ts": "2026-12-10 22:24:48"
+ },
+ "uf": {
+  "pid": "14180",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_unflag.ps1",
+  "ts": "2026-12-10 23:11:19"
+ },
+ "ac3": {
+  "pid": "4308",
+  "command": "python -u D:\\work-jobs\\bxs\\code\\破解流水线\\ask_cloud3.py all",
+  "ts": "2026-12-10 23:12:05"
+ },
+ "rend": {
+  "pid": "16176",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_render.ps1 UNFLAG D:\\gh-deliver\\bis_unflag 19120 19620 120 0",
+  "ts": "2026-12-10 23:12:20"
+ },
+ "ac4": {
+  "pid": "5788",
+  "command": "python -u D:\\work-jobs\\bxs\\code\\破解流水线\\ask_cloud4.py all",
+  "ts": "2026-12-10 23:12:53"
+ },
+ "r2": {
+  "pid": "12596",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_r2.ps1 D:\\gh-deliver\\bis_unflag 19140 19640 90 swiftshader",
+  "ts": "2026-12-10 23:14:28"
+ },
+ "ac5": {
+  "pid": "14320",
+  "command": "python -u D:\\work-jobs\\bxs\\code\\破解流水线\\ask_cloud5.py all",
+  "ts": "2026-12-10 23:15:38"
+ },
+ "r3": {
+  "pid": "10012",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_r3.ps1 D:\\gh-deliver\\bis_unflag 19160 19660 100 swiftshader 0",
+  "ts": "2026-12-10 23:16:55"
+ },
+ "r3b": {
+  "pid": "14132",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_r3.ps1 D:\\gh-deliver\\bis_unflag 19161 19661 100 swiftshader 0",
+  "ts": "2026-12-10 23:18:01"
+ },
+ "r3c": {
+  "pid": "5476",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_r3.ps1 D:\\gh-deliver\\bis_unflag 19162 19662 100 swiftshader 0",
+  "ts": "2026-12-10 23:20:10"
+ },
+ "dk": {
+  "pid": "15672",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_gl.ps1 D:\\gh-deliver\\bis_unflag 19170 19670 60 swiftshader",
+  "ts": "2026-12-10 23:24:18"
+ },
+ "cp2": {
+  "pid": "16920",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_cp.ps1 D:\\gh-deliver\\bis_unflag 19202 19702",
+  "ts": "2026-12-10 23:41:42"
+ },
+ "af": {
+  "pid": "6128",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_afast.ps1",
+  "ts": "2026-12-10 23:54:38"
+ },
+ "an": {
+  "pid": "13128",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_anoint.ps1",
+  "ts": "2026-12-10 23:57:12"
+ },
+ "an2": {
+  "pid": "14944",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_anoint2.ps1",
+  "ts": "2026-12-10 23:59:48"
+ },
+ "fx": {
+  "pid": "8116",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_fixu3.ps1",
+  "ts": "2026-12-11 00:03:12"
+ },
+ "u3b": {
+  "pid": "12560",
+  "command": "powershell -NoProfile -ExecutionPolicy Bypass -File D:\\work-jobs\\bxs\\unpack\\_u3b.ps1",
+  "ts": "2026-12-11 00:07:01"
  }
 }
