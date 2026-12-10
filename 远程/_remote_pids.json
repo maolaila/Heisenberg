@@ -1,0 +1,62 @@
+{
+ "threeway": {
+  "pid": "4772",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\three_way.py",
+  "ts": "2026-12-10 13:04:32"
+ },
+ "inv": {
+  "pid": "10680",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\batch_inventory.py",
+  "ts": "2026-12-10 13:24:21"
+ },
+ "genv2": {
+  "pid": "11248",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\generality_v2.py 10",
+  "ts": "2026-12-10 13:27:27"
+ },
+ "genv3": {
+  "pid": "8888",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\generality_v3.py 10",
+  "ts": "2026-12-10 13:31:59"
+ },
+ "genv4": {
+  "pid": "13456",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\generality_v4.py 10",
+  "ts": "2026-12-10 13:37:42"
+ },
+ "genv5": {
+  "pid": "3036",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\generality_v4.py 10",
+  "ts": "2026-12-10 13:53:18"
+ },
+ "diagsyn": {
+  "pid": "7336",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\diag_syntax6m.py",
+  "ts": "2026-12-10 14:08:00"
+ },
+ "diagname": {
+  "pid": "15168",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\diag_naming.py",
+  "ts": "2026-12-10 14:11:50"
+ },
+ "genv6": {
+  "pid": "368",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\generality_v4.py 10",
+  "ts": "2026-12-10 14:16:55"
+ },
+ "genv7": {
+  "pid": "14284",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\generality_v4.py 10",
+  "ts": "2026-12-10 14:40:23"
+ },
+ "genv5b": {
+  "pid": "1108",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\generality_v5.py 20",
+  "ts": "2026-12-10 14:57:16"
+ },
+ "fix191": {
+  "pid": "13992",
+  "command": "cd /d D:\\work-jobs\\bxs\\code\\破解流水线 && python autocrack.py D:\\gamehub-calc\\vendor-capture\\jili\\objects\\81\\8126784628beae4ea329ad393ab6478320b80c1711172ee79e1885299c101cd7",
+  "ts": "2026-12-10 15:13:52"
+ }
+}

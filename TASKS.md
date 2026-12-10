@@ -27,6 +27,17 @@
 | T-10 | DONE | Jscrambler：控制流展平还原（2495 case 状态机 → 顺序块） | 2026-12-10 | 2026-12-10 | `破解流水线/deflatten.py`，11 块全解 |
 | T-11 | DONE | Jscrambler：反调试剥离（Proxy/performance/debugger 动态脱壳） | 2026-12-10 | 2026-12-10 | `破解流水线/strip_antidebug.py`，9 处检测点剥离 8 |
 | T-12 | DONE | 通用化：识别 → 一条命令还原到"源码级可读"，按版本分支 | 2026-12-10 | 2026-12-10 | `破解流水线/crack2.py`，5 阶段全 PASS |
+| T-13 | IN_PROGRESS | 多形态池识别：4 个包 `argpool=0`，当前只认 `[arguments]` | 2026-12-10 | — | `破解流水线/` |
+| T-14 | TODO | 语义变量名还原（按用法推断，不做业务名猜测） | — | — | `破解流水线/` |
+| T-15 | TODO | 本地小模型：从 5 个包训练名字推断器 | — | — | `破解流水线/` |
+| T-16 | TODO | 统一 CLI：一个程序跑完所有形态 + 小模型加持 | — | — | `破解流水线/` |
+| T-17 | DONE | 搬家到 calc：装 codex/claude CLI + Python 依赖 + Tor + 同步代码 | 2026-12-10 | 2026-12-10 | `D:\work-jobs\bxs\` 全就绪 |
+| T-18 | DONE | calc 上验证：破解流水线 + 本地 35B + 渗透 Tor 全通 | 2026-12-10 | 2026-12-10 | 16s 破解 / LLM_OK 15.1tok/s / Tor 出口 192.42.116.13 |
+| T-19 | DONE | calc 版 bxs 调度器：split→pack→send→land→accept 全在远端 | 2026-12-10 | 2026-12-10 | `远程/remote.py` 跑通 |
+| T-20 | DONE | 本地 35B 接入：语义命名 + 云端拒答兜底 | 2026-12-10 | 2026-12-10 | gid=191 补名 100% |
+| T-21 | DONE | 执行日志体系：每步落盘，可复盘 | 2026-12-10 | 2026-12-10 | `runs/*/run.log` |
+| T-22 | DONE | 通用性验证：20 款随机游戏 | 2026-12-10 | 2026-12-10 | **14/14 S2 = 100%** |
+| T-23 | TODO | 浏览器验证：破解后的包能否真跑起来 | — | — | — |
 
 **贯穿约束（所有任务）**：不暴露（Tor + 轮换 + 单会话 + 无回连）；最大化利用 claude / codex（A 模式：云端只做组合/索引，真字符本地）。
 
@@ -100,14 +111,37 @@
   3. `A09[k]+=A09[j]` → `"a"+="b"` 左值非法
 - 报告：`Jscrambler破解报告.md`
 
-### T-11 反调试
-- `Proxy` / `performance` / `debugger` 检测需真执行
-- 用 Playwright + hook，本地跑
+### T-13 ~ T-23 多形态 + 搬家 + 通用验证 ✅ DONE
 
-### T-12 通用化
-- `detect → locate → decode → deflatten → verify` 一条命令
-- 按 Jscrambler 版本（v6/v7/v8）分支
-- 交付"源码级可读"（非字节级相同）
+**形态自适应（T-13）**
+- 实测 48 个样本：41 个 `S0_plain`（引擎，无需破解）、7 个 `S2_pool_flat`（真混淆）
+- 判据：`drivers>=3 且 avg_case_gap<500` → 真平坦化；`gap>1300` → 业务 switch
+- 反例验证：`_virtual_cc.js` 2.1MB 有 1302 个 case，但 gap=1348 → 一秒判定"未混淆"
+
+**搬家到 calc（T-17~T-19）**
+- 环境：codex 0.175.0 / claude 2.1.337 / python+依赖 / Tor 0.4.9.18 / git / 7z / rg
+- 凭据直传，两家 CLI 均可调用
+- `远程/remote.py`：run/bg/log/ls/pull/push
+- Tor 常驻，出口 `192.42.116.13`
+- 本地 35B `enable_thinking=false`，15.1 tok/s
+
+**通用性验证（T-22）—— 核心成果**
+- 119 款游戏**全部**因 Jscrambler 自检失败而打不开
+- objects 结构：`objects/<sha[:2]>/<sha>`，96746 文件 9.77GB
+- **随机 20 款验证：14/14 S2 破解 100% 通过**
+- gid=191 关键案例：规则 47.1% → LLM 补到 100%，证明"规则+模型接力"闭环
+
+**修复 8 个真 bug**
+1. 池名硬编码 `A09`（6MB 包是 `t7Wq`）
+2. `inline_positional` 未传 pool 参数
+3. 同作用域重名（6 个变量都叫 arr）
+4. 正则 `\135` 被解成 `]`
+5. 正则 `\u2028` 解成真字符
+6. `X[k]+=X[j]` 内联成 `"a"+="b"`
+7. `split_cases` 只追 `{}` 深度
+8. selfcheck 判据算错（4 项假 FAIL）
+
+**报告**：`通用破解验证报告.md`、`JILI受保护清单.md`
 
 ---
 

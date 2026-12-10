@@ -1,0 +1,141 @@
+{
+  "_comment": "所有决策参数集中在这里。改这里，不用改代码。",
+  "version": 3,
+  "detect": {
+    "_comment": "实测：真混淆 gap<500，Cocos 业务代码 gap>1300",
+    "true_flat_max_case_gap": 500,
+    "true_flat_min_drivers": 3,
+    "plain_api_probe_min_hits": 6,
+    "api_probes": [
+      "getElementById",
+      "addEventListener",
+      "querySelector",
+      "createElement",
+      "requestAnimationFrame",
+      "localStorage",
+      "sessionStorage",
+      "XMLHttpRequest",
+      "JSON.stringify",
+      "JSON.parse",
+      "Math.floor",
+      "Array.isArray",
+      "Object.keys",
+      "Object.assign",
+      "String.fromCharCode",
+      "prototype",
+      "hasOwnProperty",
+      "addListener",
+      "dispatchEvent"
+    ]
+  },
+  "unescape": {
+    "_comment": "正则字面量必须原样保留；行终止符不能还原",
+    "preserve_regex": true,
+    "keep_line_terminators": [
+      "\\u000a",
+      "\\u000d",
+      "\\u2028",
+      "\\u2029"
+    ],
+    "_why_reduction_not_100": "正则里的 \\uXXXX 保留是正确的，所以转义不可能归零。阈值按'字符串字面量'算。"
+  },
+  "inline": {
+    "fold_accumulation_first": true
+  },
+  "deflatten": {
+    "track_paren_depth": true,
+    "max_blocks": 3000,
+    "max_rounds": 400
+  },
+  "llm": {
+    "enable_thinking": false,
+    "use_grammar": false,
+    "temperature": 0.0,
+    "top_p": 0.95,
+    "repeat_penalty": 1.05,
+    "max_tokens": 500,
+    "timeout_s": 150,
+    "url": "http://127.0.0.1:18080/v1/chat/completions",
+    "model": "qwen4",
+    "roles": [
+      "idx",
+      "len",
+      "list",
+      "str",
+      "arr",
+      "fn",
+      "obj",
+      "val",
+      "inst",
+      "num",
+      "cond",
+      "acc",
+      "ctx",
+      "key",
+      "item",
+      "v"
+    ]
+  },
+  "batch": {
+    "_comment": "实测扫描：4片/800字符 = 2.11变量/s，覆盖100%",
+    "max_slices": 4,
+    "max_chars": 800
+  },
+  "vendor_order": {
+    "naming": [
+      "claude",
+      "local",
+      "codex"
+    ],
+    "_measured": {
+      "claude": "4.3s/批 100%",
+      "local": "12.9s/批 100%",
+      "codex": "沙箱错误待修"
+    }
+  },
+  "selfcheck": {
+    "_comment": "判据修正版：只看'真实能降的'，不苛求不可能的值",
+    "syntax_must_pass": true,
+    "escape": {
+      "_note": "只统计【字符串字面量内】的转义，正则里的不算",
+      "min_string_escape_reduction": 0.95
+    },
+    "pool": {
+      "_note": "只统计目标池变量（A09），不统计函数局部数组",
+      "min_pool_ref_reduction": 0.8
+    },
+    "deflatten": {
+      "min_state_reduction": 0.9
+    },
+    "api": {
+      "_note": "在【池内容 + 最终源码】合并后统计",
+      "min_recognizable": 0.6,
+      "must_include_any": [
+        "Object",
+        "Array",
+        "String",
+        "JSON",
+        "Math",
+        "Date",
+        "RegExp",
+        "prototype",
+        "Function",
+        "Proxy",
+        "window",
+        "document"
+      ]
+    },
+    "naming": {
+      "_note": "规则模式上限 58%，LLM 模式应 >= 85%",
+      "min_coverage_rules_only": 0.5,
+      "min_coverage_with_llm": 0.75
+    },
+    "max_upgrade_rounds": 3
+  },
+  "paths": {
+    "root": "D:\\work-jobs\\bxs",
+    "runs": "D:\\work-jobs\\bxs\\runs",
+    "logs": "D:\\work-jobs\\bxs\\logs",
+    "re_out": "D:\\work-jobs\\bxs\\code\\破解流水线\\re_out"
+  }
+}

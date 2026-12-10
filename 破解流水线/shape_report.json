@@ -1,0 +1,117 @@
+[
+ {
+  "file": "cap100js\\js\\_virtual_cc-DEJgMPiz.js",
+  "shape": "S0_plain",
+  "plain_probes": 18,
+  "esc_u": 45,
+  "esc_x": 0,
+  "pool_decl": 0,
+  "pool_add": 0,
+  "flat": {
+   "drivers": 0,
+   "trans": 31,
+   "cond_trans": 16,
+   "cases": 1302,
+   "avg_case_gap": 1348,
+   "return_ratio": 0.48,
+   "is_flat": false
+  },
+  "needs": {
+   "unescape": true,
+   "locate": false,
+   "deflatten": false
+  }
+ },
+ {
+  "file": "cap100js\\js\\index.2676d.js",
+  "shape": "S2_pool_flat",
+  "plain_probes": 1,
+  "esc_u": 571,
+  "esc_x": 338,
+  "pool_decl": 11,
+  "pool_add": 1189,
+  "flat": {
+   "drivers": 275,
+   "trans": 1179,
+   "cond_trans": 170,
+   "cases": 2495,
+   "avg_case_gap": 116,
+   "return_ratio": 0.17,
+   "is_flat": true
+  },
+  "needs": {
+   "unescape": true,
+   "locate": true,
+   "deflatten": true
+  }
+ },
+ {
+  "file": "chickendash3\\cc.34338.js",
+  "shape": "S0_plain",
+  "plain_probes": 18,
+  "esc_u": 45,
+  "esc_x": 0,
+  "pool_decl": 0,
+  "pool_add": 0,
+  "flat": {
+   "drivers": 0,
+   "trans": 20,
+   "cond_trans": 14,
+   "cases": 855,
+   "avg_case_gap": 1635,
+   "return_ratio": 0.49,
+   "is_flat": false
+  },
+  "needs": {
+   "unescape": true,
+   "locate": false,
+   "deflatten": false
+  }
+ },
+ {
+  "file": "crack\\deobf_escapes.js",
+  "shape": "S2_pool_flat",
+  "plain_probes": 1,
+  "esc_u": 0,
+  "esc_x": 0,
+  "pool_decl": 11,
+  "pool_add": 1189,
+  "flat": {
+   "drivers": 275,
+   "trans": 1179,
+   "cond_trans": 170,
+   "cases": 2495,
+   "avg_case_gap": 115,
+   "return_ratio": 0.17,
+   "is_flat": true
+  },
+  "needs": {
+   "unescape": false,
+   "locate": true,
+   "deflatten": true
+  }
+ },
+ {
+  "file": "index.js",
+  "shape": "S0_plain",
+  "plain_probes": 17,
+  "esc_u": 65,
+  "esc_x": 5,
+  "pool_decl": 0,
+  "pool_add": 0,
+  "flat": {
+   "drivers": 0,
+   "trans": 20,
+   "cond_trans": 1,
+   "cases": 391,
+   "avg_case_gap": 512,
+   "return_ratio": 0.21,
+   "is_flat": false
+  },
+  "needs": {
+   "unescape": true,
+   "locate": false,
+   "deflatten": false
+  }
+ }
+]
