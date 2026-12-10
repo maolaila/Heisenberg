@@ -1,0 +1,119 @@
+{
+ "generated": "2026-12-10 15:57:05",
+ "count": 14,
+ "note": "每个子目录是一个游戏的破解产物，含 README.md 说明；_reference/ 是测试样本非游戏",
+ "items": [
+  {
+   "gid": 76,
+   "name": "Party Night",
+   "dir": "0076_Party_Night",
+   "size": 1222008,
+   "cleanliness": 88.1,
+   "url": "https://casino-wbgame.jiligames.com/nightclub/assets/main/index.9cc88.js"
+  },
+  {
+   "gid": 126,
+   "name": "Bone Fortune",
+   "dir": "0126_Bone_Fortune",
+   "size": 1430686,
+   "cleanliness": 88.3,
+   "url": "https://casino-wbgame.jiligames.com/dotd/assets/main/index.90de8.js"
+  },
+  {
+   "gid": 142,
+   "name": "Bonus Hunter",
+   "dir": "0142_Bonus_Hunter",
+   "size": 1287610,
+   "cleanliness": 88.6,
+   "url": "https://casino-wbgame.jiligames.com/bh/assets/main/index.84f0c.js"
+  },
+  {
+   "gid": 145,
+   "name": "Neko Fortune",
+   "dir": "0145_Neko_Fortune",
+   "size": 1421408,
+   "cleanliness": 88.1,
+   "url": "https://casino-wbgame.jiligames.com/ln/assets/main/index.ee8ac.js"
+  },
+  {
+   "gid": 146,
+   "name": "World Cup",
+   "dir": "0146_World_Cup",
+   "size": 1455933,
+   "cleanliness": 88.4,
+   "url": "https://casino-wbgame.jiligames.com/fb/assets/main/index.4c6a6.js"
+  },
+  {
+   "gid": 191,
+   "name": "Golden Temple",
+   "dir": "0191_Golden_Temple",
+   "size": 1023102,
+   "cleanliness": 88.2,
+   "url": "https://casino-wbgame.jiligames.com/astarte2/3.8/web-mobile/src/chunks/bundle.b823e.js"
+  },
+  {
+   "gid": 252,
+   "name": "Zeus",
+   "dir": "0252_Zeus",
+   "size": 1520751,
+   "cleanliness": 88.4,
+   "url": "https://casino-wbgame.jiligames.com/zeus/assets/main/index.948bf.js"
+  },
+  {
+   "gid": 258,
+   "name": "Devil Fire 2",
+   "dir": "0258_Devil_Fire_2",
+   "size": 1453984,
+   "cleanliness": 88.2,
+   "url": "https://casino-wbgame.jiligames.com/dl/assets/main/index.45966.js"
+  },
+  {
+   "gid": 324,
+   "name": "Nightfall Hunting",
+   "dir": "0324_Nightfall_Hunting",
+   "size": 1491053,
+   "cleanliness": 88.1,
+   "url": "https://casino-wbgame.jiligames.com/ed/assets/main/index.99584.js"
+  },
+  {
+   "gid": 409,
+   "name": "Super Ace Joker",
+   "dir": "0409_Super_Ace_Joker",
+   "size": 1631233,
+   "cleanliness": 88.4,
+   "url": "https://casino-wbgame.jiligames.com/saj/assets/main/index.bcbf2.js"
+  },
+  {
+   "gid": 463,
+   "name": "3 Lucky Lion",
+   "dir": "0463_3_Lucky_Lion",
+   "size": 1643005,
+   "cleanliness": 88.1,
+   "url": "https://casino-wbgame.jiligames.com/tll/assets/main/index.95b19.js"
+  },
+  {
+   "gid": 495,
+   "name": "Boxing King Title Match",
+   "dir": "0495_Boxing_King_Title_Match",
+   "size": 1452420,
+   "cleanliness": 88.1,
+   "url": "https://casino-wbgame.jiligames.com/bkex/assets/main/index.83574.js"
+  },
+  {
+   "gid": 505,
+   "name": "3 Witch s Lamp",
+   "dir": "0505_3_Witch_s_Lamp",
+   "size": 1584427,
+   "cleanliness": 88.1,
+   "url": "https://casino-wbgame.jiligames.com/wl/assets/main/index.05e0e.js"
+  },
+  {
+   "gid": 583,
+   "name": "Cash Coin",
+   "dir": "0583_Cash_Coin",
+   "size": 1351088,
+   "cleanliness": 88.6,
+   "url": "https://casino-wbgame.jiligames.com/cashcoin/assets/main/index.02af0.js"
+  }
+ ]
+}

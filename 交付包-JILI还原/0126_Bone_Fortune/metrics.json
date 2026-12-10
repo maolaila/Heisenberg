@@ -1,0 +1,71 @@
+{
+ "stages": [
+  {
+   "name": "raw",
+   "chars": 1430686,
+   "state_loops": 274,
+   "esc": 908,
+   "pool_refs": 4459
+  },
+  {
+   "name": "unescape",
+   "chars": 1430360,
+   "state_loops": 274,
+   "esc": 826,
+   "pool_refs": 4459
+  },
+  {
+   "name": "inline",
+   "chars": 1411822,
+   "state_loops": 274,
+   "esc": 826,
+   "pool_refs": 1979
+  },
+  {
+   "name": "deflatten",
+   "chars": 1324941,
+   "state_loops": 12,
+   "esc": 826,
+   "pool_refs": 1747
+  },
+  {
+   "name": "antidebug",
+   "chars": 1324912,
+   "state_loops": 12,
+   "esc": 826,
+   "pool_refs": 1747
+  }
+ ],
+ "detect": "S2_pool_flat",
+ "deflatten": {
+  "blocks": 256,
+  "full": 203,
+  "reduction": 0.9562043795620438
+ },
+ "antidebug": {
+  "checks": 1,
+  "neutered": 1
+ },
+ "naming": {
+  "total": 8736,
+  "rule": 5273,
+  "llm": 0,
+  "coverage": 0.6035943223443223
+ },
+ "cleanliness": {
+  "score": 88.3,
+  "verdict": "clean",
+  "esc_per_k": 0.62,
+  "index_per_k": 1.31,
+  "case_per_k": 0.93,
+  "natural_per_k": 0.08,
+  "api_hits": 28,
+  "forensics": [],
+  "can_send_cloud": true
+ },
+ "selfcheck": {
+  "pass": true,
+  "fails": []
+ },
+ "syntax_ok": true
+}

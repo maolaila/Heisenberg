@@ -63,5 +63,15 @@
   "pid": "13464",
   "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\browser_verify.py D:\\gamehub-calc\\vendor-capture\\jili\\objects\\2d\\2d0b428832b7a17b28601c31090c5d8cb63b7a5e6b010ec13b3570e77099e892 D:\\work-jobs\\bxs\\runs\\autocrack-2d0b428832b7a17b28601c31090c5d8cb63b7a5e6b010ec13b3570e77099e892_1210_133731\\2d0b428832b7a17b28601c31090c5d8cb63b7a5e6b010ec13b3570e77099e892.named.js",
   "ts": "2026-12-10 15:34:57"
+ },
+ "fixgid": {
+  "pid": "7956",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\fix_gid0.py",
+  "ts": "2026-12-10 16:51:14"
+ },
+ "fgid0": {
+  "pid": "16540",
+  "command": "python D:\\work-jobs\\bxs\\code\\破解流水线\\find_gid0.py",
+  "ts": "2026-12-10 16:53:58"
  }
 }
