@@ -87,7 +87,19 @@ y6 === "s1"
 - `y6 = l4 + V6`（运行时拼键），`l4 = "s"`
 - Claude 给的 `setter + if(!r) return undefined` 方案已落地（r56），**仍失败**
 
-**下一步**：跑 `D:\slice-sandbox4\diag_s1.js`（20KB 运行时诊断器），看 `s1` 何时被定义/删除/覆盖。
+**r56 实测证据**（已花掉的时间，别重复）：
+```
+r56: new preload 4903 字节，body identical: true (1,452,460 bytes)
+r56: exceptions=1  failingLine=index.83574.js:84:12212
+r56: TypeError: L6hQW[y6](...) is not a function
+```
+→ 换 preload 生成器**没用**，说明问题不在 preload 写法，而在 **`s1` 根本没有对应的真实方法**，
+或库在自检阶段读它时它尚未被定义。**别再改 preload 了。**
+
+**下一步（按顺序，别跳）**：
+1. 跑 `D:\slice-sandbox4\diag_s1.js`，拿 `[T-s1-SUMMARY]`：`never-defined` / `my-getter-returned-undefined` / `library-assigned-then-lost` 是哪一个。
+2. 按总结里的判定分支，**只问 Claude 那一个分支**（空 cwd，符号换 `T`）。
+3. 若判定 `never-defined`，则 `s1` 是纯占位键 → 让 Claude 写「按 arity 提供通用 passthrough 桩」而非查原生。
 
 ---
 
