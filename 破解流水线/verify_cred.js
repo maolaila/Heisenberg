@@ -1,0 +1,12 @@
+const fs = require('fs');
+const p = 'C:\\Users\\pony\\.claude\\.credentials.json';
+const raw = fs.readFileSync(p, 'utf8');
+const d = JSON.parse(raw);
+const o = d.claudeAiOauth || {};
+const at = o.accessToken || '';
+console.log('size      :', raw.length);
+console.log('subType   :', o.subscriptionType);
+console.log('expiresAt :', o.expiresAt ? new Date(o.expiresAt).toISOString() : '-');
+console.log('token前缀 :', at.slice(0, 14) + '...');
+console.log('token长度 :', at.length);
+console.log('字段      :', Object.keys(o).join(','));

@@ -23,3 +23,8 @@ bxs/bxs/probe_result.json
 shield/__pycache__/
 shield/recon.json
 shield/baseline.json
+
+# account credential (oauthAccount / machineID) - never commit
+_tmp/oauth_local.json
+_tmp/*.json
+*.credentials.json
